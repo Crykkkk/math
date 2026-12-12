@@ -1,6 +1,6 @@
-# Mathematics · Ruiyang Chen
+# Mathematics and theoretical computer science
 
-[Research archive](https://crykkkk.com/math/) · Research drafts in mathematics and theoretical computer science. [ORCID](https://orcid.org/0009-0005-2936-1832) · [Blog](https://crykkkk.com/)
+[Preprints and BibTeX](https://crykkkk.com/math/) · [Lean 4 formalizations](lean/README.md) · [Archived versions](https://github.com/Crykkkk/math/releases)
 
 <!-- papers -->
 | Date | Preprint | Materials |
@@ -11,14 +11,22 @@
 | 2026-12-02 | [Pointwise optimality of the Angel–Spinka disagreement bound](https://crykkkk.com/math/angel-spinka/) | [PDF](preprints/angel-spinka/paper.pdf) · [Hexagon 2612.00238v1](https://hexagonmath.org/2612.00238v1) |
 <!-- /papers -->
 
-## Verification and provenance
+## Formalization and reproducibility
 
-These are preprints. The two coding theory drafts use OpenAI models for proof development, writing and separate checks under the contributor’s direction. Both papers contain AI disclosures. The [Lean coverage table](lean/README.md) identifies the deductions proved and the analytic hypotheses that remain. Both full asymptotic arguments require mathematical review. Sharpness in the real enumerator programs does not imply the existence of codes attaining the bounds.
+The [Lean 4 project](lean/) formalizes selected arguments from the two coding theory papers. These include inequalities for Pauli weight enumerators and a spectral rigidity result for Type II enumerators under explicit cutoff hypotheses. The [module guide](lean/README.md) lists the hypotheses and conclusions of each formalized step. The full asymptotic proofs remain in the manuscripts.
 
-Run `sh lean/check.sh` with elan installed to build the pinned Lean 4 project and repeat the [axiom audit](lean/audit.txt). To typeset either coding theory draft, run `pdflatex main.tex` three times in its source directory.
+- **Lean 4.** With elan installed, run `sh lean/check.sh` from the repository root to build the project and reproduce the [axiom audit](lean/audit.txt).
+- **LaTeX.** Run `pdflatex main.tex` three times in either paper’s `source` directory to resolve cross-references.
 
-The two Hexagon PDFs are unmodified copies credited to Ruiyang Chen under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See their linked records for details of AI use and human verification. This license applies only to those two PDFs.
+## Provenance and attribution
 
-## Research pages
+The coding theory papers disclose the use of OpenAI models in proof development, drafting and verification. The Hexagon records document AI use and the scope of human review for the other two papers.
 
-Each entry in [papers.json](papers.json) uses the PDF at `preprints/<slug>/paper.pdf`. Run `python3 build.py` with Python 3.9+ to regenerate this index and the site, commit the updated README with your entry, and preview `_site` using `python3 -m http.server --directory _site`. A push to main rebuilds and deploys the site with GitHub Pages. The repository itself is public, including files outside the website.
+The PDFs of [The Price of Budgets in Matroid Intersection](https://hexagonmath.org/2612.00276v1) and [Pointwise optimality of the Angel–Spinka disagreement bound](https://hexagonmath.org/2612.00238v1) by Ruiyang Chen are reproduced unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This license applies only to those two PDFs.
+
+<details>
+<summary>Updating the index</summary>
+
+Add the PDF at `preprints/<slug>/paper.pdf` and its metadata to [papers.json](papers.json). Run `python3 build.py` with Python 3.9 or later to regenerate the table and website. Preview the site with `python3 -m http.server --directory _site`. Commit the updated README with the paper and metadata. GitHub Actions deploys the site on pushes to `main`.
+
+</details>
