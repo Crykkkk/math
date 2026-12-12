@@ -70,3 +70,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
   .detail h1{font-size:35px}
   .detail{padding-top:24px}
 }
+.pair{white-space:nowrap}
+@media(max-width:360px){nav{gap:9px;font-size:12px}.wordmark{font-size:15px}.weave{width:60px}}
+@media print{header,.weave,.links,footer,.back,details{display:none}article{break-inside:avoid}body{padding:0}html{background:white}}

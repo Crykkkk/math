@@ -14,7 +14,7 @@
     "date": "2026-12-12",
     "area": "Coding theory",
     "summary": "A two-term expansion for the maximal gap of real Type II enumerators and an Airy law for their limiting weighted spectrum.",
-    "abstract": "The paper studies nonnegative real weight enumerators with the symmetries of binary doubly even self-dual codes. For lengths n divisible by eight, the maximal gap has leading term 0.1645963865… n and a correction of order n^(1/3) determined by the largest Airy zero. This gives an improved upper bound on the relative distance of actual codes. At the scale of the second term, asymptotically optimal enumerators share a limiting weighted spectrum. The argument uses a mixed boundary problem, separating polynomials and the Dirichlet Airy operator.",
+    "abstract": "The paper studies nonnegative real weight enumerators with the symmetries of binary doubly even self-dual codes. For lengths n divisible by eight, the maximal gap has leading term 0.1645963865… n and a correction of order ∛n determined by the largest Airy zero. This gives an improved upper bound on the relative distance of actual codes. At the scale of the second term, asymptotically optimal enumerators share a limiting weighted spectrum. The argument uses a mixed boundary problem, separating polynomials and the Dirichlet Airy operator.",
     "lean": "The companion checks selected moment, cutoff, transfer and spectral rigidity deductions under explicit hypotheses. The analytic estimates and limiting arguments needed for the complete asymptotic theorem remain in the paper."
   },
   {

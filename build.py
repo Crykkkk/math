@@ -3,7 +3,7 @@ from datetime import date
 from html import escape as esc
 from pathlib import Path
 from math import pi, sin, cos
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import json
 import re
 import shutil
@@ -13,6 +13,7 @@ REPO = "https://github.com/Crykkkk/math"
 ORCID = "https://orcid.org/0009-0005-2936-1832"
 SITE = Path("_site")
 papers = json.loads(Path("papers.json").read_text())
+papers.sort(key=lambda p: date.fromisoformat(p["date"]), reverse=True)
 SITE.mkdir(exist_ok=True)
 shutil.copyfile("style.css", SITE / "style.css")
 
@@ -59,9 +60,10 @@ def document(title, description, content, slug="", metadata=""):
 
 def linkset(p, prefix):
     links = [(prefix+'paper.pdf','PDF'), (prefix+'cite.bib','BibTeX')]
+    if (Path('preprints')/p['slug']/'source').is_dir():
+        links.append((REPO+'/tree/main/preprints/'+p['slug']+'/source','TeX ↗'))
     if p.get('lean'):
-        links.extend([(REPO+'/tree/main/preprints/'+p['slug']+'/source','TeX ↗'),
-                      (REPO+'/tree/main/lean','Partial Lean proofs ↗')])
+        links.append((REPO+'/tree/main/lean','Partial Lean proofs ↗'))
     if p.get('hexagon'):
         links.append(('https://hexagonmath.org/'+p['hexagon'],'Hexagon ↗'))
     return '<div class="links">' + ''.join(f'<a href="{href}">{name}</a>' for href,name in links) + '</div>'
@@ -70,8 +72,15 @@ def linkset(p, prefix):
 with ZipFile(SITE / "lean.zip", "w", ZIP_DEFLATED) as archive:
     names = ['lean-toolchain','lakefile.toml','lake-manifest.json','check.sh','audit.txt','README.md']
     for f in sorted(Path("lean").glob("*.lean")) + [Path("lean")/n for n in names]:
-        archive.write(f)
+        entry = ZipInfo(f.as_posix())
+        entry.external_attr = (0o100755 if f.name == "check.sh" else 0o100644) << 16
+        archive.writestr(entry, f.read_bytes(), compress_type=ZIP_DEFLATED)
 
+def heading(title):
+    return esc(title).replace("Angel–Spinka", '<span class="pair">Angel–Spinka</span>')
+
+
+readme_rows = []
 rows = []
 urls = [URL]
 for p in papers:
@@ -85,9 +94,18 @@ for p in papers:
     shutil.copyfile(pdf,directory/'paper.pdf')
     stamp = f'<time datetime="{d}">{d:%d %b %Y}</time>'
     rows.append(f'''<article><div class="meta">{stamp}<span>{esc(p['area'])}</span></div>
-<div><h2><a href="{s}/">{esc(t)}</a></h2><p>{esc(p["summary"])}</p>
+<div><h2><a href="{s}/">{heading(t)}</a></h2><p>{esc(p["summary"])}</p>
 {linkset(p,s+'/')}</div></article>''')
+    materials = [f"[PDF]({pdf})"]
+    if (pdf.parent / 'source').is_dir():
+        materials.append(f"[TeX]({pdf.parent}/source)")
+    if p.get("lean"):
+        materials.append("[Partial Lean proofs](lean)")
     hx = p.get('hexagon')
+    if hx:
+        assert re.fullmatch(r'[0-9]{4}\.[0-9]+v[0-9]+', hx)
+        materials.append(f"[Hexagon {hx}](https://hexagonmath.org/{hx})")
+    readme_rows.append(f"| {d} | [{t}]({URL}{s}/) | {' · '.join(materials)} |")
     source = 'https://hexagonmath.org/'+hx if hx else URL+s+'/'
     note = 'Hexagon preprint '+hx if hx else 'Research draft'
     bib = f"""@misc{{Chen{d.year}{s.replace('-','')},
@@ -110,13 +128,15 @@ for p in papers:
 <a href="{source}">Hexagon {hx}</a> by Ruiyang Chen, licensed under
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 The Hexagon record describes the use of AI and the extent of human verification.</p>'''
-    else:
+    elif p.get('lean'):
         info = f'''<h2>What Lean checks</h2><p>{esc(p['lean'])}</p>
 <div class="links"><a href="../lean.zip">Download Lean project</a>
 <a href="{REPO}/tree/main/lean">Coverage by module ↗</a></div>
 <h2>Provenance</h2><p>Under the contributor’s direction, OpenAI models developed the arguments, drafted the manuscript and carried out separate checks. The full asymptotic theorem has not been formalized. See the disclosure in the paper for details.</p>'''
+    else:
+        info = '<h2>Provenance</h2><p>' + esc(p['provenance']) + '</p>' if p.get('provenance') else ''
     content = f'''<section class="detail"><a class="back" href="../#papers">← All preprints</a>
-<div class="meta">{stamp}<span>{esc(p['area'])}</span></div><h1>{esc(t)}</h1>
+<div class="meta">{stamp}<span>{esc(p['area'])}</span></div><h1>{heading(t)}</h1>
 <p class="byline"><a href="{ORCID}">Ruiyang Chen</a> · Research draft</p>{linkset(p,'')}
 <h2>Abstract</h2><p>{esc(p['abstract'])}</p>{info}
 <details><summary>Cite this paper</summary><pre>{esc(bib)}</pre></details></section>'''
@@ -130,3 +150,11 @@ intro = f'''<section class="intro"><div><div class="label">Research archive</div
 (SITE/'index.html').write_text(document('Mathematics', 'Research preprints and Lean formalizations in coding theory, combinatorial optimization and probability by Ruiyang Chen.',intro))
 (SITE/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
+
+# Keep the GitHub index and individual pages on the same publication list.
+readme = Path("README.md")
+begin, end = "<!-- papers -->", "<!-- /papers -->"
+before, after = readme.read_text().split(begin)
+after = after.split(end)[1]
+table = ["| Date | Preprint | Materials |", "| --- | --- | --- |", *readme_rows]
+readme.write_text(before + begin + "\n" + "\n".join(table) + "\n" + end + after)
