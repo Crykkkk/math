@@ -1,75 +1,34 @@
-:root{--paper:#fcfbf7;--ink:#172739;--blue:#214c98;--muted:#4b5d6b;--line:#cbd2d5;--serif:Georgia,'Times New Roman',serif}
-*{box-sizing:border-box}
-html{background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-body{max-width:1080px;padding:0 5%;margin:auto}
-a{color:var(--blue);text-decoration:none;text-underline-offset:.22em;text-decoration-thickness:1px}
-a:hover,a:focus-visible,p a{text-decoration:underline}
-a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
-header,nav,footer,.intro,.section-title,.links,.meta{display:flex;align-items:center}
-header,.intro,.section-title{justify-content:space-between}
-header,footer{padding:22px 0;font-size:14px}
-header{border-bottom:1px solid var(--line)}
-nav,footer,.links{gap:24px;flex-wrap:wrap}
-.wordmark{color:var(--ink);font:600 20px var(--serif);letter-spacing:-.55px}
-.wordmark span{font:26px var(--serif);margin-right:8px;color:var(--blue);vertical-align:-2px}
-.intro{padding:36px 0 46px;position:relative}
-.weave{width:29%;margin-right:3%;color:var(--blue)}
-.label,.meta{font:12px/1.6 'SFMono-Regular',Consolas,'Liberation Mono',monospace;color:var(--muted)}
-.label{color:var(--blue);text-transform:uppercase;letter-spacing:.14em;font-weight:bold}
-h1,h2,p{margin:0}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.16;letter-spacing:-.026em;text-wrap:balance}
-h1{font-size:clamp(55px,7vw,84px);letter-spacing:-.05em;margin:10px 0 15px}
-p{color:var(--muted);max-width:68ch}
-.intro p{font:19px/1.6 var(--serif)}
-.section-title{border-bottom:1.5px solid var(--ink);padding-bottom:12px;align-items:baseline}
-.section-title h2{font-size:34px}
-.section-title a,.links,.back{font-size:14px;font-weight:500}
-article{padding:30px 0;display:grid;grid-template-columns:24% 1fr;gap:12px;border-bottom:1px solid var(--line)}
-.meta{gap:5px;flex-direction:column;align-items:start;padding:4px 0}
-.meta span{color:var(--blue)}
-article h2{font-size:clamp(25px,2.5vw,30px)}
-article h2 a{color:inherit}
-article h2 a:hover{color:var(--blue)}
-article p{margin-top:10px;font-size:16px}
-.links{margin-top:15px;gap:6px 22px}
-.links a{border-bottom:1px solid #b1bfd4}
-.links a:hover{border-color:currentColor;text-decoration:none}
-footer{padding:30px 0 44px}
-.detail{padding:38px 0 56px;max-width:780px;margin:auto}
-.detail h1{font-size:clamp(37px,5vw,56px);letter-spacing:-.035em;margin:15px 0 20px}
-.detail .meta{margin-top:36px}
-.detail .meta,.byline{flex-direction:row;gap:20px;flex-wrap:wrap}
-.detail h2{font-size:28px;margin:36px 0 12px}
-.detail p{font:20px/1.63 var(--serif);color:var(--ink)}
-.detail .byline{font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--muted)}
-.detail .links{margin-top:18px}
-details{margin-top:42px;padding:16px 0;border-block:1px solid var(--line)}
-summary{cursor:pointer;color:var(--blue)}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
-@media(min-width:1080px){body{padding:0 50px}}
-@media(max-width:760px){
-  article{display:block;padding:24px 0}
-  .meta,.detail .meta{flex-direction:row;flex-wrap:wrap;gap:4px 14px;padding:0 0 10px}
-  .intro{padding:42px 0 48px}
-  .intro p{font-size:17px}
-  .weave{margin:0;width:25%}
-  .detail p{font-size:18px}
+body {
+  max-width: 46em;
+  margin: 2.5em auto;
+  padding: 0 1.25em;
+  color: #202020;
+  background: white;
+  font: 17px/1.45 Georgia, "Times New Roman", serif;
 }
-@media(max-width:600px){
-  body{padding:0 6%}
-  .wordmark{font-size:17px}
-  .wordmark span{display:none}
-  nav{gap:12px}
-  header{font-size:13px;padding:18px 0}
-  .intro{display:block;padding:38px 0}
-  h1{font-size:clamp(39px,11vw,56px);margin:20px 0 12px}
-  .weave{position:absolute;width:72px;top:10px;right:-3px}
-  .label{font-size:11px}
-  .section-title h2{font-size:28px}
-  .links{gap:7px 15px}
-  .detail h1{font-size:35px}
-  .detail{padding-top:24px}
+a { color: #16478c; text-decoration: none }
+a:hover, a:focus-visible { text-decoration: underline }
+h1, h2, h3 { line-height: 1.28 }
+h1 { font-size: 1.8em; margin: 0 0 .25em }
+h2 { font-size: 1.35em; margin: 1.35em 0 .7em }
+h3 { font-size: 1.04em; margin: 0 }
+p { margin: 0 }
+.profile { margin-top: .2em }
+ul { padding-left: 1.2em; margin: 0 }
+li { padding-left: .15em; margin-bottom: 1.2em; break-inside: avoid }
+.meta, .links { font-size: .93em }
+.meta { color: #555; margin: .13em 0 }
+.links a { white-space: nowrap; margin-right: .35em }
+.pair { white-space: nowrap }
+.detail h1 { font-size: 1.6em; margin: 1em 0 .4em }
+.detail h2 { font-size: 1.22em; margin: 1.25em 0 .3em }
+.detail p { line-height: 1.55 }
+.detail .links { margin-top: .45em }
+details { margin-top: 1.5em }
+summary { cursor: pointer; color: #16478c }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85em }
+@media (max-width: 600px) {
+  body { margin: 1.45em auto; font-size: 16px }
+  .links { line-height: 1.75 }
+  h1 { font-size: 1.65em }
 }
-.pair{white-space:nowrap}
-@media(max-width:360px){nav{gap:9px;font-size:12px}.wordmark{font-size:15px}.weave{width:60px}}
-@media print{header,.weave,.links,footer,.back,details{display:none}article{break-inside:avoid}body{padding:0}html{background:white}}

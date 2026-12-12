@@ -2,7 +2,6 @@
 from datetime import date
 from html import escape as esc
 from pathlib import Path
-from math import pi, sin, cos
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import json
 import re
@@ -16,19 +15,6 @@ papers = json.loads(Path("papers.json").read_text())
 papers.sort(key=lambda p: date.fromisoformat(p["date"]), reverse=True)
 SITE.mkdir(exist_ok=True)
 shutil.copyfile("style.css", SITE / "style.css")
-
-
-def weave():
-    """Chords joining angles t and 4t + π/6."""
-    def pt(t):
-        return f"{160+145*cos(t):.2f},{160+145*sin(t):.2f}"
-    lines = []
-    for i in range(168):
-        t = 2*pi*i/168
-        lines.append(f'<path d="M{pt(t)} L{pt(4*t+pi/6)}"/>')
-    return ('<svg class="weave" viewBox="0 0 320 320" aria-hidden="true" '
-            'fill="none" stroke="currentColor" stroke-width=".85">'
-            '<circle cx="160" cy="160" r="145"/>' + ''.join(lines) + '</svg>')
 
 
 def document(title, description, content, slug="", metadata=""):
@@ -51,22 +37,19 @@ def document(title, description, content, slug="", metadata=""):
 <link rel="stylesheet" href="{prefix}style.css">
 </head>
 <body>
-<header><a class="wordmark" href="{prefix}"><span aria-hidden="true">∑</span> Ruiyang Chen</a>
-<nav><a href="{prefix}#papers">Papers</a><a href="{REPO}/tree/main/lean">Lean ↗</a><a href="https://crykkkk.com/">Blog ↗</a></nav></header>
 <main>{content}</main>
-<footer><a href="{ORCID}">ORCID ↗</a><a href="{REPO}">GitHub ↗</a><a href="https://crykkkk.com/">Personal blog ↗</a></footer>
 </body></html>'''
 
 
 def linkset(p, prefix):
     links = [(prefix+'paper.pdf','PDF'), (prefix+'cite.bib','BibTeX')]
     if (Path('preprints')/p['slug']/'source').is_dir():
-        links.append((REPO+'/tree/main/preprints/'+p['slug']+'/source','TeX ↗'))
+        links.append((REPO+'/tree/main/preprints/'+p['slug']+'/source','TeX'))
     if p.get('lean'):
-        links.append((REPO+'/tree/main/lean','Partial Lean proofs ↗'))
+        links.append((REPO+'/tree/main/lean','Lean (partial)'))
     if p.get('hexagon'):
-        links.append(('https://hexagonmath.org/'+p['hexagon'],'Hexagon ↗'))
-    return '<div class="links">' + ''.join(f'<a href="{href}">{name}</a>' for href,name in links) + '</div>'
+        links.append(('https://hexagonmath.org/'+p['hexagon'],'Hexagon'))
+    return '<div class="links">' + ''.join(f'<a href="{href}">[{name}]</a> ' for href,name in links) + '</div>'
 
 
 with ZipFile(SITE / "lean.zip", "w", ZIP_DEFLATED) as archive:
@@ -93,9 +76,9 @@ for p in papers:
     assert pdf.read_bytes().startswith(b'%PDF-')
     shutil.copyfile(pdf,directory/'paper.pdf')
     stamp = f'<time datetime="{d}">{d:%d %b %Y}</time>'
-    rows.append(f'''<article><div class="meta">{stamp}<span>{esc(p['area'])}</span></div>
-<div><h2><a href="{s}/">{heading(t)}</a></h2><p>{esc(p["summary"])}</p>
-{linkset(p,s+'/')}</div></article>''')
+    rows.append(f'''<li><h3><a href="{s}/">{heading(t)}</a></h3>
+<p class="meta">{esc(p['area'])} · {stamp}</p>
+{linkset(p,s+'/')}</li>''')
     materials = [f"[PDF]({pdf})"]
     if (pdf.parent / 'source').is_dir():
         materials.append(f"[TeX]({pdf.parent}/source)")
@@ -131,23 +114,23 @@ The Hexagon record describes the use of AI and the extent of human verification.
     elif p.get('lean'):
         info = f'''<h2>What Lean checks</h2><p>{esc(p['lean'])}</p>
 <div class="links"><a href="../lean.zip">Download Lean project</a>
-<a href="{REPO}/tree/main/lean">Coverage by module ↗</a></div>
+<a href="{REPO}/tree/main/lean">Coverage by module</a></div>
 <h2>Provenance</h2><p>Under the contributor’s direction, OpenAI models developed the arguments, drafted the manuscript and carried out separate checks. The full asymptotic theorem has not been formalized. See the disclosure in the paper for details.</p>'''
     else:
         info = '<h2>Provenance</h2><p>' + esc(p['provenance']) + '</p>' if p.get('provenance') else ''
-    content = f'''<section class="detail"><a class="back" href="../#papers">← All preprints</a>
-<div class="meta">{stamp}<span>{esc(p['area'])}</span></div><h1>{heading(t)}</h1>
-<p class="byline"><a href="{ORCID}">Ruiyang Chen</a> · Research draft</p>{linkset(p,'')}
+    content = f'''<section class="detail"><a class="back" href="../#papers">Ruiyang Chen · Preprints</a>
+<h1>{heading(t)}</h1>
+<p class="byline"><a href="{ORCID}">Ruiyang Chen</a> · {stamp} · Research draft</p>{linkset(p,'')}
 <h2>Abstract</h2><p>{esc(p['abstract'])}</p>{info}
 <details><summary>Cite this paper</summary><pre>{esc(bib)}</pre></details></section>'''
     (directory/'index.html').write_text(document(t,p['summary'],content,s,tags))
 
-intro = f'''<section class="intro"><div><div class="label">Research archive</div>
-<h1>Mathematics</h1>
-<p>Preprints and selected Lean proofs by <a href="{ORCID}">Ruiyang Chen</a>.<br>Shanghai Jiao Tong University</p></div>{weave()}</section>
-<section id="papers"><div class="section-title"><h2>Preprints</h2>
-<a href="{REPO}">View repository ↗</a></div>{''.join(rows)}</section>'''
-(SITE/'index.html').write_text(document('Mathematics', 'Research preprints and Lean formalizations in coding theory, combinatorial optimization and probability by Ruiyang Chen.',intro))
+intro = f'''<h1>Ruiyang Chen</h1>
+<p>Shanghai Jiao Tong University</p>
+<p class="profile"><a href="https://crykkkk.com/">Blog</a> · <a href="{REPO}">GitHub</a> · <a href="{ORCID}">ORCID</a></p>
+<h2 id="papers">Preprints</h2>
+<ul>{''.join(rows)}</ul>'''
+(SITE/'index.html').write_text(document('Preprints', 'Research preprints and Lean formalizations in coding theory, combinatorial optimization and probability by Ruiyang Chen.',intro))
 (SITE/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 
