@@ -1,6 +1,6 @@
 # Mathematics · Ruiyang Chen
 
-Research drafts in mathematics and theoretical computer science. [ORCID](https://orcid.org/0009-0005-2936-1832) · [Blog](https://crykkkk.com/)
+[Research archive](https://crykkkk.com/math/) · Research drafts in mathematics and theoretical computer science. [ORCID](https://orcid.org/0009-0005-2936-1832) · [Blog](https://crykkkk.com/)
 
 | Date | Preprint | Materials |
 | --- | --- | --- |
@@ -16,3 +16,7 @@ These are preprints. The two coding theory drafts use OpenAI models for proof de
 Run `sh lean/check.sh` with elan installed to build the pinned Lean 4 project and repeat the [axiom audit](lean/audit.txt). To typeset either coding theory draft, run `pdflatex main.tex` three times in its source directory.
 
 The two Hexagon PDFs are unmodified copies credited to Ruiyang Chen under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See their linked records for details of AI use and human verification. This license applies only to those two PDFs.
+
+## Research pages
+
+Each entry in [papers.json](papers.json) uses the PDF at `preprints/<slug>/paper.pdf`. Run `python3 build.py` with Python 3.9+ and preview `_site` using `python3 -m http.server --directory _site`. A push to main rebuilds and deploys the site with GitHub Pages. The repository itself is public, including files outside the website.
