@@ -1,0 +1,10 @@
+Quantum: 56 theorem declarations (including generated declarations)
+PauliMatrices: 75 theorem declarations (including generated declarations)
+Angle: 14 theorem declarations (including generated declarations)
+Separation: 34 theorem declarations (including generated declarations)
+Charts: 11 theorem declarations (including generated declarations)
+Residues: 5 theorem declarations (including generated declarations)
+Binary: 22 theorem declarations (including generated declarations)
+Transfer: 22 theorem declarations (including generated declarations)
+PASS. Checked 239 theorem declarations in 8 modules.
+Transitive axioms: [propext, Classical.choice, Quot.sound]

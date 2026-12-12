@@ -1,0 +1,750 @@
+% Prepared for pdfLaTeX. Run twice for cross-references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,microtype,flafter,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal!65!black,urlcolor=teal!65!black]{hyperref}
+\hypersetup{pdfauthor={Ruiyang Chen},pdftitle={A sharp shadow-enumerator bound on the distance of qubit codes},pdfsubject={Coding theory}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.10}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\allowdisplaybreaks[2]
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\co}{\succeq}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\mass}{\mathcal A}
+\newcommand{\res}{\mathcal R}
+\newcommand{\cell}{\mathcal U}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\gap}{\operatorname{gap}}
+\begin{document}
+\begin{center}
+{\Large\bfseries A sharp shadow-enumerator bound\\[3pt] on the distance of qubit codes\par}
+\vspace{7pt}
+{\large Ruiyang Chen\par}
+\vspace{3pt}
+12 December 2026 \quad$\cdot$\quad Research draft
+\end{center}
+\begin{abstract}
+We prove that the relative distance of any sequence of qubit codes of dimension at least two has limit superior at most $\delta=0.3015725421\ldots$. This strictly improves the bound $(3-\sqrt3)/4$ of Rains, including for degenerate and nonadditive codes of vanishing rate. For every subexponential dimension sequence, the bound is sharp for the real linear program with the two weight enumerators and the shadow. The constant is given by a boundary derivative for a mixed boundary problem on a spherical quadrilateral. The converse uses a single signed integral to control two families of low coefficients, followed by three Cauchy evaluations whose crossed residues agree in absolute normalization. A moment identity proves the strict improvement without numerical computation.
+\end{abstract}
+
+\section{The distance question}\label{sec:intro}
+Let $\mathcal Q\subset (\C^2)^{\otimes n}$ be a subspace of dimension $K\ge2$, and let $\Pi$ be its orthogonal projector. Its distance $d(\mathcal Q)$ is the smallest weight of a Pauli tensor $E$ for which $\Pi E\Pi$ is not a scalar multiple of $\Pi$. This is the exact error-detection distance. Pauli tensors on a fixed set span the operators supported on that set.
+
+\begin{thm}\label{thm:code}
+For every sequence of such subspaces with lengths tending to infinity,
+\[
+  \boxed{\displaystyle\limsup\frac{d(\mathcal Q)}{n}\le\delta
+     \le \frac{155}{492}<\frac{3-\sqrt3}{4}.}
+\]
+Here $\delta$ is the boundary derivative in \eqref{eq:delta}. In particular the asymptotic upper bound of Rains \cite[Theorem 5.6]{Rains} cannot be attained.
+\end{thm}
+
+The question of attainment is recorded in the QIQCOP Zoo \cite{Zoo}. The quantifiers matter. An upper bound of zero on the asymptotic rate still permits codes with $K=2$ at arbitrarily large lengths. Theorem~\ref{thm:code} applies to that case and imposes no condition on the growth of $K$. It uses only the weight and shadow constraints of Shor--Laflamme and Rains \cite{SL,QW,Shadow}. No assertion of achievability by actual codes is made.
+
+\paragraph{The linear program.}
+All forms below are real homogeneous polynomials of degree $n$. Write $A(z)=A(1,z)$ and $A_j=[z^j]A(z)$, and use $A\co0$ for coefficientwise nonnegativity. For a nonzero form put $\ord P=\min\{j:P_j\ne0\}$. Products of substitutions act on column vectors, from right to left. Define
+\[
+ M(x,y)=\left(\frac{x+3y}2,\frac{x-y}2\right),\quad
+ R(x,y)=(x,-y),\qquad T(z)=\frac{1-z}{1+3z}.
+\]
+For $2\le K\le2^n$ an integer, let $D(n,K)$ be the largest $\ord(B-A)$ under
+\begin{equation}\label{eq:lp}
+ A_0=B_0=1,\qquad A\co0,\qquad B=K A\circ M,\quad B-A\co0,
+ \qquad S=A\circ RM\co0.
+\end{equation}
+A feasible pair exists by taking any $K$-dimensional subspace. Since $M^2=I$, the equality $B=A$ would imply $A=K^2 A$.
+
+\begin{thm}\label{thm:lp}
+For every choice of $K=K_n$ as above,
+\[
+ \limsup_{n\to\infty}\frac{D(n,K_n)}n\le\delta.
+ \qquad
+ \text{If }\log K_n=o(n),\quad
+ \lim_{n\to\infty}\frac{D(n,K_n)}n=\delta.
+\]
+\end{thm}
+For a form $W$ with $W_0=1$, let $\gap W=\min\{j>0:W_j\ne0\}$. We also obtain the following two sharp asymptotics.
+\begin{cor}\label{cor:four}
+The largest gap of a form satisfying
+\[
+ W_0=1,\quad W\co0,\quad W\circ M=W,\quad W\circ RM\co0
+\]
+is $\delta n+o(n)$ through all lengths. The same formula holds with the additional Type IV condition $W\circ R=W$ through all even lengths.
+\end{cor}
+For example, the upper bound in the corollary applies to trace-Hermitian self-dual additive codes over $\mathbb F_4$. A short character argument is given in Section~\ref{sec:lower}.
+
+\paragraph{Related work.}
+Rains \cite{Rains} used invariant theory, coefficient signs and shadows to obtain a common bound for several self-dual and quantum problems. The quantum rate bounds of Zhang and Chen \cite{ZC} treat a different optimization and explicitly distinguish the qubit distance bound near their zero-rate endpoint. The ordinary half-rate Delsarte program is also different. The use of a harmonic potential for Krawtchouk constraints is indebted to Salmon \cite{Salmon,Salmon2}. Yang's public proof notes \cite{Yang} give $1-\log 2=0.3068528\ldots$ at half rate for the ordinary quaternary Delsarte program. Here the shadow sign and the gap in a \emph{difference} of enumerators both enter the converse. A companion manuscript \cite{TypeII} uses a related mixed boundary method for doubly even binary enumerators. Neither proof depends on the other.
+
+\paragraph{Proof outline.}
+Section~\ref{sec:sign} gives three signs for the difference $P=B-A$ and its transforms. Sections~\ref{sec:kernel}--\ref{sec:dual} turn a single slit in the unit disk into a region on the sphere with three boundary components. A holomorphic multiplier lets us view the three forms as local expressions of one function. Sections~\ref{sec:low}--\ref{sec:close} prove the upper bound. Low indices in two of the expressions can be large. Their sizes are first controlled at their own saddle radii. When the contours move to these radii they cross evaluation poles. The key is to keep the resulting residues and compare them across charts. Section~\ref{sec:lower} proves the matching lower bound by separation and differentiation. Appendix~\ref{app:num} describes the independent numerical evaluation of $\delta$.
+
+\section{The difference of enumerators}\label{sec:sign}
+For a code use the phase-free tensor basis $\{I,X,Y,Z\}^{\otimes n}$, with weight the number of nonidentity factors. Set
+\[
+ A_j=\frac1{K^2}\sum_{\wt E=j}(\Tr\Pi E)^2,\qquad
+ B_j=\frac1K\sum_{\wt E=j}\Tr(\Pi E\Pi E).
+\]
+Both constant coefficients are one. On the code space write $C_E$ for the compression of $E$. Its contribution to $B_j-A_j$ is
+\[
+ K^{-1}\|C_E-K^{-1}\Tr(C_E) I_K\|_{\rm HS}^2.
+\]
+Thus $P=B-A\co0$ and $\ord P=d(\mathcal Q)$. There is a nonscalar compression because all Pauli tensors together span the full matrix algebra and $K\ge2$.
+
+To see the transforms, expand one copy of the projector as
+$\Pi=2^{-n}\sum_F(\Tr\Pi F) F$. Conjugation by $E$ multiplies $F$ by its commutation sign. Summing that sign against the weight monomial of $E$ gives $x+3y$ at each identity position of $F$ and $x-y$ elsewhere. This proves $B=K A\circ M$. Replace the expanded projector by
+$\widetilde\Pi=Y^{\otimes n}\overline\Pi Y^{\otimes n}$. Each nonidentity Pauli factor then contributes a further minus sign. The resulting enumerator is $KS$, and each summand is nonnegative since $\Tr(\Pi E\widetilde\Pi E)$ is the trace of a product of positive semidefinite matrices. This proves \eqref{eq:lp}.
+
+For any feasible pair define
+\[
+ P=B-A,\qquad Q=P\circ M,\qquad Z=P\circ RM,\qquad d=\ord P .
+\]
+The identities $M^2=I$ and $MRM=-RMR$ give
+\[
+ Q=(K-1/K)A-P/K,\qquad Z_j=(K(-1)^{n+j}-1)S_j .
+\]
+Consequently
+\begin{equation}\label{eq:signs}
+ P\co0,\qquad Q+P/K\co0,\qquad Q_j\ge0\quad(j<d),\qquad
+ (-1)^{n+j} Z_j=|Z_j|.
+\end{equation}
+All further estimates for the upper bound are uniform in $K$. In particular no sign is imposed on the high coefficients of $Q$ beyond \eqref{eq:signs}.
+
+
+\section{A disk potential and a strict inequality}\label{sec:kernel}
+Use the stereographic coordinate $\sqrt3\,z$ on the unit sphere. Thus the length element is $2\sqrt3\,|dz|/(1+3|z|^2)$. Consider
+\[
+ \cell=\{0<\arg z<\pi/2,\quad |1+3z|>2,\quad |z|<1\}.
+\]
+Its positively ordered vertices are $O=1$, $A_*=i$, $B_*=i/\sqrt3$ and $C=1/3$. Let $p$ be the finite-energy solution of
+\begin{equation}\label{eq:poisson}
+ \Delta_{\sph}p=-\tfrac12,\qquad p|_{OA_*}=0,\qquad
+ \partial_\nu p=0\quad\text{on the other three sides}.
+\end{equation}
+The Laplacian is $\operatorname{div}\nabla$ and $\nu$ is the outward normal. The energy method gives existence and uniqueness since the Dirichlet arc is nonempty. Testing against the negative part gives $p\ge0$.
+
+All Neumann sides lie on great circles. The right angles at the two ends of the Dirichlet arc are removed by even reflection, which continues that arc smoothly. At $C$ the two mirrors meet at right angles. At $B_*$ the angle is $2\pi/3$. In stereographic coordinates centered there, subtract a smooth radial particular solution. The harmonic remainder in the straight sector with Neumann sides has a constant term and modes of orders $3j/2$ for $j\ge1$, by separation of variables and finite energy. Thus $p$ is Lipschitz up to the boundary, with $\nabla p=0$ at $B_*,C$.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.995\linewidth]{qubit-geometry.pdf}
+ \caption{Left, the mixed boundary problem and its slit after reflection. Right, the three omitted sets in the $w$-plane. The dashed circle touches the two outer sets at $\pm R_0$. The two panels use different scales.}
+ \label{fig:q}
+\end{figure}
+
+\subsection{The sign of the source on the slit}
+Reflect across the axes. In the first quadrant inside $|1+3z|=2$ use $p(z)=p(T(z))$ and then restore the axis symmetries. This is consistent because $T(z)=\bar z$ on the mirror. In its interior $\re T(z)\ge0$, $|T(z)|\le1$ and $|1+3T(z)|\ge2$. The map $T$ is a spherical isometry. Set
+\[
+ U(z)=p(z)+\tfrac12\log\frac{1+3|z|^2}{4},\qquad
+ \mathcal L=i[-1/\sqrt3,1/\sqrt3].
+\]
+The logarithmic term has spherical Laplacian $1/2$. The continuous function $U$ vanishes on $|z|=1$ and is harmonic off $\mathcal L$ in the disk. On the slit both of the following equalities hold,
+\begin{equation}\label{eq:slit}
+ U(z)=\log|(1\pm3z)/2|+U(T(\pm z)).
+\end{equation}
+
+\begin{lem}\label{lem:green}
+There is a positive nonatomic measure $\mu$ on $[0,1/3]$, of mass $1/6$, such that
+\begin{equation}\label{eq:green}
+ U(z)=\int\log\left|\frac{z^2+s}{1+s z^2}\right|\dd\mu(s).
+\end{equation}
+\end{lem}
+\begin{proof}
+The critical point is the sign of the jump across the slit. In the lens
+\[
+ \re z>0,\quad\im z>0,\quad |1+3z|<2,\quad |T(-z)|<1
+\]
+compare $p(T(z))$ and $p(T(-z))$. Both arguments lie in the original or reflected cell. Indeed
+$\re T(-z)=(1-3|z|^2-2\re z)/|1-3z|^2>0$
+and $|1+3T(-z)|=4/|1-3z|>2$. Their difference is harmonic. It vanishes on the imaginary axis and is nonnegative on $|T(-z)|=1$. No open interval of the real axis bounds the lens, since $|T(-z)|<1$ requires $|z|^2>\re z$. On $|1+3z|=2$ the first argument is on the circular mirror and the second on the imaginary-axis mirror, so the normal derivative of the difference is zero. The mixed maximum principle gives $p(T(z))\ge p(T(-z))$. The lens reaches every interior point of the upper half of the slit.
+
+Thus across each open half-slit $U$ is locally the maximum of two harmonic continuations. Continuity removes the remaining isolated points for subharmonicity. The disk Green representation now gives \eqref{eq:green} by pairing the sources at $\pm i\sqrt s$. There are no atoms since $U$ is finite and continuous. The support is compactly inside the disk.
+
+For the mass, $0,1,-1$ form an equilateral orbit under $T$ and negation. Their spherical Voronoi cells have equal area, with the cell of zero given by $|1\pm3z|\le2$. The cap $|z|\le1$ has area $3\pi$, and removing this cell leaves four copies of $\cell$. Hence $4|\cell|=5\pi/3$. The outward flux of $U$ around the unit circle is $2\pi(3/4)-5\pi/6=2\pi/3$, by \eqref{eq:poisson} on these four copies. Each kernel in \eqref{eq:green} contributes $4\pi$, proving the mass assertion.
+\end{proof}
+
+\subsection{The derivative and a moment}
+Write $2\partial_z=\partial_{\re z}-i\partial_{\im z}$. Off the slit define
+\begin{align}
+ D(z)&=2z\partial_z U(z)
+   =2\int\frac{z^2(1-s^2)}{(z^2+s)(1+sz^2)}\dd\mu(s),\label{eq:D}\\
+ q(\theta)&=D(e^{i\theta})
+    =2\int\frac{1-s^2}{1+s^2+2s\cos2\theta}\dd\mu(s),\qquad
+ \delta=q(0)=\partial_r U(r)\big|_{r=1}.\label{eq:delta}
+\end{align}
+Here and below the disk boundary derivatives are from inside. The integral continues $D$ holomorphically across that circle. The function $q$ is even and $\pi$-periodic, and strictly increases on $(0,\pi/2)$. In the first quadrant inside the disk $\im D>0$ because the imaginary part of the integrand has the sign of $s(1-|z|^4)\im(z^2)$. On the positive real radius $D(r)$ increases strictly. On the imaginary radius $D(ir)$ decreases strictly for $1/\sqrt3<r<1$. These last two facts follow by writing the denominator after division by $z^2$ as $1+s^2+s(z^2+z^{-2})$. The corner gradients from \eqref{eq:poisson} give, by limits in the cell,
+\begin{equation}\label{eq:edge}
+ \tfrac14=D(C)<\delta<q(\pi/2)<D(B_*)=\tfrac12.
+\end{equation}
+
+Take expectation with respect to $6\mu$, let $u=(1-s)/(1+s)\in[1/2,1]$, and put $x=\cos\theta$. Then
+\[
+ q(\theta)=\tfrac13\E\frac{u}{u^2+(1-u^2)x^2},
+ \qquad \delta=\tfrac13\E u,\qquad
+ \kappa=q''(0)=\tfrac23\E[u(1-u^2)].
+\]
+The value $D(C)=1/4$ gives
+\begin{equation}\label{eq:moment}
+ 3\E\frac{u}{25-16u^2}=\tfrac14,\qquad
+ \E[(1-u)W(u)]=\tfrac14,\qquad W(u)=\frac{25+16u}{25-16u^2}.
+\end{equation}
+The increasing function $W$ takes endpoint values $11/7$ and $41/9$. Consequently
+\begin{equation}\label{eq:rains}
+ \frac{37}{132}\le\delta\le\frac{155}{492}<\frac{3-\sqrt3}{4}.
+\end{equation}
+The last comparison follows by squaring $3-4(155/492)>0$.
+
+We will use $\kappa\le1/10$. Indeed $u(1+u)/W(u)<3/5$. After clearing denominators the positive difference has numerator
+$75-77u-125u^2+80u^3+80u^4$. Its second derivative is at least $230$ on $[1/2,1]$, and its tangent at $3/4$ is $6+(11/2)(u-3/4)>0$. Multiply the inequality by $(1-u)W(u)$ and apply \eqref{eq:moment}. This proves the curvature bound. In particular,
+\begin{equation}\label{eq:angular}
+ 0\le q(\theta)-\delta
+  =\frac{1-x^2}{3}\E\frac{u(1-u^2)}{u^2+(1-u^2)x^2}
+ \le\frac{0.2(1-x^2)}{1+3x^2}.
+\end{equation}
+All terminating decimals in the inequalities of the proof denote exact rationals.
+
+
+\section{The domain with three boundary components}\label{sec:dual}
+Define
+\[
+ w(z)=\frac{D(z)}{3z(1-D(z))},\qquad
+ a(\theta)=\frac{q(\theta)}{3(1-q(\theta))},\qquad
+ v=a(0),\quad v_+=a(\pi/2),\quad c=\tfrac13.
+\]
+By \eqref{eq:edge}, $0<v<v_+<c$. Let $D_0$ be the closed star-shaped set with boundary
+$\Gamma=\{a(\theta)e^{i\theta}\}$. Put
+\[
+ \Omega=\widehat\C\setminus\big(D_0\cup T(D_0)\cup(-T(D_0))\big),
+ \qquad R_0=T(v)=1-4\delta/3.
+\]
+These closed sets lie in the interiors of the three respective Voronoi cells. In particular they are disjoint, and $\infty\in\Omega$.
+
+\subsection{A gradient as conformal coordinate}
+\begin{lem}\label{lem:map}
+The map $w$ carries $\cell$ conformally onto
+\[
+ \cell^*=\{w=\rho e^{-i\theta}:0<\theta<\pi/2,\quad
+             a(\theta)<\rho,\quad |1+3w|<2\}
+\]
+and extends to a homeomorphism of the closures.
+\end{lem}
+\begin{proof}
+In the interior $\im D>0$ and $\im(zw)>0$. There are no poles. The four edges can be followed explicitly.
+\begin{itemize}
+\item On $OA_*$ the image is $a(\theta)e^{-i\theta}$. On $CO$ the image lies on the positive real ray and joins $c$ to $v$.
+\item On $A_*B_*$, \eqref{eq:edge} and the monotonicity on the imaginary radius give a path on the negative imaginary ray from $-iv_+$ to $-i/\sqrt3$.
+\item On $B_*C$ the spherical reflection is $z\mapsto T(\bar z)$. Even reflection gives
+$U(T(\bar z))=U(z)-\log|(1+3z)/2|$ locally. Differentiating this identity gives $w(T(\bar z))=T(\overline{w(z)})$ in projective coordinates. For instance the derivative transforms by
+\[
+ D(T(\bar z))=\frac{3(1-\bar z)}4-
+ \frac{(1-\bar z)(1+3\bar z)}{4\bar z}\overline{D(z)} .
+\]
+Thus the image follows $|1+3w|=2$ from $-i/\sqrt3$ to $c$. It avoids $-1$, since $\im(zw)>0$ also on the open circular edge.
+\end{itemize}
+The two ray paths and the path in the circle punctured at $-1$ can be deformed with endpoints fixed to the corresponding simple arcs on their supporting curves. For any point off these curves and the radial graph, the winding number is therefore one inside $\cell^*$ and zero outside its closure. The graph is traversed with larger radii on its left. The argument principle counts exactly one preimage of each interior point, with multiplicity. Open mapping excludes a point on the boundary or in the exterior as an interior image. Both domains are Jordan domains, so the boundary correspondence follows.
+\end{proof}
+
+For the inverse $z=z(w)$ define on $\cell^*$
+\[
+ b(w)=U(z)-\log|1+3wz|,\qquad
+ H(w)=b(w)+\tfrac12\log(1+3|w|^2).
+\]
+Since $1+3wz=1/(1-D)$, the logarithm is finite. The function $b$ is harmonic. The defining identity $2\partial_z U=3w/(1+3wz)$ cancels the derivative of the inverse, giving
+\begin{equation}\label{eq:grad}
+ 2\partial_w b=-\frac{3z}{1+3wz},\qquad
+ d_b(w):=-2w\partial_w b(w)=D(z(w)).
+\end{equation}
+On the real axis the corresponding real derivative is $d_b(r)=-r\,db(r)/dr$.
+
+On each straight or circular mirror the normal derivative of $H$ vanishes. Indeed its differential equals that of
+\[
+ -\log\frac{|1+3wz|}{\sqrt{(1+3|w|^2)(1+3|z|^2)}}
+\]
+with $z$ held fixed. This quotient is the absolute normalized Hermitian pairing of the vectors $(1,\sqrt3\,w)$ and $(1,\sqrt3\,\bar z)$. Its square equals half of one plus the dot product of the corresponding sphere points. The points $w,\bar z$ are on the same great circle there, hence reflection in that circle fixes the second point and leaves the quotient unchanged.
+
+The images of the closed sector by $w,\bar w,-w,-\bar w$ fill the Voronoi cell of zero with the interior of $D_0$ removed. Their images under $T$ and $-T$ fill the other two cells outside their omitted sets. The spherical reflections permute these sectors. Extending $H$ evenly therefore gives a single function with $\Delta_{\sph}H=1/2$ in $\Omega$. At internal vertices boundedness gives removability after subtraction of a smooth particular solution. Thus $b=H-\tfrac12\log(1+3|w|^2)$ is harmonic at all finite points of $\Omega$, and $b(w)+\log|w|$ is harmonic near infinity. For finite arguments we have
+\begin{equation}\label{eq:btrans}
+ b(-w)=b(w),\qquad b(T(w))=b(w)+\log|(1+3w)/2|.
+\end{equation}
+On $\Gamma$ the inverse has modulus one in the corresponding reflected chart, so
+\begin{equation}\label{eq:bgraph}
+ b(w)=-\log(1+3|w|),\qquad d_b(w)=q(\arg w).
+\end{equation}
+These statements include analytic continuation through the boundary in local coordinates. In fact $D$ is analytic across the unit circle and the derivative of $a(\theta)e^{-i\theta}$ never vanishes. The local inverse continues there, also at the axes by reflection. Equation~\eqref{eq:btrans} gives the same continuation at the other two components.
+
+On $v<r<c$ the real inverse satisfies $c<z(r)<1$. It follows from \eqref{eq:grad} that
+\begin{equation}\label{eq:C}
+ \cc(r)=b(r)+\log(1+3r),\qquad \cc(v)=0,\qquad
+ \cc'(r)=\frac{3(1-z(r))}{(1+3r)(1+3rz(r))}>0.
+\end{equation}
+
+\subsection{Which points can the contours reach?}
+\begin{lem}\label{lem:near}
+For $t\in\Gamma$, one has $|T(t)|\ge R_0$, with equality only at $t=v$.
+\end{lem}
+\begin{proof}
+Write $t=ae^{i\theta}$ with $a=a(\theta)$ and $x=\cos\theta$. It suffices to treat $x\ge0$ because replacing $x>0$ by $-x$ strictly increases $|T(t)|$ at fixed $a$. By \eqref{eq:rains},
+\[
+ 0.28<\delta<0.316,\quad 0.129<v<0.154,\quad c<R_0<0.627.
+\]
+Since $a-v=(q-\delta)/(3(1-q)(1-\delta))$, \eqref{eq:angular} gives
+\[
+ a-v\le\frac{0.1(1-x^2)}{0.48+2.24x^2}.
+\]
+Indeed $(1-q)(1+3x^2)\ge0.484+2.252x^2$ and $0.2/(3\cdot0.684)<0.1$. Put $C_0=(9R_0^2-1)/(2+6R_0^2)$. Then $0<C_0<0.59$ and $C_0(a+v)<0.29$. The quadratic
+\[
+ 0.129(0.48+2.24x^2)-0.1(1+x)(x+0.29)
+ =0.18896x^2-0.129x+0.03292
+\]
+has negative discriminant. Thus for $0\le x<1$,
+$(a-v)(x+C_0(a+v))<v(1-x)$.
+Using $R_0=(1-v)/(1+3v)$, this is exactly
+\[
+ 1-R_0^2-(9R_0^2-1)a^2-(2+6R_0^2)ax>0,
+\]
+which proves the result. The minimum modulus over the whole neighbouring set occurs on its boundary since it excludes zero.
+\end{proof}
+
+\begin{lem}\label{lem:saddle}
+For $0<\theta\le\pi/2$ and $a(\theta)\le r\le R_0$,
+$b(re^{-i\theta})<b(r)$. On $[v,R_0]$, $d_b$ decreases from $\delta$ to $0$ and $d_b'(r)<0$ for $v<r\le R_0$.
+\end{lem}
+\begin{proof}
+In the part of $\Omega$ in the fourth quadrant one has $\im d_b>0$. Indeed $d_b$ is holomorphic there, real on the axes and on $\Gamma$, and tends to $1$ at infinity. The left omitted set lies in the left half-plane. On the other boundary in this quadrant put $w=T(t)$ for $t=\rho e^{i\theta}\in\Gamma$, $0<\theta<\pi$. Differentiating \eqref{eq:btrans} gives
+\begin{align}
+ d_b(T(t))&=\frac{3(1-t)}4-
+  \frac{(1-t)(1+3t)}{4t}d_b(t),\label{eq:dbtrans}\\
+ \im d_b(T(t))&=\frac{\sin\theta}{4\rho}
+       \big((1+3\rho^2)d_b(t)-3\rho^2\big)
+   =\frac{3(1-\rho)\sin\theta}{4(1+3\rho)}>0.\nonumber
+\end{align}
+Apply the harmonic minimum principle, then strictness by nonconstancy. The relevant arcs from $r$ to $re^{-i\theta}$ stay in the closed domain by Lemma~\ref{lem:near} and monotonicity of $a$. Their interiors lie in $\Omega$. Integrating $\partial_\theta b(re^{-i\theta})=-\im d_b(re^{-i\theta})$ proves the first assertion.
+
+On the open real interval Hopf's lemma for $\im d_b$ and the Cauchy--Riemann equations give $d_b'(r)<0$. By \eqref{eq:bgraph}, $d_b(v)=\delta$ and $d_b'(v)=0$, the latter by the nonzero boundary tangent and $q'(0)=0$. Substitution in \eqref{eq:dbtrans} yields
+\[
+ d_b(R_0)=0,\qquad
+ \left.\frac{d}{dt}d_b(T(t))\right|_{t=v}
+     =\frac{3(1-v)}{4v(1+3v)}>0.
+\]
+Since $T'(v)<0$ this includes the endpoint.
+\end{proof}
+
+\subsection{A single-valued multiplier}
+There exists a holomorphic function $\Psi_6$ on $\Omega$, with a zero of order six at infinity and no other zeros, satisfying
+\begin{equation}\label{eq:psi}
+ |\Psi_6(w)|=e^{6b(w)},\quad
+ \Psi_6(-w)=\Psi_6(w),\quad
+ \Psi_6(T(w))=((1+3w)/2)^6\Psi_6(w)
+\end{equation}
+where finite, and positive on $(v,R_0)$. To construct it, exponentiate a local holomorphic function with real part $6b$. On $\Gamma$ the imaginary increment is $-6q(\theta)\,d\theta$ by \eqref{eq:bgraph}. The angular mean of $q$ is $2\|\mu\|=1/3$ by \eqref{eq:delta}. Thus the period divided by $2\pi$ is $-2$. Both other periods equal this one by \eqref{eq:btrans}, since $-1/3$ is outside $D_0$. These loops generate the periods in the finite plane. At infinity the local form of $b$ yields the stated zero. The multiplier continues locally past the three boundaries. Real symmetry allows a phase positive on the indicated interval. Both transformation identities follow up to constants of modulus one from \eqref{eq:btrans}. For negation use the even order at infinity, and for $T$ evaluate at the fixed point $c$.
+
+
+\section{One integral controls two families of coefficients}\label{sec:low}
+Suppose that along a sequence of feasible pairs
+\begin{equation}\label{eq:contrary}
+ d/n\ge\alpha>\delta .
+\end{equation}
+Set $N=6\lceil n/6\rceil$, $\ell=N-n$, $\Psi=\Psi_6^{N/6}$ and
+\[
+ F(w)=\Psi(w)(1+w)^\ell P(w),\qquad
+ \mass=\max_{v\le r\le v_+}\frac{P(r)}{(1+3r)^n}>0 .
+\]
+The zero of $\Psi$ at infinity makes $F$ holomorphic there. By \eqref{eq:psi} and homogeneity its three local expressions are
+\begin{equation}\label{eq:charts}
+ \begin{aligned}
+ F(y)&=\Psi(y)(1+y)^\ell P(y),\\
+ F(T(y))&=\Psi(y)(1+y)^\ell Q(y),\\
+ F(-T(y))&=\Psi(y)(2y)^\ell Z(y).
+ \end{aligned}
+\end{equation}
+Indeed $1+T(y)=2(1+y)/(1+3y)$ and $1-T(y)=4y/(1+3y)$. On $\Gamma$ the first expression is $O(\mass)$ by positivity and \eqref{eq:bgraph}. The other expressions require more work.
+
+\subsection{Two saddle points for each low index}
+For $x=j/n$ define
+\[
+ h_x(s)=x\log s-\log(1+3s),\quad
+ H_x=\max_{v\le s\le v_+} h_x(s),\quad g_x(s)=b(s)+x\log s.
+\]
+Fix $0<\eta<\delta$ for now. Call indices with $x\le\delta-\eta$ low, and all others high. For low indices $P_j=0$ and $Q_j\ge0$. By Lemma~\ref{lem:saddle} there is a unique $s_x\in(v,R_0]$ with $d_b(s_x)=x$. It minimizes $g_x$ on $[v,R_0]$ since $s g_x'(s)=x-d_b(s)$. The values $s_x$ lie in a fixed compact subinterval of $(v,R_0]$ and $-s_xd_b'(s_x)$ has a positive uniform lower bound. Put
+\begin{equation}\label{eq:masses}
+ \begin{aligned}
+ L&=\sum_{j\ \mathrm{low}}(Q_j+|Z_j|)\exp\{n g_x(s_x)\},\\
+ J&=\sum_{j\ \mathrm{high}}(|Q_j|+|Z_j|)\exp\{n H_x\},\\
+ D_*&=\mass+J+n^3 L.
+ \end{aligned}
+\end{equation}
+All implicit constants may depend on the fixed cutoffs, independently of $n,K$ and of the feasible pair.
+
+In the last two charts deform each low summand separately in the $y$-plane, from $\Gamma$ to the graph $\Sigma_x$ of radius $\max(a(\theta),s_x)$. The swept region stays in $\overline\Omega$ by Lemma~\ref{lem:near}. This concerns the domain of the multiplier in the chart variable. On $\Sigma_x$ the function $b(y)+x\log|y|$ has exactly two maxima, at $\pm s_x$. On the circular parts this follows from Lemma~\ref{lem:saddle} and symmetry. Where $a(\theta)>s_x$, its value is $h_x(a(\theta))\le h_x(s_x)<g_x(s_x)$ since $h_x$ is decreasing beyond $v$ and $\cc(s_x)>0$ there by $s_x<v_+<c$.
+
+There are fixed angular neighbourhoods of both maxima on the circular parts, because $\inf s_x>v$. Away from them the loss is uniformly strict by compactness. The contours have uniformly bounded length. When $x=0$, the circle touches the adjacent sets at $\pm R_0$. Local continuation through those points and $d_b'(R_0)<0$ justify the same deformation and estimates, or one can take the limit from smaller circles for the contour identity.
+
+\subsection{Choosing opposite saddles in the two charts}
+\begin{lem}\label{lem:low}
+With the notation of \eqref{eq:masses},
+\[
+ L\ll\sqrt n\,(\mass+J).
+\]
+\end{lem}
+\begin{proof}
+Use the rational differential
+\[
+ F(w)D_1(w)\dd w,\qquad D_1(w)=w^{-2}\big(1+1/(5w)\big)^{80}.
+\]
+It is regular on $\Omega$, including infinity. Its integrals around the three omitted sets, counterclockwise about each set, sum to zero. The first chart contributes $O(\mass)$ and the high terms of the other charts contribute $O(J)$. The M\"obius maps are holomorphic on $D_0$ and preserve the contour orientations there.
+
+For a low term the integrand, apart from its coefficient, is $\Psi(y)y^j U_1(y)\dd y$. The two choices of $U_1$ are
+\begin{align*}
+ U_Q(y)&=(1+y)^\ell D_1(T(y))T'(y)
+     =-\frac{4(1+y)^\ell}{(1-y)^2}
+        \left(\frac{6-2y}{5(1-y)}\right)^{80},\\
+ U_Z(y)&=(2y)^\ell D_1(-T(y))(-T'(y))
+     =\frac{4(2y)^\ell}{(1-y)^2}
+        \left(\frac{4-8y}{5(1-y)}\right)^{80}.
+\end{align*}
+There is no pole at $-1/3$ and no pole is crossed in deforming to $\Sigma_x$. For either choice, with $s=s_x$, one has uniformly
+\begin{equation}\label{eq:gauss}
+ \frac{1}{2\pi i}\int_{\Sigma_x}\Psi(y)y^j U_1(y)\dd y
+ =
+ \frac{e^{ng_x(s)}e^{\ell b(s)}}{\sqrt{2\pi n(-s d_b'(s))}}
+ \left(s U_1(s)+(-1)^j(-s)U_1(-s)+o(1)\right).
+\end{equation}
+To verify this expansion, use a local analytic logarithm $\beta$ of $\Psi_6$ divided by six, real at $s$. The phase
+$\beta(se^{i\theta})+x(\log s+i\theta)$
+has first angular derivative $i(x-d_b(s))=0$ and second derivative $s d_b'(s)<0$ at zero. The extra factor $e^{\ell\beta}$ belongs to the amplitude. Bounded third derivatives in fixed neighbourhoods give a uniform Gaussian majorant after the change of variable $\theta\mapsto\sqrt n\,\theta$. Taylor expansion and the loss away from the two neighbourhoods give the first contribution. Evenness of $\Psi$ gives the other one, with the factor $-s$ from $dy/i=y\,d\theta$. The finitely many values of $\ell$ cause no loss of uniformity.
+
+The exponent $80$ selects the positive saddle for $Q$ and the negative one for $Z$. Indeed for $s\in[v,R_0]$, also $T(s)\in[v,R_0]$. From $0.129<v<R_0<0.627$ and $1/T(-s)=(1-3s)/(1+s)$ we get
+\[
+ 1+\frac{1}{5T(s)}>1.31,\qquad
+ \left|1-\frac1{5T(s)}\right|<0.69,\qquad
+ 0.88<1\pm\frac1{5T(-s)}<1.12.
+\]
+The other absolute factors in opposite contributions have ratio at most
+$((1+s)/(1-s))^{\ell+2}\le5^7$ in either order. Both
+$(1.31/1.12)^{80}$ and $(0.88/0.69)^{80}$ exceed $2\cdot5^7$. Thus the unwanted term has modulus at most half that of the selected term. The selected amplitudes are bounded away from zero.
+
+Now $sU_Q(s)<0$. Also $Z_j(-1)^j(-s)U_Z(-s)$ is negative when $Z_j\ne0$, since $\ell\equiv n\bmod 2$ and \eqref{eq:signs} holds. Taking real parts after dividing the integral identity by $2\pi i$, the low terms thus contribute at most $-c_1 L/\sqrt n$ for a fixed $c_1>0$ and large $n$. This proves the lemma.
+\end{proof}
+
+\section{Three Cauchy evaluations}\label{sec:cauchy}
+For finite $w\in\Omega$,
+\begin{equation}\label{eq:cauchy}
+ F(w)=-\frac1{2\pi i}\sum_{\gamma=\Gamma,T(\Gamma),-T(\Gamma)}
+   \int_\gamma F(\xi)\left(\frac1{\xi-w}-\frac1{\xi}\right)\dd\xi.
+\end{equation}
+The contours have the counterclockwise orientations used above. The subtraction removes the pole of the differential at infinity and the pole at zero is in an omitted set. In either chart $\xi=\sigma T(y)$ with $\sigma=\pm1$, the kernel is exactly
+\begin{equation}\label{eq:pullback}
+ \left(\frac1{\xi-w}-\frac1{\xi}\right)\dd\xi
+ =\left(\frac1{y-T(\sigma w)}-\frac1{y-1}\right)\dd y.
+\end{equation}
+Indeed this is the logarithmic differential of $(\xi-w)/\xi$. The first fraction on the right equals
+$(1+3\sigma w)/\big((1+3\sigma w)y-(1-\sigma w)\big)$,
+so it is zero if $T(\sigma w)=\infty$. The apparent singularity at $y=-1/3$ is removable for finite $w$.
+
+Let $r$ range over a fixed compact subinterval of $(v,c)$. Call a radius good if
+\begin{equation}\label{eq:good}
+ |s_x-r|\ge n^{-3},\quad |s_x-T(r)|\ge n^{-3}
+          \qquad(j\ \mathrm{low}).
+\end{equation}
+The excluded length is $O(n^{-2})$ because $|T'|$ is bounded below there. Apply \eqref{eq:cauchy} at $r,T(r),-T(-r)$. All three evaluations stay a positive distance from the original boundaries by symmetry and compactness. Leave the first chart and the high terms unchanged. Deform the low terms in the other two charts to $\Sigma_x$. The resulting contour integrals in total are $O(D_*)$. Indeed \eqref{eq:pullback} and \eqref{eq:good} bound the kernels by $O(n^3)$ on the circular parts, and compactness bounds them on the original parts. The absolute phase maximum is the one used to define $L$.
+
+For clarity, all possible evaluation poles in the two moving charts are shown below. An entry of modulus greater than one cannot be crossed. Each remaining entry $u$ is crossed exactly for the low indices with $s_x>|u|$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Evaluation $w$ & $Q$ chart, $T(w)$ & $Z$ chart, $T(-w)$\\
+\midrule
+$r$ & $T(r)$ & $(1+r)/(1-3r)$\\
+$T(r)$ & $r$ & $-(1+r)/(1-3r)$\\
+$-T(-r)$ & $-T(r)$ & $-r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each crossed pole contributes its summand with a \emph{positive} sign in \eqref{eq:cauchy}. Indeed the larger contour integral equals the smaller one plus $2\pi i$ times the residues, and the smaller contour has a minus sign in that formula.
+
+Define the nonnegative ordinary residue sum
+\[
+ \res(r)=2^{-n}\sum_{\substack{j\ \mathrm{low}\\s_x>T(r)}}Q_j T(r)^j .
+\]
+\begin{lem}\label{lem:three}
+For good $r$ in the indicated interval,
+\begin{align}
+ \left|\frac{P(r)}{(1+3r)^n}-\res(r)\right|
+        &\ll e^{-n\cc(r)}D_*,\label{eq:P}\\
+ \left|Q(r)-\sum_{\substack{j\ \mathrm{low}\\s_x>r}} Q_j r^j\right|
+        &\ll e^{-n b(r)}D_*,\label{eq:Q}\\
+ \sum_{j\ \mathrm{high}}|Z_j|r^j
+        &\le (1+3r)^n\res(r)+O(e^{-n b(r)}D_*).\label{eq:Z}
+\end{align}
+\end{lem}
+\begin{proof}
+Undo the prefactors in \eqref{eq:charts}. For the first row, the conversion from $Q$ at $T(r)$ to $P$ at $r$ multiplies each crossed summand by $((1+3r)/2)^n$, since $P=Q\circ M$. For the second row only the chart's own terms appear, with factor one.
+
+For the third row, use $F(-T(-r))=\Psi(-r)(-2r)^\ell Z(-r)$. The crossed terms from the $Z$ chart cancel on the left. All uncrossed $Z_j(-r)^j$ have the same sign by \eqref{eq:signs}, and include every high index. To evaluate the other residues observe that
+\[
+ Z(1,-r)=P(RMR(1,r))=P(-MRM(1,r))
+       =\left(-\frac{1+3r}{2}\right)^n Q(1,-T(r)).
+\]
+This scalar conversion holds term by term for the crossed $Q$ terms, since the multipliers in \eqref{eq:charts} are independent of the index. Equivalently the ratio of the two multipliers at $-T(r)$ and $-r$ is the displayed scalar by \eqref{eq:psi} and $\ell\equiv n\bmod2$. The first and third rows use exactly the same indices and absolute factors. Taking absolute values therefore gives \eqref{eq:Z}. In all rows the remaining factors after extracting the indicated exponentials are bounded because $r$ ranges over a compact subinterval and $\ell\le5$.
+\end{proof}
+
+
+\section{Closing the upper bound}\label{sec:close}
+\subsection{High indices}
+Fix a small $\epsilon>0$. For each $x\in[0,1]$ let $r_x$ maximize $h_x$ on $[v,v_+]$. This maximizer is unique and continuous in $x$, since the derivative in log radius is $x-3s/(1+3s)$. Choose $\tau>0$ independent of $x$ so that $v_++2\tau<c$ and on $I_x=[r_x+\tau,r_x+2\tau]$,
+\begin{equation}\label{eq:window}
+ H_x-h_x(r)<\epsilon,\qquad
+ \frac{P(r)}{(1+3r)^n}\le e^{\epsilon n}\mass .
+\end{equation}
+For the first use uniform continuity. For the second compare each monomial to its value at $r_x$, taking $2\tau/v<\epsilon$.
+
+Now choose $\eta>0$ sufficiently small. There exists $\lambda>0$ such that
+\begin{equation}\label{eq:gain}
+ g_x(r)\ge H_x+\lambda\qquad(r\in I_x,\ x\ge\delta-\eta).
+\end{equation}
+Indeed for $x\ge\delta$ we have $g_x(r_x)=H_x+\cc(r_x)\ge H_x$, and $g_x$ strictly increases to the right of $v$ up to $c$ by Lemma~\ref{lem:saddle}. Compactness gives a uniform gain on the shifted intervals. Continuity preserves a positive gain for $x$ slightly below $\delta$. This fixes the cutoff used in the previous two sections.
+
+At any good $r$ in these intervals, the uncrossed low terms on the left of \eqref{eq:Q} are nonnegative. Since $|Q_j|\le Q_j+2P_j/K$ by \eqref{eq:signs}, we get
+\[
+ \sum_{j\ \mathrm{high}}|Q_j|r^j\le 2P(r)/K+O(e^{-n b(r)}D_*).
+\]
+Combining \eqref{eq:P} and \eqref{eq:Z} gives
+\[
+ \sum_{j\ \mathrm{high}}|Z_j|r^j\le P(r)+O(e^{-n b(r)}D_*).
+\]
+For each high $j$ choose a good $r\in I_x$, possible by \eqref{eq:good}. Keep the $j$th term in each bound and multiply by $e^{n H_x}r^{-j}$. The two exponents arising from the main term and the error are controlled by \eqref{eq:window} and \eqref{eq:gain}, respectively. Summing gives
+\[
+ J\ll n e^{2\epsilon n}\mass+n e^{-\lambda n}D_*,
+ \qquad D_*\ll n^{7/2}(\mass+J)
+\]
+where the second estimate is Lemma~\ref{lem:low}. The term proportional to $n^{9/2}e^{-\lambda n}D_*$ can be absorbed for all large $n$. Thus
+\begin{equation}\label{eq:absorb}
+ D_*\le e^{3\epsilon n}\mass .
+\end{equation}
+The order of choices was $\epsilon,\tau,\eta$, followed by $n$ large. There is no requirement that $\lambda$ exceed $\epsilon$.
+
+\subsection{The ordinary residue sum cannot grow fast enough}
+Choose $v<r_1<r_2<v_+$ with $3r_2/(1+3r_2)<\alpha$, possible by \eqref{eq:contrary}. Use $3\epsilon<\cc(r_1)$ in the preceding argument. For $r_1\le r\le r'\le v_+$, the terms already present in $\res(r)$ can only decrease as the argument increases since $T$ is decreasing and $Q_j\ge0$ at low indices. Any new term enters when $s_x=T(t)$ for some $r\le t\le r'$. At entry its size is
+\[
+ 2^{-n}Q_j s_x^j
+ = Q_j e^{n g_x(s_x)}e^{-n\cc(t)}
+ \le Q_j e^{n g_x(s_x)}e^{-n\cc(r_1)}
+\]
+by \eqref{eq:btrans} and \eqref{eq:C}. Each index enters at most once. It follows that
+$\res(r')\le\res(r)+Le^{-n\cc(r_1)}$.
+For $V(r)=P(r)/(1+3r)^n$, equations~\eqref{eq:P} and~\eqref{eq:absorb} now imply for some fixed $\gamma>0$
+\begin{equation}\label{eq:monotone}
+ V(r')\le V(r)+O(e^{-\gamma n}\mass)
+       \quad(r_1\le r\le r'\le v_+,\ r,r'\text{ good}).
+\end{equation}
+
+On the other hand,
+\[
+ \frac{d\log V(t)}{d\log t}\ge n\left(\alpha-\frac{3t}{1+3t}\right)
+\]
+because all terms of $P$ have exponent at least $\alpha n$. Choose a good $r$ in $[r_1,(r_1+r_2)/2]$. Comparing it with $r_2$ gives $V(r)\le e^{-\gamma' n}\mass$ for some $\gamma'>0$. The maximum $\mass$ is attained at some $r_*\ge r_2$ since $V$ increases up to $r_2$. There is a good $r'\in[r,v_+]$ within $O(n^{-2})$ of $r_*$ by the excluded-length estimate. As $|d\log V/dt|\ll n$ on $[v,v_+]$, we have $V(r')\ge(1-o(1))\mass$. This contradicts \eqref{eq:monotone} and proves the upper bounds of Theorems~\ref{thm:lp} and~\ref{thm:code}.
+
+\section{Sharpness of the enumerator bound}\label{sec:lower}
+\subsection{Even forms by separation}
+For each even $m$ consider degree-$m$ forms invariant under $R,M$. This space $\mathcal V$ contains $(x^2+3y^2)^{m/2}$. We show that for every fixed $0<\alpha<\delta$ and every sufficiently large even $m$, it contains a nonnegative normalized form of gap at least $d_0=\lceil\alpha m\rceil$.
+
+Use the Hermitian inner product with diagonal weights $1/(3^j\binom mj)$. The substitutions $R,M$ are unitary by the symmetric tensor power in coordinates $(x,\sqrt3\,y)$. If the required form does not exist, there is a real even form $P^\perp$ orthogonal to $\mathcal V$ with coefficients $p_j$ satisfying
+\begin{equation}\label{eq:sep}
+ \sum_j|p_j|=1,\qquad p_0\ge0,\qquad p_j\ge0\quad(j\ge d_0).
+\end{equation}
+Indeed in the real space of even forms let $U_I$ be the coordinate subspace supported on $\{0\}\cup\{j\ge d_0:2\mid j\}$. The intersection $\mathcal V\cap U_I$ misses the strictly positive orthant there. Separating it from that open orthant gives a nonzero nonnegative vector in $U_I$ orthogonal to the intersection, absorbing the positive diagonal weights. Write this vector as a sum in $\mathcal V^\perp+U_I^\perp$. The first summand has the same indicated coordinates and is nonzero. Normalize it as in \eqref{eq:sep}.
+
+Write $G(z)=P^\perp(1,z)$. Then
+\begin{equation}\label{eq:trace}
+ G(z)+\left(\frac{1+3z}2\right)^m G(T(z))
+     +\left(\frac{1-3z}2\right)^m G(T(-z))=0 .
+\end{equation}
+The sum is the chart of the form $L_0=P^\perp+P^\perp\circ M+P^\perp\circ MR$. It is fixed by $R,M$ by evenness, $MRM=-RMR$ and $2\mid m$. Hence
+$\|L_0\|^2=3\langle P^\perp,L_0\rangle=0$.
+At zero this gives $G(1)=-2^{m-1}p_0\le0$.
+
+\begin{lem}\label{lem:slitbarrier}
+For every fixed $\varepsilon>0$ and all sufficiently large $m$, uniformly for the separators above,
+\[
+ \frac1m\log|G(z)|\le U(z)+\varepsilon\log\frac4{|1+3z^2|}
+ \qquad(|z|\le1,\ z\ne\pm B_*).
+\]
+\end{lem}
+\begin{proof}
+Put $H_1=m^{-1}\log|G|-U$ and $L_1=\log(4/|1+3z^2|)$. By \eqref{eq:sep}, $H_1\le -U$ throughout the disk and $H_1\le0$ on its boundary. The function $L_1$ is nonnegative and harmonic away from the two slit endpoints. It tends to infinity at those endpoints. If $H_1-\varepsilon L_1$ has a positive maximum, it is attained outside fixed neighbourhoods of the endpoints, independently of $m$, because $U$ is bounded. By subharmonicity off the slit and the outer boundary values, such a maximum must occur on the slit.
+
+For $z=iy$ in the open slit, both $u=T(\pm z)$ have positive real part and
+\[
+ |u|^2=\frac{1+y^2}{1+9y^2}\le1,\qquad 1+3u^2=\frac{4(1+3z^2)}{(1\pm3z)^2}.
+\]
+At a positive maximum, \eqref{eq:slit} and \eqref{eq:trace} give $H_1(z)\le H_1(u)+(\log2)/m$ for at least one of $u=T(\pm z)$. But
+\[
+ L_1(z)-L_1(u)=-2\log|(1\pm3z)/2|>0
+\]
+by the second identity. The lower bound is uniform on the remaining compact part of the slit. Thus $H_1(u)-\varepsilon L_1(u)$ is larger for all large $m$, a contradiction.
+\end{proof}
+
+By \eqref{eq:delta}, $U(e^{-h+i\theta})=-h q(\theta)+O(h^2)$ uniformly for small $h>0$. First fix $h$ so that the error is at most $h(\delta-\alpha)/4$ and the circle misses the slit. Then choose $\varepsilon$ small enough to make the added term in Lemma~\ref{lem:slitbarrier} at most the same amount there. Cauchy's coefficient inequality gives $|p_j|\le \exp(-m h(\delta-\alpha)/2)$ for $j<d_0$. Since the total absolute mass is one and all other coefficients are nonnegative, $G(1)>0$ for large $m$. This is the required contradiction. In particular there are even invariant forms of gap at least $(\delta-o(1))m$ at all even lengths.
+
+\subsection{All lengths and all subexponential dimensions}
+Let $W$ be such an even invariant form. Its shadow $W\circ RM=W$ is nonnegative. For an odd target length take $W$ of the preceding construction at the next larger even length $m$, and use
+\[
+ m^{-1}(\partial_x+\tfrac13\partial_y)W.
+\]
+The direction $(1,1/3)$ is fixed by $M$. Since $MR(1,1/3)=(0,2/3)$, the shadow of this derivative is $2\partial_y W/(3m)$. This gives a form with both signs, constant coefficient one, and gap loss at most one. Thus for every sufficiently large length $m$ there exists a form satisfying the hypotheses of Corollary~\ref{cor:four} with $\gap W\ge(\delta-o(1))m$.
+
+For a given $K$, put $k=\lceil\log_2 K\rceil$, $K_0=2^k$ and $m=n+k$. Suppose $W$ as in the corollary has degree $m$ and gap $d_W>k$. With $(m)_k=m!/(m-k)!$, put
+\begin{equation}\label{eq:shorten}
+ A=(m)_k^{-1}\partial_x^k W,\qquad
+ B=K_0 A\circ M=(m)_k^{-1}(\partial_x+\partial_y)^k W .
+\end{equation}
+The second equality follows from $W\circ M=W$ and $M(1,0)=(1/2,1/2)$. Both constant coefficients are one. Expanding the derivative shows $B-A\co0$ and $\ord(B-A)\ge d_W-k$. Also
+\[
+ A\circ RM=\frac{2^{-k}}{(m)_k}(\partial_x+\partial_y)^k(W\circ RM)\co0
+\]
+since $(RM)^{-1}(1,0)=(1/2,1/2)$.
+
+To pass from $K_0$ to $K$ take
+\[
+ \theta=\frac{K_0/K-1}{K_0^2-1},\qquad
+ A'=(1-\theta)A+\theta B,\qquad B'=K A'\circ M.
+\]
+Using $B\circ M=K_0 A$ gives $A'_0=B'_0=1$ and
+\[
+ B'-A'=\frac{K_0(K^2-1)}{K(K_0^2-1)}(B-A).
+\]
+The $j$th shadow coefficient of $A'$ is
+$\big(1-\theta+\theta K_0(-1)^{n+j}\big)S_j$, which is nonnegative since $0\le\theta\le1/(K_0+1)$. Thus the gap is unchanged. For $\log K=o(n)$ the constructed $W$ has $d_W>k$ for large $n$, yielding $D(n,K)\ge(\delta-o(1))n$. This proves Theorem~\ref{thm:lp}.
+
+Conversely \eqref{eq:shorten} with $k=1$ sends any degree-$m$ form from Corollary~\ref{cor:four} with gap greater than one to a feasible pair at $(m-1,2)$ with gap at least $d_W-1$. Hence the upper bound just proved applies to both versions in the corollary. The lower constructions prove equality to first order.
+
+\paragraph{Additive codes.}
+For a trace-Hermitian self-dual additive code $C\subset\mathbb F_4^n$, $|C|=2^n$. The polar form over $\mathbb F_2$ of $\wt(x)\bmod 2$ is the trace-Hermitian pairing, as one checks on each coordinate. Thus $(-1)^{\wt(x)}$ on $C$ is a character, represented by pairing with some $u$ by nondegeneracy. Summing the ordinary characters coordinatewise gives $W_C\circ M=W_C$. Inserting that character instead gives $W_C\circ RM=W_{u+C}$, which has nonnegative coefficients. This proves the stated application. None of the differentiation or interpolation steps asserts realizability by a code.
+
+
+\appendix
+\section{A short certificate for the decimal value}\label{app:num}
+This appendix is used only to evaluate the boundary derivative. The strict comparison \eqref{eq:rains}, the geometric separation and both asymptotic statements are independent of this calculation. We obtain
+\[
+  0.30157254215769<\delta<0.30157254215771.
+\]
+Put $V(t)=(\sqrt{1+1/(3t)}-1)/(\sqrt{1+1/(3t)}+3)$ with principal square roots. Use
+\[
+ D_0^{\rm num}(z)=c_0+\sum_{j=1}^{31} c_j\big(V(z^2)^j+V(1/z^2)^j\big)
+\]
+with the integers in Table~\ref{tab:witness} divided by $10^{24}$. The coefficients were obtained by collocation. Their derivation is immaterial to the certificate.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rr@{\hspace{2em}}rr}
+\toprule
+$j$ & $10^{24}c_j$ & $j$ & $10^{24}c_j$\\
+\midrule
+0 & 333333333333333333333332 & 16 & -4599875013832176941619 \\
+1 & -431306012090899354883497 & 17 & 4729060942412908171542 \\
+2 & 131064939633910987840430 & 18 & -4854761961777787248021 \\
+3 & -47332317637195655823672 & 19 & 4987147442861640380090 \\
+4 & 20987342681286063593923 & 20 & -5126230348582557813680 \\
+5 & -9185780847197358423313 & 21 & 5215253682689733601564 \\
+6 & 2240988743290187901313 & 22 & -5476004506570852963411 \\
+7 & 1756511124687503534385 & 23 & 6182668656310351601003 \\
+8 & -3619740344417154306806 & 24 & -3576294221058464077005 \\
+9 & 4189624260184935022053 & 25 & 4451721046973495804337 \\
+10 & -4198543703078085356390 & 26 & -28400905234824657254546 \\
+11 & 4102870466477376653539 & 27 & -32344821156428658574339 \\
+12 & -4088396340419267773866 & 28 & 40286194446082720421192 \\
+13 & 4172785385820615050253 & 29 & 279808430201119755022586 \\
+14 & -4311150574945002139741 & 30 & 405360565257418268350126 \\
+15 & 4460240571490429910351 & 31 & 246439485791492325537278 \\
+\bottomrule
+\end{tabular}
+\caption{Rational coefficients for the normal derivative.}\label{tab:witness}
+\end{table}
+
+The quotient $D_0^{\rm num}(z)/z$ is holomorphic in $\cell$ with bounded limits on its closure. Take the real part $U_0$ of a primitive, normalized by $U_0(1)=0$. On the outer circle $D_0^{\rm num}$ is real by conjugacy, so $U_0=0$. On the two radial sides it is real as well, so $U_0$ has zero normal derivative. On the circular mirror the Neumann condition for $p$ gives
+\[
+ \re\big[(1+1/(3z))D(z)\big]=1/2.
+\]
+Let $\varepsilon_0$ bound the absolute residual when $D$ is replaced by $D_0^{\rm num}$. Since $\re(1+1/(3z))\ge1$ on the mirror, comparison of outward derivatives gives
+\[
+ U_0+\varepsilon_0\log|z|\le U\le U_0-\varepsilon_0\log|z|.
+\]
+Indeed the outward derivative of the left candidate minus $U$ is nonpositive on each Neumann side, the other sign is reversed, and the three functions agree on the Dirichlet arc. Taking radial derivatives at $1$ gives $|\delta-D_0^{\rm num}(1)|\le\varepsilon_0$.
+
+For reproducibility take $z=(2e^{i\pi(1-t^2)/3}-1)/3$, $0\le t\le1$, and form the complex function
+$f(t)=(1+1/(3z))D_0^{\rm num}(z)-1/2$.
+Use the analytic expression
+\[
+ \sqrt{1+1/(3z^2)}
+  =t\sqrt{\frac{z-B_*}{t^2}\frac{z+B_*}{z^2}},\qquad
+ \frac{z-B_*}{t^2}=-\frac{2i\pi}{9}e^{i\pi/3+p_0}
+                   \frac{\sin(ip_0)}{ip_0},\quad p_0=-i\pi t^2/6.
+\]
+The sine quotient takes its removable value at zero. On the real interval this is the principal choice. For a direct check, partition $[0,1]$ into 1024 equal intervals of half-length $h=1/2048$ and perform the following tests with outward-rounded complex balls (310 bits in our check).
+\begin{enumerate}
+\item For each midpoint $m$ enclose $f$ on the complex box $|\re t-m|,|\im t|\le16h$. Check that both square-root arguments avoid the nonpositive real axis, that all denominators exclude zero and that $|f|<10^{12}$.
+\item At $t=m+h\cos((2k+1)\pi/72)$ for $0\le k<36$ check $|\re f(t)|<3\cdot10^{-18}$.
+\end{enumerate}
+For a Chebyshev polynomial of degree $d$, the derivative on $[-1,1]$ is bounded by $d^2$ and at its zeros has magnitude at least $d$. Thus the sum of the absolute Lagrange basis functions on this interval is at most $d^2$. Interpolate the complex function at the real nodes and take real parts. On the circle of radius $16h$ the distance to each node is at least $15h$, while distances between real interval points are at most $2h$. Cauchy's interpolation remainder therefore gives
+\[
+ \varepsilon_0\le36^2\cdot3\cdot10^{-18}
+       +10^{12}\frac{16}{15}\left(\frac{2}{15}\right)^{36}
+       <4\cdot10^{-15}.
+\]
+Direct substitution in the rational witness gives
+$0.3015725421577008<D_0^{\rm num}(1)<0.3015725421577009$, proving the enclosure. Table~\ref{tab:witness} and these tests specify the complete numerical check.
+
+\paragraph{Use of artificial intelligence.}
+Under the contributor's direction, OpenAI models developed the argument, drafted the manuscript and separately checked the proofs and computations. Selected deductions were verified in Lean, including the passage from Pauli projectors to coefficient inequalities, the separation estimate from the moment identity, and finite inequalities used to close the converse. The analytic proof as a whole has not been formalized.
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{SL} P. W. Shor and R. Laflamme.
+\href{https://arxiv.org/abs/quant-ph/9610040}{Quantum MacWilliams identities}.
+\texttt{arXiv:quant-ph/9610040} (1996).
+\bibitem{QW} E. M. Rains.
+\href{https://arxiv.org/abs/quant-ph/9612015}{Quantum weight enumerators}.
+\textit{IEEE Transactions on Information Theory} \textbf{44} (1998), 1388--1394.
+\bibitem{Shadow} E. M. Rains.
+\href{https://arxiv.org/abs/quant-ph/9611001}{Quantum shadow enumerators}.
+\textit{IEEE Transactions on Information Theory} \textbf{45} (1999), 2361--2366.
+\bibitem{Rains} E. M. Rains.
+\href{https://arxiv.org/abs/math/0104145}{New asymptotic bounds for self-dual codes and lattices}.
+\textit{IEEE Transactions on Information Theory} \textbf{49} (2003), 1261--1274. Theorem numbers refer to the arXiv version.
+\bibitem{Zoo} Quantum Information and Quantum Computation Open Problem Zoo.
+\href{https://qiqc-op.com/problem/op_edcb345719181830/}{Qubit code distance bound}, entry \texttt{op\_edcb345719181830} (2026).
+\bibitem{ZC} Y.-X. Zhang and J.-L. Chen.
+\href{https://arxiv.org/abs/2611.35732}{The first and second linear programming bounds for quantum codes and their spectral improvement}.
+\texttt{arXiv:2611.35732} (2026), especially the discussion following (62).
+\bibitem{Salmon} A. Salmon.
+\href{https://arxiv.org/abs/2609.03736}{The half-rate linear programming bound for binary codes is $\frac12-\frac1\pi$}.
+\texttt{arXiv:2609.03736} (2026).
+\bibitem{Salmon2} A. Salmon.
+\href{https://arxiv.org/abs/2610.21263}{The rate of the Delsarte bound for binary codes and spheres}.
+\texttt{arXiv:2610.21263} (2026).
+\bibitem{Yang} Yang Shifu.
+\href{https://github.com/stalin1943/Coding-Theory-Proof-Notes/blob/main/qary-delsarte-half-rate/proof.tex}{Exact half-rate points of the $q$-ary Delsarte bound}.
+Public proof notes, version 1.0 (8 October 2026).
+\bibitem{TypeII} R. Chen. The sharp asymptotic distance of Type II weight enumerators. Companion manuscript (December 2026).
+\end{thebibliography}
+\end{document}

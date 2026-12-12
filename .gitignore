@@ -1,0 +1,9 @@
+.DS_Store
+**/.lake/
+**/__pycache__/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.toc
+.env*
