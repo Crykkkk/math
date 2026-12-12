@@ -23,6 +23,7 @@ li { padding-left: .15em; margin-bottom: 1.55em; break-inside: avoid }
 .detail h1 { font-size: 1.42em; margin: 1em 0 .4em }
 .detail h2 { font-size: 1.22em; margin: 1.25em 0 .3em }
 .detail p { line-height: 1.55 }
+.detail p + p { margin-top: .8em }
 .detail .links { margin-top: .45em }
 details { margin-top: 1.5em }
 summary { cursor: pointer; color: #16478c }

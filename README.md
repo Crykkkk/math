@@ -1,6 +1,6 @@
 # Mathematics and theoretical computer science
 
-[Preprints and BibTeX](https://crykkkk.com/math/) · [Lean 4 formalizations](lean/README.md) · [Archived versions](https://github.com/Crykkkk/math/releases)
+[Preprints and BibTeX](https://crykkkk.com/math/) · [Google Scholar](https://scholar.google.com/citations?user=n-vWvDIAAAAJ) · [Lean 4 formalizations](lean/README.md) · [Archived versions](https://github.com/Crykkkk/math/releases)
 
 <!-- papers -->
 | Date | Preprint | Materials |

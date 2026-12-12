@@ -11,6 +11,7 @@ import shutil
 URL = "https://crykkkk.com/math/"
 REPO = "https://github.com/Crykkkk/math"
 ORCID = "https://orcid.org/0009-0005-2936-1832"
+SCHOLAR = "https://scholar.google.com/citations?user=n-vWvDIAAAAJ"
 SITE = Path("_site")
 papers = json.loads(Path("papers.json").read_text())
 papers.sort(key=lambda p: date.fromisoformat(p["date"]), reverse=True)
@@ -93,11 +94,12 @@ for p in papers:
         materials.append(f"[Hexagon {hx}](https://hexagonmath.org/{hx})")
     readme_rows.append(f"| {d} | [{t}]({URL}{s}/) | {' · '.join(materials)} |")
     source = 'https://hexagonmath.org/'+hx if hx else URL+s+'/'
-    note = 'Hexagon preprint '+hx if hx else 'Research draft'
+    note = 'Hexagon preprint '+hx if hx else 'Preprint'
     bib = f"""@misc{{Chen{d.year}{s.replace('-','')},
   author = {{Chen, Ruiyang}},
   title = {{{{{t}}}}},
   year = {{{d.year}}},
+  month = {d.strftime("%b").lower()},
   note = {{{note}}},
   url = {{{source}}}
 }}
@@ -121,17 +123,19 @@ The Hexagon record describes the use of AI and the extent of human verification.
 <h2>Provenance</h2><p>Under the contributor’s direction, OpenAI models developed the arguments, drafted the manuscript and carried out separate checks. The full asymptotic theorem has not been formalized. See the disclosure in the paper for details.</p>'''
     else:
         info = '<h2>Provenance</h2><p>' + esc(p['provenance']) + '</p>' if p.get('provenance') else ''
-    content = f'''<section class="detail"><a class="back" href="../#papers">Ruiyang Chen · Preprints</a>
+    paragraphs = ''.join('<p>' + esc(part) + '</p>' for part in p['abstract'].split('\n\n'))
+    paragraphs = re.sub(r'\^\((O\([^()]+\))\)', r'<sup>\1</sup>', paragraphs)
+    content = f'''<section class="detail"><a class="back" href="../#papers">All preprints</a>
 <h1>{heading(t)}</h1>
-<p class="byline"><a href="{ORCID}">Ruiyang Chen</a> · {stamp} · Research draft</p>{linkset(p,'')}
-<h2>Abstract</h2><p>{esc(p['abstract'])}</p>{info}
+<p class="byline"><a href="{ORCID}">Ruiyang Chen</a> · {stamp} · Preprint</p>{linkset(p,'')}
+<h2>Abstract</h2>{paragraphs}{info}
 <details><summary>Cite this paper</summary><pre>{esc(bib)}</pre></details></section>'''
     (directory/'index.html').write_text(document(t,p['summary'],content,s,tags))
 
 groups = ''.join(f'<section><h2>{year}</h2><ul>{"".join(items)}</ul></section>'
                  for year, items in rows.items())
 intro = f'''<p class="profile">Ruiyang Chen · Shanghai Jiao Tong University</p>
-<p class="profile"><a href="https://crykkkk.com/">Blog</a> · <a href="{REPO}">GitHub</a> · <a href="{ORCID}">ORCID</a></p>
+<p class="profile"><a href="https://crykkkk.com/">Blog</a> · <a href="{REPO}">GitHub</a> · <a href="{ORCID}">ORCID</a> · <a href="{SCHOLAR}">Google Scholar</a></p>
 <h1 id="papers">Preprints</h1>
 {groups}'''
 (SITE/'index.html').write_text(document('Preprints', 'Research preprints and Lean formalizations in coding theory, combinatorial optimization and probability by Ruiyang Chen.',intro))

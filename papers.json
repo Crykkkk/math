@@ -5,7 +5,7 @@
     "date": "2026-12-12",
     "area": "Quantum coding theory",
     "summary": "An asymptotic upper bound of 0.3015725421… on relative distance, including degenerate and nonadditive qubit codes.",
-    "abstract": "For any sequence of qubit codes of dimension at least two, the paper gives an upper bound of 0.3015725421… on the limit superior of the relative distance. This improves the bound (3 − √3)/4 of Rains even at vanishing rate. For subexponential dimension sequences, the bound is sharp for the real linear program with two weight enumerators and the shadow. The constant comes from a boundary derivative on a spherical quadrilateral. A moment identity gives the strict improvement without numerical computation. Attainment by actual codes remains open in this work.",
+    "abstract": "We prove that the relative distance of any sequence of qubit codes of dimension at least two has limit superior at most δ = 0.3015725421…. This strictly improves the bound (3 − √3)/4 of Rains, including for degenerate and nonadditive codes of vanishing rate. For every subexponential dimension sequence, the bound is sharp for the real linear program with the two weight enumerators and the shadow. The constant is given by a boundary derivative for a mixed boundary problem on a spherical quadrilateral. The converse uses a single signed integral to control two families of low coefficients, followed by three Cauchy evaluations whose crossed residues agree in absolute normalization. A moment identity proves the strict improvement without numerical computation.",
     "lean": "The companion covers Pauli projector identities, coefficient inequalities, the separation deduction from a moment identity and selected finite estimates. The mixed boundary problem and the full analytic converse remain in the paper."
   },
   {
@@ -14,7 +14,7 @@
     "date": "2026-12-12",
     "area": "Coding theory",
     "summary": "A two-term expansion for the maximal gap of real Type II enumerators and an Airy law for their limiting weighted spectrum.",
-    "abstract": "The paper studies nonnegative real weight enumerators with the symmetries of binary doubly even self-dual codes. For lengths n divisible by eight, the maximal gap has leading term 0.1645963865… n and a correction of order ∛n determined by the largest Airy zero. This gives an improved upper bound on the relative distance of actual codes. At the scale of the second term, asymptotically optimal enumerators share a limiting weighted spectrum. The argument uses a mixed boundary problem, separating polynomials and the Dirichlet Airy operator.",
+    "abstract": "We determine the maximum gap in a nonnegative real weight enumerator with the symmetries of a binary doubly even self-dual code. As the length n tends to infinity through multiples of eight, this gap is δn + λ₁(2κn)¹⁄³ + o(n¹⁄³), where δ = 0.1645963865…, −λ₁ is the largest Airy zero, and both δ and κ have closed forms in Γ(1/3). This improves the Krasikov–Litsyn upper bound on the relative distance of actual codes. At the scale of the second term, every asymptotically optimal enumerator has the same limiting weighted spectrum. A mixed boundary problem gives a barrier for separating polynomials. Its complex gradient produces the domain for the converse, where the limiting measure is determined by the Dirichlet Airy operator.",
     "lean": "The companion checks selected moment, cutoff, transfer and spectral rigidity deductions under explicit hypotheses. The analytic estimates and limiting arguments needed for the complete asymptotic theorem remain in the paper."
   },
   {
@@ -23,7 +23,7 @@
     "date": "2026-12-03",
     "area": "Combinatorial optimization",
     "summary": "A deterministic approximation scheme for weighted matroid intersection that respects every budget.",
-    "abstract": "For a fixed number k of nonnegative upper budgets, the paper gives a deterministic polynomial-time approximation scheme for profit maximization over common independent sets of two oracle matroids. At an optimal vertex of the budgeted relaxation, deleting at most 2(k − 1) fractional labels reduces the remaining local constraints to matching on disjoint paths and even cycles. Dyadic rounding controls the additive loss. The paper also compares the worst relative losses for one and several disjoint counting quotas.",
+    "abstract": "We give a deterministic polynomial-time approximation scheme for maximizing profit over the common independent sets of two oracle matroids subject to a fixed number of nonnegative upper budgets. The algorithm meets every budget. At an optimal vertex of the budgeted relaxation, deleting at most 2(k − 1) fractional labels reduces the remaining local constraints to matching on disjoint paths and even cycles, where k ≥ 1 is the number of budgets. A dyadic rounding argument on these components gives an additive loss linear in k times the maximum profit and a scheme with running time (|E| + 2)^(O(k/ε)) times a polynomial in the input length.\n\nFor counting quotas we measure the loss against the natural linear relaxation. With one quota of capacity B, the worst relative loss is 1/(4√B) + O(B⁻¹). At every capacity the worst ratio is unchanged on restricting to a single even cycle or path and isolated edges. Two disjoint quotas have a strictly greater first-order cost. A bipartite assignment instance loses 1/√(14B) + O(B⁻¹) of its fractional value, although removing either quota restores the unrestricted integer optimum. For every fixed number of disjoint quotas the worst loss has order B⁻¹⁄².",
     "hexagon": "2612.00276v1"
   },
   {
@@ -32,7 +32,7 @@
     "date": "2026-12-02",
     "area": "Probability",
     "summary": "The disagreement bound 2x/(1 + x) for joint couplings is optimal at every total variation distance x.",
-    "abstract": "Angel and Spinka showed that any finite family of probability laws admits a joint coupling in which each pair at total variation distance x disagrees with probability at most 2x/(1 + x). This paper gives a matching pointwise lower bound. For rational x, a Johnson graph eigenvalue bound supports a greedy assignment argument on a fixed-intersection graph. Adding a private atom to each marginal extends the construction to real distances, answering Questions 17 and 18 of Angel and Spinka.",
+    "abstract": "Angel and Spinka proved that any finite family of probability laws admits a joint coupling in which every pair at total variation distance x disagrees with probability at most 2x/(1 + x). We prove that every universal disagreement bound is at least 2x/(1 + x) at each x ∈ [0,1]. For rational x, we take uniform laws on all k-subsets of a ground set and compare pairs of subsets whose intersection has exactly k(1 − x) elements. A Johnson graph eigenvalue bound allows the use of Angel and Spinka’s greedy assignment argument on this fixed-intersection graph. Adding a private atom to each marginal extends the finite construction to arbitrary real distances. This answers Questions 17 and 18 of Angel and Spinka.",
     "hexagon": "2612.00238v1"
   }
 ]
