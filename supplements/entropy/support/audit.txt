@@ -1,0 +1,59 @@
+theorem Amplify.main : Amplify.CoREComplete Amplify.EncodedInequality.Valid ∧
+  Amplify.CoREComplete Amplify.CQ.Code.BagLe ∧ Amplify.CoREComplete Amplify.CQ.Code.SetLe :=
+⟨Amplify.entropy_complete, ⟨Amplify.bag_complete, Amplify.set_complete⟩⟩
+theorem Amplify.database : Amplify.CoREComplete Amplify.CQ.Code.BagLe ∧
+  Amplify.CoREComplete Amplify.CQ.Code.SetLe ∧
+    ∃ f,
+      Primrec f ∧
+        ∀ (c : Nat.Partrec.Code),
+          Amplify.CQ.Code.Legal (f c) ∧
+            (Amplify.CQ.Code.BagLe (f c) ↔ ¬(c.eval 0).Dom) ∧ (Amplify.CQ.Code.SetLe (f c) ↔ ¬(c.eval 0).Dom) :=
+⟨Amplify.bag_complete, ⟨Amplify.set_complete, Amplify.effective_reduction⟩⟩
+def Amplify.CoREComplete : {β : Type} → [Primcodable β] → (β → Prop) → Prop :=
+fun {β} [Primcodable β] P => Amplify.CoREHard P ∧ REPred fun x => ¬P x
+def Amplify.CoREHard : {β : Type} → [Primcodable β] → (β → Prop) → Prop :=
+fun {β} [Primcodable β] P =>
+  ∀ {α : Type} [inst_1 : Primcodable α] (q : α → Prop),
+    (REPred fun x => ¬q x) → ∃ f, Primrec f ∧ ∀ (x : α), P (f x) ↔ q x
+def Amplify.CQ.Code.Legal : Amplify.CQ.Code.Instance → Prop :=
+fun w => ∀ a ∈ w.1 ++ w.2, a.2 ≠ [] ∧ ∀ b ∈ w.1 ++ w.2, a.1 = b.1 → a.2.length = b.2.length
+def Amplify.CQ.Code.BagLe : Amplify.CQ.Code.Instance → Prop :=
+fun w =>
+  ∀ {D : Type} [inst : Fintype D] (d : Amplify.CQ.Code.Data D), Amplify.CQ.Code.eval d w.1 ≤ Amplify.CQ.Code.eval d w.2
+def Amplify.CQ.Code.SetLe : Amplify.CQ.Code.Instance → Prop :=
+fun w =>
+  ∀ {D : Type} [inst : Fintype D] (d : Amplify.CQ.Code.Data D),
+    Amplify.CQ.Code.IsSet d → Amplify.CQ.Code.eval d w.1 ≤ Amplify.CQ.Code.eval d w.2
+def Amplify.CQ.Code.eval : {D : Type} → [Fintype D] → Amplify.CQ.Code.Data D → Amplify.CQ.Code.Word → ℕ :=
+fun {D} [Fintype D] d q => ∑ x, Amplify.CQ.Code.term d q x
+def Amplify.CQ.Code.term : {D : Type} →
+  Amplify.CQ.Code.Data D → (q : Amplify.CQ.Code.Word) → (↥(Amplify.CQ.Code.vars q) → D) → ℕ :=
+fun {D} d q x => (List.map (fun a => d.weight a.1 (Amplify.CQ.Code.subst x a.2)) q).prod
+def Amplify.EncodedInequality.Valid : Amplify.EncodedInequality → Prop :=
+fun F =>
+  ∀ {Ω : Type} [inst : Fintype Ω] (μ : Amplify.Law Ω) (v : ℕ → Amplify.Obs Ω),
+    0 ≤ Amplify.score μ v (List.map List.toFinset F.2.1) (List.map List.toFinset F.2.2)
+theorem Amplify.undecidable : ¬ComputablePred Amplify.EncodedInequality.Valid ∧
+  ¬ComputablePred Amplify.CQ.Code.BagLe ∧ ¬ComputablePred Amplify.CQ.Code.SetLe :=
+⟨Amplify.CoREHard.undecidable @Amplify.entropy_hard,
+  ⟨Amplify.CoREHard.undecidable @Amplify.bag_hard, Amplify.CoREHard.undecidable @Amplify.set_hard⟩⟩
+'Amplify.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.database' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.entropy_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.bag_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.set_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.any_bag_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.any_set_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.effective_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.RecBridge.word_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.ordinary_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.unfold_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.haltingModelUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.compile_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.CQ.Code.compile_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.CQ.Code.not_bag_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.CQ.Code.not_set_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.entropy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

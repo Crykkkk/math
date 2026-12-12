@@ -1,0 +1,8 @@
+'Amplify.Fixed.Signs.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Signs.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Signs.fixed_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Signs.fixed_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Signs.input_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Signs.exact_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Signs.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Signs.promised_hardness' depends on axioms: [propext, Classical.choice, Quot.sound]

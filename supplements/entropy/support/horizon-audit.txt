@@ -1,0 +1,17 @@
+Amplify.Fixed.fixed_complete :
+  ∃ P B Z,
+    Amplify.CoREComplete (Amplify.CQ.Code.Curve.Valid P B Z) ∧
+      ∃ g,
+        Primrec g ∧
+          ∀ (c : Amplify.CQ.Code.Curve.Program),
+            (Amplify.CQ.Code.schema (Amplify.CQ.Code.Curve.header P B Z)).Fits (g c) ∧
+              Amplify.CQ.Code.Restricted (g c) ∧
+                (Amplify.CQ.Code.BagLe (g c) ↔ Amplify.Nonhalting c) ∧
+                  (Amplify.CQ.Code.SetLe (g c) ↔ Amplify.Nonhalting c)
+'Amplify.Fixed.Impl.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Impl.has_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Impl.Output.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Impl.Output.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.Impl.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Fixed.fixed_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.Capacity.Butterfly.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]

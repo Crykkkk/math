@@ -46,6 +46,8 @@ def document(title, description, content, slug="", metadata=""):
 
 
 def lean_path(p):
+    if p.get('supplement'):
+        return Path('supplements') / p['supplement']
     local = Path('preprints') / p['slug'] / 'lean'
     return local if local.is_dir() else Path('lean')
 
@@ -67,13 +69,27 @@ def bundle(target, base, files):
     with ZipFile(target, "w", ZIP_DEFLATED) as archive:
         for f in files:
             entry = ZipInfo(f.relative_to(base).as_posix())
-            entry.external_attr = (0o100755 if f.name == "check.sh" else 0o100644) << 16
+            entry.external_attr = (0o100755 if f.name in {'run', 'check.sh', 'reproduce.sh'} else 0o100644) << 16
             archive.writestr(entry, f.read_bytes(), compress_type=ZIP_DEFLATED)
 
 
 names = ['lean-toolchain','lakefile.toml','lake-manifest.json','check.sh','audit.txt','README.md']
 bundle(SITE / 'lean.zip', Path('.'),
        sorted(Path('lean').glob('*.lean')) + [Path('lean')/n for n in names])
+
+# Each shared supplement is packaged once. Only include audited files.
+for name in sorted({p['supplement'] for p in papers if p.get('supplement')}):
+    assert re.fullmatch(r'[a-z0-9-]+', name)
+    base = Path('supplements') / name
+    manifest = base / 'SHA256SUMS'
+    files = []
+    for line in manifest.read_text().splitlines():
+        digest, path = line.split('  ', 1)
+        f = base / path
+        assert f.resolve().is_relative_to(base.resolve())
+        assert hashlib.sha256(f.read_bytes()).hexdigest() == digest, path
+        files.append(f)
+    bundle(SITE / (name + '-lean.zip'), base, files + [manifest])
 
 def heading(title):
     return esc(title).replace("Angel–Spinka", '<span class="pair">Angel–Spinka</span>')
@@ -102,7 +118,10 @@ for p in papers:
         project = lean_path(p)
         materials.append(f"[Partial Lean proofs]({project})")
         download, label = '../lean.zip', 'Download Lean project'
-        if project.parent == pdf.parent:
+        if p.get('supplement'):
+            download = f"../{p['supplement']}-lean.zip"
+            label = 'Download shared Lean project'
+        elif project.parent == pdf.parent:
             download, label = 'materials.zip', 'Download paper, Lean and checks'
             patterns = ['README.md', 'paper.pdf', 'source/*.tex', 'lean/*.lean',
                         'lean/*/*.lean', 'lean/lean-toolchain', 'lean/lakefile.toml',
@@ -149,6 +168,9 @@ The Hexagon record describes the use of AI and the extent of human verification.
 <h2>Provenance</h2><p>{esc(provenance)}</p>'''
     else:
         info = '<h2>Provenance</h2><p>' + esc(p['provenance']) + '</p>' if p.get('provenance') else ''
+    if p.get('companion'):
+        other = next(q for q in papers if q['slug'] == p['companion'])
+        info += f'''<h2>Companion paper</h2><p><a href="../{other['slug']}/">{heading(other['title'])}</a></p>'''
     paragraphs = ''.join('<p>' + esc(part) + '</p>' for part in p['abstract'].split('\n\n'))
     paragraphs = re.sub(r'\^\((O\([^()]+\))\)', r'<sup>\1</sup>', paragraphs)
     content = f'''<section class="detail"><a class="back" href="../#papers">All preprints</a>
@@ -164,7 +186,7 @@ intro = f'''<p class="profile">Ruiyang Chen · Shanghai Jiao Tong University</p>
 <p class="profile"><a href="https://crykkkk.com/">Blog</a> · <a href="{REPO}">GitHub</a> · <a href="{ORCID}">ORCID</a> · <a href="{SCHOLAR}">Google Scholar</a></p>
 <h1 id="papers">Preprints</h1>
 {groups}'''
-(SITE/'index.html').write_text(document('Preprints', 'Research preprints and Lean formalizations in coding theory, combinatorial optimization and probability by Ruiyang Chen.',intro))
+(SITE/'index.html').write_text(document('Preprints', 'Research preprints and Lean formalizations in database theory, information theory, coding theory, combinatorial optimization and probability by Ruiyang Chen.',intro))
 (SITE/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 

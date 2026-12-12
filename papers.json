@@ -1,5 +1,29 @@
 [
   {
+    "slug": "bag-containment",
+    "title": "Undecidability of bag containment and linear information inequalities",
+    "date": "2026-12-12",
+    "area": "Database theory and information theory",
+    "summary": "Containment of Boolean conjunctive queries is co-r.e.-complete under bag and bag-set semantics, even for connected α-acyclic queries over a fixed schema.",
+    "abstract": "We prove that containment of two Boolean conjunctive queries is co-r.e.-complete under both bag and bag-set semantics. The same reduction works for both semantics, even when both queries are connected and α-acyclic over one fixed finite schema. The main step is a reduction from nonhalting to the validity of a single unconditional linear information inequality. A finite list of entropy terms simulates a two-stack machine. A conditional entropy doubles at each step up to a loss that grows only linearly with time. Discounting these losses gives a single inequality valid for every finite joint law if the machine runs forever. Halting yields a strict violation by linear functions of independent fair bits. Three fixed linear forms suffice to encode the input in their coefficients. We deduce undecidability for comparing the homomorphism densities of two connected simple graphs and exhibit four fixed graphs whose density profile has nonsemialgebraic tropicalization.",
+    "lean": "The shared Lean project covers the reduction to entropy validity and both containment problems, including the fixed schema and fixed entropy forms. The four-graph construction, tropicalization argument and parts of the index coding results are proved in the manuscript.",
+    "supplement": "entropy",
+    "companion": "universal-images",
+    "provenance": "The author used OpenAI models in Codex throughout this work. Under the author's direction, the models developed mathematical constructions and proofs, searched the literature, drafted and revised the manuscript, and wrote and tested the Lean formalization."
+  },
+  {
+    "slug": "universal-images",
+    "title": "Universal linear images of entropy and rank cones",
+    "date": "2026-12-12",
+    "area": "Information theory and computability",
+    "summary": "The closures of rational linear images of almost-entropic cones are exactly the closed conic hulls of computably enumerable sets of rational vectors.",
+    "abstract": "We characterize the closed cones obtainable by taking the closure of a rational linear image of an almost-entropic cone. They are exactly the closed conic hulls of computably enumerable sets of rational vectors. In each output dimension a fixed number of random variables suffices. For any prescribed enumeration, one integer matrix works simultaneously for entropy and for linear ranks over every field. Before closure its image can be made exactly the set of finite conic combinations of the enumerated vectors. The proof uses a finite family of local information inequalities to evaluate a tree of computations with a uniform error bound. As consequences, a fixed entropy cone defines the integers in the ordered real field, and closedness of its three-dimensional integer linear images is Π¹₁-complete. A compact section of a fixed cone realizes every effectively closed convex subset of the unit cube in a prescribed dimension by one supporting equation and a projection. We also characterize the sharp relaxation factors of finite systems of functional dependencies and marginal independences under a promise of exact implication.",
+    "lean": "The shared Lean project covers the local and vector constructions (Lemmas 2 and 3), the closed and exact images (Theorems 1 and 4) and the compact section (Theorem 7). The logical, complexity and sharp relaxation factor applications are proved in the manuscript.",
+    "supplement": "entropy",
+    "companion": "bag-containment",
+    "provenance": "The author used OpenAI models in Codex throughout this work. Under the author's direction, the models developed mathematical constructions and proofs, searched the literature, drafted and revised the manuscript, and wrote and tested the Lean formalization."
+  },
+  {
     "slug": "contingency",
     "title": "Margin-independent mixing of the rectangle heat bath for contingency tables",
     "date": "2026-12-12",

@@ -1,0 +1,68 @@
+Amplify.U.lemma2 {Q A I : Type} [Fintype Q] [Fintype A] [Fintype I] (T : Amplify.U.Table Q A I) :
+  (∀ {X : Type} [inst : Fintype X] (μ : Amplify.Law X) (v : Amplify.U.Values T (Amplify.Obs X)),
+      Amplify.U.Sound T (Amplify.U.profile μ.H v)) ∧
+    (∀ {K V : Type} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : Module K V] [FiniteDimensional K V]
+        (v : Amplify.U.Values T (Submodule K V)), Amplify.U.Sound T (Amplify.U.profile Amplify.Rank.H v)) ∧
+      ∀ (R : Amplify.U.Routes T),
+        (∀ (k : Amplify.U.Key T), R.binary k = Amplify.Obs.read ⇑(R.linear (ZMod 2) k)) ∧
+          Amplify.U.Realized R (Amplify.U.profile (Amplify.Law.uniform R.Binary).H R.binary) (Real.log 2) ∧
+            ∀ (K : Type) [inst : Field K], Amplify.U.Realized R (Amplify.U.profile Amplify.Rank.H (R.values K)) 1
+def Amplify.U.Sound : {Q A I : Type} →
+  [Fintype Q] → [Fintype A] → [Fintype I] → (T : Amplify.U.Table Q A I) → Amplify.U.Profile (Amplify.U.Key T) → Prop :=
+fun {Q A I} [Fintype Q] [Fintype A] [Fintype I] T h =>
+  0 ≤ Amplify.U.eval (Amplify.U.defect T) h ∧
+    0 ≤ Amplify.U.eval (Amplify.U.frameRow T) h ∧
+      ∀ (N : ℕ),
+        Nonempty
+          (Amplify.U.Trace T (Amplify.U.eval (Amplify.U.defect T) h) (Amplify.U.eval (Amplify.U.frameRow T) h)
+            (fun q => Amplify.U.eval (Amplify.U.readRow T q) h) N)
+structure Amplify.U.Trace {Q A I : Type} (T : Amplify.U.Table Q A I) (δ F : ℝ) (empty : Q → ℝ) (N : ℕ) : Type
+number of parameters: 8
+fields:
+  Amplify.U.Trace.d : Bool → ℤ → Q → Amplify.U.Stacks A → ℝ
+  Amplify.U.Trace.bounds : ∀ (b : Bool) (z : ℤ) (q : Q) (st : Amplify.U.Stacks A),
+      Amplify.U.Fits N b z st → 0 ≤ self.d b z q st ∧ self.d b z q st ≤ F
+  Amplify.U.Trace.read : ∀ (q : Q), (self.d false 0 q fun x => []) = empty q
+  Amplify.U.Trace.entry : ∀ (z : ℤ) (st : Amplify.U.Stacks A),
+      st false = [] → Amplify.U.Fits N true z st → self.d false z T.entry st ≤ self.d true z T.entry st + 3 * δ
+  Amplify.U.Trace.step : ∀ (i : I) (z : ℤ) (st st' : Amplify.U.Stacks A),
+      let r := T.rule i;
+      r.Updates st st' →
+        Amplify.U.Fits N r.both z st →
+          -↑N ≤ r.dest z →
+            r.dest z ≤ ↑N →
+              ∑ a, self.d r.both z (r.old a) st ≤
+                ∑ j, self.d r.both (r.dest z) (r.new j) st' + ↑(r.span st) * (4096 * δ)
+constructor:
+  Amplify.U.Trace.mk {Q A I : Type} {T : Amplify.U.Table Q A I} {δ F : ℝ} {empty : Q → ℝ} {N : ℕ}
+    (d : Bool → ℤ → Q → Amplify.U.Stacks A → ℝ)
+    (bounds :
+      ∀ (b : Bool) (z : ℤ) (q : Q) (st : Amplify.U.Stacks A), Amplify.U.Fits N b z st → 0 ≤ d b z q st ∧ d b z q st ≤ F)
+    (read : ∀ (q : Q), (d false 0 q fun x => []) = empty q)
+    (entry :
+      ∀ (z : ℤ) (st : Amplify.U.Stacks A),
+        st false = [] → Amplify.U.Fits N true z st → d false z T.entry st ≤ d true z T.entry st + 3 * δ)
+    (step :
+      ∀ (i : I) (z : ℤ) (st st' : Amplify.U.Stacks A),
+        let r := T.rule i;
+        r.Updates st st' →
+          Amplify.U.Fits N r.both z st →
+            -↑N ≤ r.dest z →
+              r.dest z ≤ ↑N →
+                ∑ a, d r.both z (r.old a) st ≤ ∑ j, d r.both (r.dest z) (r.new j) st' + ↑(r.span st) * (4096 * δ)) :
+    Amplify.U.Trace T δ F empty N
+def Amplify.U.Realized : {Q A I : Type} →
+  [Fintype Q] →
+    [Fintype A] →
+      [Fintype I] → {T : Amplify.U.Table Q A I} → Amplify.U.Routes T → Amplify.U.Profile (Amplify.U.Key T) → ℝ → Prop :=
+fun {Q A I} [Fintype Q] [Fintype A] [Fintype I] {T} R h a =>
+  Amplify.U.eval (Amplify.U.defect T) h = 0 ∧
+    (∀ (q : Q), Amplify.U.eval (Amplify.U.readRow T q) h = 3 * ↑(R.count q) * a) ∧
+      Amplify.U.eval (Amplify.U.frameRow T) h = 6 * ↑(Fintype.card R.Index) * a
+'Amplify.U.entropy_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.rank_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Routes.rank_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Routes.binary_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Flow.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Flow.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]

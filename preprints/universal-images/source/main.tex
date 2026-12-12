@@ -1,0 +1,714 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27.5mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,microtype}
+\definecolor{link}{RGB}{23,57,110}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Universal linear images of entropy and rank cones},pdfauthor={Ruiyang Chen},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tc}{\operatorname{TC}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\name}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\al}{\mathcal A}
+\pagestyle{plain}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt plus 0.3pt}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=4000
+\title{\bfseries\LARGE Universal linear images of entropy\\[3pt]and rank cones}
+\author{Ruiyang Chen}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize the closed cones obtainable by taking the closure of a rational linear image of an almost-entropic cone. They are exactly the closed conic hulls of computably enumerable sets of rational vectors. In each output dimension a fixed number of random variables suffices. For any prescribed enumeration, one integer matrix works simultaneously for entropy and for linear ranks over every field. Before closure its image can be made exactly the set of finite conic combinations of the enumerated vectors. The proof uses a finite family of local information inequalities to evaluate a tree of computations with a uniform error bound. As consequences, a fixed entropy cone defines the integers in the ordered real field, and closedness of its three-dimensional integer linear images is $\Pi^1_1$-complete. A compact section of a fixed cone realizes every effectively closed convex subset of the unit cube in a prescribed dimension by one supporting equation and a projection. We also characterize the sharp relaxation factors of finite systems of functional dependencies and marginal independences under a promise of exact implication.
+\end{abstract}
+
+\section{Introduction}
+
+What geometric restrictions does entropy impose on a finite list of linear statistics? A single vector of joint entropies satisfies many constraints, and linear ranks satisfy additional ones. Yet if we may choose the statistics and keep auxiliary variables, the two theories can realize the same prescribed cone. The restriction on the closure of the output has an exact description in terms of computable enumeration.
+
+For example, a single integer matrix can have as its image the cone of finite combinations of
+\[
+               (1,1/n,1/n^2),\qquad n=1,2,\ldots .
+\]
+In the section of first coordinate one, equality in the second-moment inequality singles out the indicated points. The limit $(1,0,0)$ is absent even though the source is closed. Replacing the positive integers here by an arbitrary computably enumerable subset changes only the matrix. This example illustrates why we will keep track of the image both before and after closure.
+
+\subsection{Notation and main result}
+
+Write $\EE_n$ for the closed conic hull of entropy vectors of finite joint laws on $n$ random variables. Its coordinates are $H(S)$ for nonempty subsets of $[n]$, and $H(\varnothing)=0$. Entropies are in bits. The closure is unchanged if one starts with the entropy region itself. Independent products add vectors. Revealing a common Bernoulli flag of probability $a/m$ and, only on success, $m$ independent copies of the variables approximates scaling by $a>0$. Write $\RR_n(k)$ for the closed conic hull of the vectors $\dim_k(\sum_{i\in S}V_i)$ of finite-dimensional subspaces over a field $k$. A set of rational vectors or finite words is computably enumerable (c.e.) if a program lists its elements, allowing repetitions and stages with no output. Write $\cone D$ for the finite conic combinations of elements of $D$, including the empty sum, and $\cl$ for topological closure. All cones here are convex and contain zero.
+
+\begin{theorem}[Universality]\label{thm:main}
+For each positive $d$ there is an effectively specified finite $N=N(d)$ with the following property. For a closed cone $C\subseteq\mathbb R^d$, the following are equivalent.
+\begin{enumerate}
+\item $C=\cl\cone D$ for some c.e.\ set $D\subseteq\mathbb Q^d$.
+\item $C=\cl L(\EE_n)$ for some $n$ and rational linear map $L$.
+\item There is one integer matrix $L$ with $2^N-1$ columns such that
+\[
+ C=\cl L(\EE_N)=\cl L(\RR_N(k))\quad\text{for every field }k .
+\]
+\end{enumerate}
+The equivalence persists on replacing $\EE_n$ in (2) by $\RR_n(k)$ for any one specified field. Each nonzero ray of the supplied enumeration in (1) is realized by a finite binary linear model and by an arrangement over each field.
+\end{theorem}
+
+In Theorem~\ref{thm:exact} we strengthen the realization in (3) to
+\[
+               L(\EE_N)=L(\RR_N(k))=\cone D .
+\]
+This assertion concerns a specified enumerated set $D$, including the empty set. We do not require an image with an arbitrary matrix to admit such a presentation before closure. Each enumerated direction has an actual finite witness. The conic combinations are taken in the source cones.
+
+\key{Effectivity} The forward construction is effective given an enumerator, a rational basis of the span and a certified rational relative interior ball. For full-dimensional cones the latter two pieces can be found by searching for $d$ independent enumerated vectors. There is no uniform procedure taking just an arbitrary enumerator to a realizing matrix. Indeed the source cone spans its ambient space, as shown in Section~\ref{sec:selection}. The matrix would be zero exactly when no nonzero vector is ever listed. An enumeration that releases one nonzero vector upon halting would then decide the halting problem.
+
+\subsection{Background and consequences}
+Li~\cite{Li,affine} proved undecidability results for conditional information inequalities and asked about intersections of affine subspaces with the almost-entropic region. K\"uhne and Yashfe~\cite{KY} studied matroid representability, and Yashfe~\cite{Y} proved undecidability of integer-point recognition when the number of variables is part of the input. Section~\ref{sec:exact} fixes both the dimension and the integer matrix in a linear feasibility problem and varies only the right side. It also gives a threshold at three output coordinates for the complexity of closedness. The logical consequences concern the ordered real field expanded by one fixed cone predicate. Li's work on the first-order theory of probabilistic independence~\cite{prob} concerns a structure whose elements are random variables.
+
+Sun's doubling of subspaces in the study of linear rank cones~\cite[Section 5]{Sun} motivated the amplification method of the companion paper~\cite{companion}. There a single run controls validity of one inequality. Here we must evaluate many words at once, recover the individual output vectors, and ensure that every input to the linear map has a permitted image. We give the full construction below.
+
+A second construction, in Section~\ref{sec:compact}, represents an effectively closed subset of a cube up to convex hull by a compact section. Section~\ref{sec:relax} concerns quantitative relaxations of implication, as studied by Kenig and Suciu~\cite{KS}. We allow marginal independences that need not involve all the variables. Under a promise of exact implication on the closed cone we obtain all positive left-c.e.\ reals and infinity as sharp factors, and prove that existence of a finite factor is $\Sigma^0_2$-complete.
+
+\subsection{Strategy}
+A finite table of local tests assigns nonnegative quantities to configurations of a two-stack machine. Lemma~\ref{lem:local} gives both the inequalities they obey for arbitrary input laws and an inverse construction from a finite collection of compatible integer counts. A single form $\Delta$ sums the costs of all failed tests.
+
+In Lemma~\ref{lem:vector} we place an entry control at every word of a tree. An infinite computation forces its entry value to be small compared with $\Delta$. A terminating computation allows a positive entry value with $\Delta=0$. Further controls add contributions from children and evaluate binary digits. At the root we obtain a vector whose distance to the desired cone is bounded by a fixed multiple of $\Delta$.
+
+One tree serves all enumerators in a fixed dimension. Two extra coordinates record a dyadic label for the program and its square. The tangent to the parabola at the selected label separates it from all the other labels by a positive gap depending only on that label. We use this separation and an interior direction of the target cone to absorb all errors by a linear map. The proof for the image before closure must also exclude spurious limits of accepted words. A bound on the mass of each level will do this.
+
+\section{Local computation on a tape}\label{sec:tape}
+
+This section isolates the finite construction used throughout. Each transition will compare a sum of old potentials with a sum of new ones. Repeating a source will amplify its potential, and repeating a target will allow it to decay. Distinct control states on the same stack will implement addition.
+
+A finite table specifies states, tape letters and instructions. A digit list is a word followed by a bottom symbol $\bot$ which cannot be written. The first digit has depth zero. The bottom digit is included. At head position $h\in\mathbb Z$, the state and both depth-zero digits occupy $h$. A digit of depth $d$ on side $i\in\{-1,+1\}$ occupies $h+id$. A one-sided configuration uses only the right stack. In a one-sided configuration indexed by $w$, the stack contains the reversal of $w$ and $h=-|w|$. Appending a letter means pushing it on the right. We use three types of instruction.
+\begin{enumerate}
+\item A machine step with the same control and both tops in two source slots and one target, or one source slot and two identical targets. In direction $s$ the head moves by $s$, pops the stack $s$ unless it is empty and pushes a specified letter on $p=-s$. The control changes as prescribed. Such machines simulate a Turing machine by keeping the scanned symbol in the control and writing the old scanned square onto the pushed stack.
+\item A stationary instruction on a right stack. The $k$ source controls $q_1,\ldots,q_k$ and $l$ target controls $r_1,\ldots,r_l$ may all differ or repeat. The stack stays unchanged. We allow $k,l\ge1$, $k+l\le3$.
+\item A one-sided push to the right stack, moving left, or a one-sided pop of a specified nonbottom letter, moving right. We use $k=l=1$ for these instructions and also allow $k=1,l=2$ for a pop.
+\end{enumerate}
+A rule fixes every active top at the source. To cover all tops we include separate rules. For a stationary rule the top and stack are common across slots. Different rules may have the same guard. We also allow a terminal test with one source and no target. It requests zero potential when its guard matches. Such a test is used only in Section~\ref{sec:compact}. The one-sided entry and the two-sided entry refer to the same roots, with empty left stack at entry.
+
+\newpage
+\begin{lemma}[Local inequalities and finite models]\label{lem:local}
+There is an effective finite template with a nonnegative defect $\Delta$, a sum of conditional entropies and unconditional mutual informations. Write $F$ for the sum of the six frame entropies and $e=4096\Delta$. In an extension for any finite interval, every configuration within it has a potential $d\in[0,F]$. Its empty-stack value at site zero is a fixed integer linear form. On each instruction let $m$ be the length of the union of the old and new occupied intervals, retaining the old interval alone for a terminal test. Then
+\begin{equation}\label{eq:step}
+  \sum_{a=1}^k d(\text{source }a)\le
+  \sum_{j=1}^l d(\text{destination }j)+me.
+\end{equation}
+A one-sided entry value is at most its two-sided version plus $3\Delta$. These statements hold simultaneously for all paths in the interval, for entropy and for ranks.
+
+Conversely, label a finite collection of roots by controls and stacks, allowing repetitions and omitting absolute head positions. For each rule suppose there is an injection from all pairs (source slot, matching root) into pairs (target slot, root), respecting the indicated stack and control change. The injection is joint across source slots of one rule. A root may be used again for another rule. In particular no root may match a terminal test. Entry roots have empty left stacks. Then a finite binary linear model, or a subspace arrangement over any field, has $\Delta=0$. At the empty word, the potential of each one-sided control at site zero is three times the number of roots with this control and empty right stack. With two-sided evidence both stacks must be empty. In the entropy case the counts are in bits.
+\end{lemma}
+
+\subsection{Variables, extension and potentials}
+
+Use two site types indexed by parity. At each site $z$ introduce three frames $X_z^c$, $c=0,1,2$, and readouts
+\[
+ Q_z^c(q),\quad R_z^c(i,a),\quad L_z^c(i)
+\]
+for states, digits including bottom, and sides. A directed edge variable $D_z^c(i)$ refers to $z,z+i$. Directions remain distinct when they use the same pair of types. Other variables specified below are either site variables or edge variables. Write $U_z$ for the tuple of all site variables and $B_z$ for the three frames. Charge to $\Delta$ the terms
+\begin{gather*}
+ I(U_0;U_1),\qquad \tc(B_z),\qquad H(U_z\mid B_z),\\
+ H(A\mid X_z^c)\quad(A\text{ any readout of this frame}),\\
+ H(D_z^c(i)\mid X_z^c,X_{z+i}^c),\qquad H(L_{z+i}^c(i)\mid D_z^c(i)).
+\end{gather*}
+On rank vectors $H(A)$ means the rank of the span of the named subspaces in $A$. In both settings use $H(A\mid B)=H(A,B)-H(B)$ and $I(A;B)=H(A)+H(B)-H(A,B)$. Here $\tc$ is the sum of individual entropies minus joint entropy and expands into mutual informations. For the fresh entry control $J$, include $H(R_z^c(-,\bot)\mid Q_z^c(J))$. Always charge both starting parities, all columns and all relevant indices.
+
+On any finite interval, sample the site packets in order by their adjacent pair marginals, reversing the conditioning direction as appropriate. Given the packets, sample all variables on a given undirected edge \emph{jointly} from their conditional law given its two endpoints. This includes both directions of $D$ and all masks carried by the edge. Use independent samples for distinct undirected edges. Each one-site or adjacent-pair test retains its original law, including tests using both directions at once. For ranks glue successive copies by identifying their shared packet spans, taking their direct sum modulo the graph of the negative identification. Each copy embeds and the intersection is exactly the shared span. The arrangement on that span is preserved. For either construction a subinterval of length $m$ has site-packet total correlation $(m-1)I(U_0;U_1)$, by the chain rule or the dimension formula. For ranks, a newly added site intersects the preceding interval exactly in its intersection with the preceding site. Gluing confines the overlap to that site, which already belongs to the interval. All the individual frames of the interval thus have total correlation at most $2m\Delta$. Total correlation cannot increase under restriction inside blocks.
+
+In column $c$ use evidence $E^c$ consisting of the state readout at the head, the corresponding digit readouts at all active depths, and the directed $D$ for each step to the next deeper digit. Put
+\[
+ d=\sum_c H(X_h^c\mid E^c).
+\]
+At entry the only additional left evidence is the empty left top, giving the claimed $3\Delta$ comparison. At the empty word no edge is needed. Use the same extension for every configuration on any given finite interval.
+
+\subsection{The tests for one instruction}
+
+For a terminal test charge $H(X_z^c\mid A_z^c)$ in each column and parity, with $A_z^c$ the tested guard. The test bounds the corresponding potential by $3\Delta$ since the guard is part of the evidence. A dedicated halting state can equivalently be tested using its state readout alone. For the other instructions take every cyclic translate of an ordered choice of $k+l$ distinct columns. Each slot sees all three columns once across translates. Abbreviate by $X_z$ the tuple of the $k$ source frames and by $Y_z^j$ the frame in destination slot $j$. Without a slot or column label, a source readout, edge or guard denotes the tuple across the source slots, using the prescribed control of each. Denote the source guard by $A_z$, consisting of state and active top readouts. Below $D\mid S$ charges $H(D\mid S)$, and each named mask is fresh for this rule and placement.
+
+For a move introduce $T_z^j$ on the edge from $z$ to $z+s$. If pushing, introduce $W_z^j$ at $z$. For a stationary step use $T_z^j$ at $z$, and omit $W$. All unused edge names can be omitted. If a common list of edge names is retained for every instruction, charge the entropy of each unused name and set it to a constant in the models. Introduce site masks $P_z^j(i)$ on each active side. At the head charge
+\begin{enumerate}
+\item For a move, the mutual information of the \emph{whole} list of $T,W$ with $(X_z,X_{z+s})$, and its conditional entropy given $(B_z,B_{z+s})$. For a stationary step use all $T$ with $X_z$ and given $B_z$.
+\item For each $i$, the mutual information of all $(P_z^j(i))_j$ with $X_z$ and their joint conditional entropy given $B_z$.
+\item The single decoding cost $X_z\mid A_z,(T_z^j,Y_{h'}^j)_j$, where $z=h$ and $h'$ is the new head.
+\end{enumerate}
+For every target slot charge the following dependencies. Superscript $j$ on a readout or edge denotes its target column.
+\begin{itemize}
+\item Always charge $Q_{h'}^j(r_j)\mid A_z,T_z^j$.
+\item For a push of letter $b$ onto side $p$ with old top $a_p$, charge
+\[
+\begin{array}{ll}
+ R_{h'}^j(p,b)\mid A_z,T_z^j, &
+ R_z^j(p,a_p)\mid A_z,W_z^j,\\
+ D_{h'}^j(p)\mid T_z^j,W_z^j, &
+ D_z^j(p)\mid A_z,W_z^j,P_{z+p}^j(p),D_z(p).
+\end{array}
+\]
+\item For a pop on $s$ with empty stack charge $R_{h'}^j(s,\bot)\mid A_z,T_z^j$. For a nonempty pop charge $P_{h'}^j(s)\mid A_z,T_z^j,D_z(s)$.
+\item For a stationary step with top $a$ on the right charge
+\[
+ R_z^j(+,a)\mid A_z,T_z^j,\qquad
+ D_z^j(+)\mid A_z,T_z^j,P_{z+1}^j(+),D_z(+).
+\]
+\item For each active side $i$ and digit $a$, at either site type charge the tail costs
+\[
+ R_z^j(i,a)\mid P_z^j(i),L_z(i),R_z(i,a),\qquad
+ D_z^j(i)\mid P_z^j(i),P_{z+i}^j(i),L_z(i),D_z(i).
+\]
+\end{itemize}
+The push and pop clauses both apply on ordinary machine steps. A one-sided push has only the push clause, and a one-sided pop has only the pop clause. No test uses three distinct sites.
+
+\subsection{The error estimate}
+
+Fix a placement. Let $E$ be the tuple of all old source evidences, $E'$ the tuple of all destination evidences, and $X_I$ all source frames in the occupied union $I$ of length $m$. Denote the individual column contributions on the old side by $d_a$ and on the new side by $d'_j$. If there are $a$ positive-depth digits, a source uses one state, at most two tops, $a$ further digits and $a$ edges. This gives at most $3+2a\le3m$ evidence items. Each costs at most $\Delta$ given its column of frames. Consequently
+\[
+ H(E\mid X_I)\le 3km\Delta,\qquad
+ H(X_h\mid E)\ge \sum_a d_a-(2+3k)m\Delta.
+\]
+Indeed, writing $X_h^a,E_a$ for the frame and evidence of source slot $a$, the difference $\sum_a d_a-H(X_h\mid E)$ is exactly
+\[
+  \tc((X_h^a,E_a):a)-\tc(E_a:a).
+\]
+Discard the second term. In the first enlarge each block to its whole column of frames together with its evidence. The frame columns contribute at most $2m\Delta$, and the evidence contributes at most $3km\Delta$ by the chain rule.
+
+Use the central tuple of $T,W$ on the central block (one site when stationary, two otherwise) and all the $P$ for the positive old digits outside that block. Call their union $G$. At a positive depth use the mask of the side on which the digit lies. For the disjoint blocks $b$ let $G_b$ be their masks and $X_b,B_b$ their source and full frames. Then
+\[
+\begin{aligned}
+ I(G;X_I)&\le\sum_b I(G_b;X_b)+\tc((G_b,X_b):b)\\
+ &\le m\Delta+\tc(B_b:b)+\sum_b H(G_b\mid B_b)\le4m\Delta,\\
+ I(G;X_h\mid E)&\le I(G;X_I)+H(E\mid X_I)\le(4+3k)m\Delta .
+\end{aligned}
+\]
+An empty mask is harmless. The bounds follow by expansion and monotonicity under adjoining variables.
+
+Given $E,G$, first recover the $k$ old $L$ readouts at each positive old digit from the entering edges. In the nonempty pop case the first positive digit lies inside the central block. Recover its $l$ masks using the pop clause. The destination state and all changed tops now follow from the root tests or the tail test at the first popped digit. The new first pushed edge and the old pushed-side first edge follow from the push tests. A stationary first edge follows from the stationary test. All other edges and retained digits follow from the tail clauses at positive old depths. This accounts also for the boundary cases. Popping the last letter promotes a bottom digit by the same tail test as any other digit. Popping an empty stack uses the empty-pop test at the new head. Pushing onto an empty stack requires only the new first edge. In a stationary step the first edge needs its own test because the tail clause assumes a positive old depth. A mask at a deeper site is requested only when the edge to that site occurs. Thus
+\[
+ H(E'\mid E,G)\le(k+4l)m\Delta .
+\]
+Indeed the auxiliary readouts cost at most $km\Delta$, the central omitted masks at most $l\Delta$, and the destination items at most $3lm\Delta$. The decoder gives $H(X_h\mid E,G,(Y_{h'}^j)_j)\le\Delta$. Combining the preceding estimates,
+\[
+ \sum_j d'_j\ge H((Y_{h'}^j)_j\mid E,G)-H(E'\mid E,G)
+ \ge \sum_a d_a-(7+7k+4l)m\Delta .
+\]
+Summing over the three cyclic placements gives \eqref{eq:step} with room to spare. Only Shannon inequalities were used after constructing the extension.
+
+\subsection{Verification of the finite model}
+
+Use a vector space with one basis element $u_v$ for each root $v$ and one $u_{v,i,d}$ for every positive depth of each active stack there, including bottom. Set $u_{v,i,0}=u_v$. One-sided roots can be given empty left stacks. Write $D_i$ for the linear map sending a root or a digit on side $i$ one step deeper if that digit exists, and zero on all other basis elements. Readouts are coordinate projections \emph{outside} the following basis sets.
+\begin{itemize}
+\item $Q(q)$ hides roots with state $q$.
+\item $R(i,a)$ hides roots whose top on side $i$ is $a$, and positive-depth digits on that side carrying $a$.
+\item $L(i)$ hides all positive-depth digits on side $i$.
+\end{itemize}
+In particular the kernel of a guard is exactly the span of matching roots in the prescribed source slots.
+
+For each assigned pair (source slot, root), let $T_j$ send its basis element to the assigned target root in the assigned slot $j$, with zero in the other slots. Set all unused columns of the linear maps to zero. For each side $i$ define $F_{i,j}$ on positive-depth digits of the same assigned roots by sending them to the corresponding digit of the assigned target with depth changed by $+1$ on a push, $-1$ on a pop and $0$ when stationary. Depth zero in the target means its root. An unassigned slot receives zero on the root and on its entire string of digits. These maps act on the direct sum of the source spaces.
+
+For entropy take the six frames to be independent uniform vectors over the binary field. For ranks take row spaces of the indicated observations on the direct sum of the six frame spaces, over any field. Set
+\[
+\begin{aligned}
+ D_z^c(i)&=X_{z+i}^c-D_i X_z^c,&
+ T_z^j&=Y_{h'}^j-T_j X_z,\\
+ W_z^j&=Y_z^j-D_p T_jX_z,&
+ P_z^j(i)&=Y_z^j-F_{i,j}X_z.
+\end{aligned}
+\]
+Here $z=h$ in the formula for $T$ and $W$ is used only for a push. The full central mask has a distinct target frame in each component, as does each tuple of site masks. This gives joint independence from the sources, or zero intersection of the corresponding row spans. Site packets use only their own frames. The entry condition follows from the empty left stack of every entry root.
+
+For a functional dependence it suffices to check the kernel inclusion. The image of $D_i$ lies in the hidden set of $L(i)$. Fixing the guard permits a source variation $x$ only on matching roots. Joint injectivity of $(T_j)_j$ there gives decoding. At fixed $T_z^j$ the new target varies by $T_jx$, so the state and prescribed digit readouts are unchanged. At fixed $W_z^j$ the old pushed-side target varies by $D_pT_jx$, carrying the old top. The first new pushed edge equals $W_z^j-D_pT_z^j$. For the old root edge the needed identities on the guard are
+\[
+ F_{p,j}D_p=D_p^2T_j\quad\text{(push)},\qquad
+ F_{+,j}D_+=D_+T_j\quad\text{(stationary)} .
+\]
+For nonempty pop the identity is $F_{s,j}D_s=T_j$ on the guard. Each follows by following the first old digit, with both sides zero if the slot is unused. In these formulas $D_i$ acts componentwise on source tuples. At positive depth $F_{i,j}$ preserves the digit label and commutes with the depth shift, including at the last digit. This also holds if the first digit becomes the root. Thus a source variation hidden by $L(i)$ and the digit readout preserves the target digit at fixed mask. A fixed source edge forces the neighbor variation to be $D_i x$, yielding target edge variation $(F_{i,j}D_i-D_iF_{i,j})x=0$. This verifies all the tail tests. The state readout hides only root coordinates, so intersecting its kernel with the top kernels gives exactly the matching roots. Each such coordinate contributes one bit or one rank unit in each of the three columns. If the basis has size $b$, the frame sum is $F=6b$. This proves Lemma~\ref{lem:local}.
+
+\section{A tree of vectors}\label{sec:tree}
+
+Here is the main construction. Fix a dimension $p\ge1$ and a c.e.\ language $D$ of nonempty words on the alphabet $\al=\{0,1\}^p$. Define
+\[
+ \xi(w)=\sum_{i=1}^{|w|} 2^{-i}w_i\in[0,1)^p,\qquad
+ C_D=\cl\cone\{(1,\xi(w)):w\in D\}.
+\]
+The letters $w_i$ are vectors. No prefix restriction is made. Let $s=|\al|$ and $q=2s$.
+
+\begin{lemma}[Vector evaluation]\label{lem:vector}
+There is a finite list of variables, integer linear entropy forms $M,X_1,\ldots,X_p,\Delta$ and an effective positive integer $K$ such that, on the whole almost-entropic cone and on every linear rank cone,
+\begin{equation}\label{eq:dist}
+ \Delta\ge0,\qquad \dist_\infty((M,X),C_D)\le K\Delta .
+\end{equation}
+Every generator $(1,\xi(w))$ for $w\in D$ occurs up to positive scaling with $\Delta=0$, on a binary linear model and over each field.
+\end{lemma}
+
+\begin{proof}
+Choose a deterministic machine accepting $D$ by halting and running forever otherwise, including on the empty word. The head initially scans a blank with the reversed input on the right. Reserve a fresh entry $J$. At a word $w$ let $J_w$ be the one-sided potential at this entry. If execution continues for $T$ steps, then
+\begin{equation}\label{eq:exec}
+ J_w\le 2^{-T}F+(|w|+4)e.
+\end{equation}
+Indeed the occupied union at step $t$ has length at most $|w|+t+2$. Apply \eqref{eq:step} with two equal sources, sum after discounting by $2^{-t-1}$ and include the $3\Delta$ entry discrepancy. The discounted sum of $|w|+t+2$ is $|w|+3$.
+
+\key{Arithmetic at each word}
+Introduce one-sided states with potentials $M_w,X_{w,i}$, $1\le i\le p$. We implement the equations
+\begin{align}
+ q M_w &= J_w+\sum_{b\in\al} M_{wb}, \label{eq:mass}\\
+ 2q X_{w,i}&=\sum_{b\in\al}\big(X_{wb,i}+b_i M_{wb}\big) . \label{eq:digit}
+\end{align}
+All subscripts index potentials of a finite number of controls. Only values at the empty word are used in the final linear forms.
+
+For each state $S$ referenced at a child $wb$ introduce a state $S[b]$ at $w$. Use a one-sided push of $b$ from $S[b]$ to $S$ and a pop from $S$ with top $b$ to $S[b]$. The two inequalities identify the values up to $(|w|+2)e$. Both rules are required for every applicable top. To implement $a+b=c$ at a fixed word use two stationary rules with the indicated controls, one with two sources and one destination and the other with one source and two destinations. An equality between two individual controls uses one slot each way. Expand the sums in \eqref{eq:mass}--\eqref{eq:digit} by binary addition trees with fresh controls at internal nodes, allowing repeated leaves. The two sides are identified at the root of each addition tree. Thus the absolute error in either equation at each word is at most
+\[
+ A(|w|+2)e .
+\]
+Here $A$ can be taken to be one plus the total number of child occurrences, binary additions and final comparisons in the displayed equations expanded by repetition. This follows by the triangle inequality, counting occurrences with multiplicity. The same state is used each time a leaf recurs.
+
+\key{Evaluation}
+Let $V_w=(M_w,X_w)$, $u=(1,0,\ldots,0)$ and
+\[
+ T_b(m,x)=\left(m,\frac{x+bm}{2}\right).
+\]
+Each $T_b$ contracts weakly in the supremum norm. The two equations say that $V_w$ differs from
+\[
+ q^{-1}\bigg(uJ_w+\sum_{b\in\al}T_b V_{wb}\bigg)
+\]
+by at most $A(|w|+2)e$ in that norm. Since $T_{w_1}\cdots T_{w_n}u=(1,\xi(w))$, unrolling to depth $m$ gives
+\begin{equation}\label{eq:defect}
+ \left\|V_\varnothing-\sum_{|w|<m}q^{-|w|-1} J_w(1,\xi(w))\right\|_\infty
+ \le 2^{-m}F+6Ae.
+\end{equation}
+There are $s^t$ nodes of depth $t$ and $s/q=1/2$. The total discounted error uses $\sum_{t\ge0}2^{-t}(t+2)=6$. All terminal coordinates are bounded by $F$.
+
+Discard nonaccepted words in \eqref{eq:defect}, using \eqref{eq:exec} for each through a common horizon $T$. This adds at most $2\cdot2^{-T}F+10e$ by the same summation. For these finite bounds we can use one common extended interval, for example $[-2m-T-4,2m+T+4]$. The sum that remains lies in $C_D$. Intermediate values $J_w$ may depend on the interval. The empty-word forms $M=M_\varnothing$ and $X_i=X_{\varnothing,i}$, and $F,\Delta$, do not. Taking both cutoffs to infinity proves \eqref{eq:dist} with $K=4096(6A+10)$. The distance bound passes to conic combinations by subadditivity and to limits by continuity.
+
+\key{Exact generators}
+Fix $v\in D$. We give integer multiplicities of roots, so all resulting potentials will include a common factor of three. Put $j=q^{|v|+1}2^{|v|}$ roots at $J_v$ and none at the other entries. For each decomposition $v=wu$ assign multiplicities
+\[
+        M_w=q^{-|u|-1}j,\qquad X_w=M_w\xi(u).
+\]
+Put zero at all other words. These numbers are integral because $2^{|u|}\xi(u)$ is integral. Substitution of $\xi(bu)=(b+\xi(u))/2$ proves both equations, including the leaf where $qM_v=j$ and $X_v=0$. Assign the shifted multiplicities to $S[b]$ and actual partial sums to the internal controls. Follow the computation of $v$ to its first halt, using $2^t j$ roots in generation $t$ and sharing generation zero with the entry. All these families are finite.
+
+For a stationary addition, the two sides have equal cardinality at each word. Use a bijection between their slot-labelled roots. Different words at one guard have disjoint output roots. Even if two controls coincide, their slot labels distinguish the occurrences. For a push and its reverse pop use a bijection matching the parent to the specified child. The pushed letter is fixed and the pop rule tests it, giving injection across all words for each rule. For the execution assign each pair of copies of a root to its two children. The entry is fresh, so no other execution root is mistaken for an input. Entry roots participate in both the arithmetic rules and the machine rule through distinct maps. All other roots of one-sided controls have empty left stack. This verifies the simultaneous routing requirement of Lemma~\ref{lem:local}. At zero defect, the empty-word values count three times the corresponding multiplicities. Hence $V_\varnothing=3\cdot 2^{|v|}(1,\xi(v))$.
+\end{proof}
+
+\section{A single source cone for every output dimension}\label{sec:selection}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, sufficiency]
+Fix $d$. Enumerate all programs $i=0,1,\dots$ listing rational vectors in dimension $d$, ignoring malformed outputs. Put
+\[
+ t_i=2^{-i-1}.
+\]
+For each nonzero enumerated vector choose a positive multiple $y$ on the same ray with dyadic coordinates in $(-1,1)^d$. Clearing denominators and dividing by a sufficiently large power of two suffices. Encode the dyadic vector
+\[
+ \left(t_i,t_i^2,\frac{y+\mathbf1}{2}\right)\in [0,1)^{d+2}
+\]
+as one word with vector letters by using equal-length binary expansions padded with trailing zeros. Dovetail all enumerations. The resulting language depends only on $d$.
+
+Apply Lemma~\ref{lem:vector} once, and undo the last affine change by replacing each of the last $d$ registers $Z_j$ by $2Z_j-M$. Denote the resulting forms by $M,U,V,X$ with $X$ of length $d$. Put
+\[
+ \mathcal U=\cl\cone\{(1,t_i,t_i^2,y): (i,y)\text{ as above}\}.
+\]
+There is an effective integer $B$, for example $3K$, such that the distance of $(M,U,V,X)$ from $\mathcal U$ is at most $B\Delta$ in the supremum norm. Every enumerated generator is attained up to scale at zero defect.
+
+Now let program $i$ enumerate generators of the desired cone $C$. If $C=\{0\}$ use the zero map. Otherwise its span $W$ has a rational basis. Choose a rational projection $\pi$ onto $W$, a rational $a\in W$ and $r>0$ rational with
+\[
+ a+\{z\in W:\|z\|_\infty\le r\}\subset C .
+\]
+One can take $a$ to be the sum of a basis chosen among the enumerated vectors. In its basis coordinates $a$ has all entries one. A rational bound for the norm of the coordinate map on $W$ therefore gives a rational $r>0$, and the ball lies even in the cone of this finite basis. Let $P_0$ bound the supremum operator norm of $\pi$. The functional
+\[
+ S_i=V-2t_i U+t_i^2M
+\]
+takes value $(t_j-t_i)^2$ on a generator with index $j$. It vanishes on the desired index and is at least $t_i^2/4$ at every other index. Choose positive integers $\alpha,\beta$ so that
+\[
+ \alpha r\,t_i^2/4>P_0,\qquad \beta r> B(P_0+4\alpha\|a\|_\infty).
+\]
+Consider the fixed linear output
+\begin{equation}\label{eq:select}
+ \pi X+(\alpha S_i+\beta\Delta)a .
+\end{equation}
+On exact data from $\mathcal U$, the map $\pi X+\alpha S_i a$ lands in $C$. Indeed it retains each desired generator and on a different index the interior ball absorbs the entire vector $\pi y$. Closedness and convexity extend this to $\mathcal U$. For general data, take a nearest point of $\mathcal U$. The error in that map lies in $W$ and has norm at most $B(P_0+4\alpha\|a\|_\infty)\Delta$. When $\Delta>0$, dividing the error by $\beta\Delta$ puts it strictly inside the radius-$r$ ball about zero in $W$. Adding $\beta\Delta a$ thus moves the error into the relative interior of $C$, which is stable under addition of elements of $C$. When $\Delta=0$ the error is zero. Thus \eqref{eq:select} always lies in $C$.
+
+On the exact witnesses for index $i$ the output is a positive multiple of the supplied generator. Taking conic hulls and closure gives equality. The argument works with the same coefficients on both classes of cone. Clear denominators in \eqref{eq:select} by a single positive multiplier. The number of input variables is that of the one fixed language above and hence depends only on $d$.
+\end{proof}
+
+\begin{proof}[Necessity]
+For fixed $n$, the entropy vectors of finite rational laws are uniformly computable real vectors and their conic hull is dense in $\EE_n$. For each nonempty $T\subseteq[n]$, let $b_T(S)$ be one if $S$ meets $T$ and zero otherwise. These are entropy vectors of copies of a common fair bit on $T$ and constants elsewhere. They form a basis. Indeed, if $\sum_T c_T b_T=0$, first evaluate at $[n]$ and then at complements to see that the sums of $c_T$ over all $T$ contained in each subset vanish. Subset inversion gives $c_T=0$.
+
+We describe an exact enumeration of rational points \emph{inside} $\EE_n$. Choose a rational vector $a$ such that $a+[-1,1]^{2^n-1}\subseteq\EE_n$. A sufficiently large integer multiple of $\sum_T b_T$ works by the basis argument.
+
+For each finite rational law with entropy vector $h$ and $h([n])>0$, and every positive integer $m$, form the integer vector
+\[
+             z_m(S)=\left\lfloor\frac{m h(S)}{h([n])}\right\rfloor .
+\]
+These integers can be computed exactly, including at equality. Write the atom probabilities as $w_x/W$ with integer weights, omitting zero weights. Let $w_S(x)$ be the sum of weights in the projection fiber of $x$. Then
+\[
+       W h(S)=\log_2\left(W^W\Big/\prod_x w_S(x)^{w_x}\right).
+\]
+Comparing $m h(S)$ with an integer multiple of $h([n])$ reduces to comparing positive rationals raised to integer powers. Only integers between zero and $m$ need be tested.
+
+The vector $z_m+a$ lies in $\EE_n$ because $m h/h([n])$ lies there and the rounding error belongs to the unit cube about zero. Moreover $(z_m+a)/m$ tends to $h/h([n])$. The omitted zero-entropy case contributes just zero. Taking finite nonnegative rational combinations of the enumerated vectors gives a c.e.\ rational list dense in $\EE_n$. Applying any rational map to the list gives the required generators for the closure of its image.
+
+For ranks the $b_T$ come from one common line. For any fixed field $k$, ranks over its prime subfield suffice up to positive scaling. A finite arrangement is specified by matrices with a finite list of vanishing and nonvanishing minors for each required rank. Turn nonvanishing into a polynomial equation by adjoining an inverse. A solution in $k$ makes the ideal over the prime field proper. By the weak Nullstellensatz there is a solution over its algebraic closure, using only a finite extension. Restricting scalars multiplies all ranks by the same extension degree. Conversely scalar extension preserves ranks. Enumerating matrices over the prime field therefore gives the required rational generators.
+\end{proof}
+
+\section{The image before closure}\label{sec:exact}
+
+The output need not acquire even a single unintended limit ray. Recall that $\cone D$ includes only \emph{finite} combinations and contains zero.
+
+\begin{theorem}[Exact realization]\label{thm:exact}
+The matrix in Theorem~\ref{thm:main} can be chosen to satisfy
+\[
+ L(\EE_N)=L(\RR_N(k))=\cone D
+\]
+simultaneously for every field $k$. In particular the prescribed cone may be nonclosed.
+\end{theorem}
+\begin{proof}
+We need an extra property of the zero-defect data. For an input $h$ in one of the closed cones with $\Delta(h)=0$, choose a sequence $h_j$ of finite conic combinations of actual arrangements or laws tending to $h$. The numbers $F(h_j)$ are bounded by some $f$. For each constituent of $h_j$ use \eqref{eq:defect} with $m=T=j$, discard the nonaccepting terms and take the same conic combination of the resulting finite sums. The total error tends to zero since $\Delta(h_j)\to0$. The coefficients of these combinations, now indexed by accepted words $w$, are bounded by
+\[
+ 0\le c_{j,w}\le f q^{-|w|-1}.
+\]
+Indeed the one-sided entry is bounded by the corresponding frame sum, and the component frame sums combine with nonnegative coefficients. This majorant is summable over all words. A diagonal subsequence and dominated convergence give an absolutely convergent representation of the output as a \emph{countable} positive combination of actual generators. This also holds after applying the fixed change of coordinates in Section~\ref{sec:selection} and its selector on zero-defect data.
+
+In finite dimension such a sum belongs to the finite conic hull of the generators that occur. For a nonzero sum choose a basis of their span from generators with positive coefficients. Include all these basis terms in a sufficiently long finite initial segment. The omitted tail tends to zero in the span, so its basis coordinates eventually have absolute value smaller than the smallest of the chosen positive coefficients. Add these coordinates to the basis coefficients in the initial segment. The resulting finite combination has nonnegative coefficients and equals the full sum. The zero sum requires no terms.
+
+For $C=\{0\}$ the zero matrix works. Otherwise recall that the ball inequalities in Section~\ref{sec:selection} are strict. The desired-index summands in the countable representation map to enumerated rays, and every different-index summand maps to the relative interior of $C$. This interior lies in $\cone D$. Indeed, surround any such point in its span by a small simplex inside $C$. Approximate the vertices by points of $\cone D$ closely enough that their simplex still contains the point. The countable-sum argument proves membership when $\Delta=0$. For $\Delta>0$ the strict ball bound puts the entire output in the relative interior of $C$. This proves both inclusions since the source cones contain all finite conic combinations of the exact witnesses.
+\end{proof}
+
+\subsection{One cone, arithmetic, and linear feasibility}
+
+\begin{corollary}\label{cor:integers}
+For a single fixed $N$, the ordered real field expanded by the predicate $\EE_N$ defines the positive integers without parameters, even by an existential formula. The same holds for $\RR_N(k)$, uniformly in $k$. The first-order theory of each such expansion is interreducible with true full second-order arithmetic.
+\end{corollary}
+\begin{proof}
+Take the three-dimensional cone generated by $(1,1/n,1/n^2)$ for positive integers $n$. On its section with first coordinate one, the condition $z=y^2$ on the remaining coordinates holds precisely at the displayed points by strict convexity, equivalently zero variance. Thus
+\[
+ \exists h\in\EE_N,\ y>0,\ z\quad
+   Lh=(1,y,z),\quad z=y^2,\quad xy=1
+\]
+defines the positive integers. The entries of $L$ are integers. Clearing denominators and taking ratios instead of setting the first coordinate to one works even for the raw finite models. Use $Lh=(a,b,c)$ with $a,b>0$, $ac=b^2$ and $xb=a$. The reverse inclusion comes from actual representations of the generators.
+
+Integer arithmetic permits quantification over arbitrary subsets of the integers by coding their characteristic sequences as ternary expansions with digits zero and two. The prefix and digit tests use the arithmetically definable graph of integer exponentiation. One can require at each length a valid prefix whose closed ternary cylinder contains the real. Distinct such cylinders of the same length are disjoint. This interprets full second-order arithmetic. Conversely the cones have c.e.\ rational dense lists of conic combinations by the necessity argument. Membership of a coded real vector says that it has list points within $2^{-m}$ for every $m$. Real field operations and quantification can be translated using Cauchy names in second-order arithmetic. For a fixed field only the characteristic is needed in this translation.
+\end{proof}
+
+\key{A fixed linear feasibility problem}
+Use the same construction on the rays indexed by an infinite c.e.\ complete set $A$ of positive integers. Feasibility of $Lh=(n^2,n,1)$ for $h\in\EE_N$ is equivalent to $n\in A$, as is feasibility over each rank cone. The matrix is fixed and only the integral right side varies. This gives a fixed-dimensional instance of the affine feasibility question in~\cite{affine}. It uses linear equalities in the unknown vector. In the dual direction, validity of linear inequalities on one fixed cone can test the complementary set. Indeed the quadratic polynomial $(nt-1)^2$ on $t=1/j$ vanishes for $j=n$ and is at least $1/(n+1)^2$ otherwise. Subtract $1/(2(n+1)^2)$ and interpret the three coefficients as a linear functional on $(1,t,t^2)$.
+
+\subsection{A classification of domains of parameters}
+
+For $d$ rational linear forms $G_i$ consider the set of $\lambda$ in the standard simplex for which $\sum_i\lambda_iG_i$ is universally nonnegative. The possible sets are exactly the co-c.e.\ closed convex subsets of that simplex. Here co-c.e.\ closed means that the relative complement is an enumerable union of open rational balls. For necessity enumerate the rational dense list for the source cone and the relative open halfspace of violating parameters for each list point. Strict violations persist on a neighborhood. This is where the coefficient restriction is used. Conversely let $B$ be such a subset. Its nonnegative polar $C=\{v:v\cdot b\ge0\ \forall b\in B\}$ contains the nonnegative orthant. Enumerate all rational vectors $v$ with $v\cdot b>0$ on $B$, using a finite subcover of the simplex by this halfspace and the enumerated open complement. These vectors are dense in $C$ by adding a small positive constant to every coordinate before rational approximation. By Theorem~\ref{thm:main}, the desired forms can be the rows of $L$. Bipolarity and the simplex normalization recover $B$, including when it is empty. This construction works simultaneously over every field. It is uniform since a ball inside the positive orthant is known in advance.
+
+\key{A consequence for universal validity}
+For example, the set of parameters can be a closed interval with endpoints that cannot be computed, or a convex body with infinitely many prescribed rational corners accumulating on a curved boundary. In this application linear validity sees the closed image. The stronger assertion about the image itself gives control of exact feasibility at individual rays.
+
+\subsection{The least dimension for a coanalytic-complete problem}
+
+\begin{theorem}\label{thm:closed}
+For one fixed $N$, deciding whether the image of $\EE_N$ under a three-row integer matrix is closed is $\Pi^1_1$-complete under computable many-one reductions. Even two rows can be fixed and the remaining row a fixed quadratic polynomial in one positive integer input. The same matrices work for $\RR_N(k)$ over each field. With at most two rows the problem is arithmetical.
+\end{theorem}
+
+\begin{proof}
+Let $K$ denote either closed source cone and $(v_j)$ a c.e.\ dense sequence of rational points in $K$ supplied by the necessity proof with the identity map. For a coded real vector $y$,
+\[
+ y\in L(K)\ \Longleftrightarrow\
+ \exists b\in\mathbb N\ \forall m\in\mathbb N\ \exists j\quad
+ \|v_j\|_\infty\le b,\quad \|Lv_j-y\|_\infty<2^{-m}.
+\]
+The reverse direction uses a convergent subsequence in a compact box. Omitting the bound gives membership in the closure. Thus closedness says that an arithmetical implication holds for every real code, giving the upper bound.
+
+For hardness use the $\Pi^1_1$-complete problem of well-foundedness of recursive trees on $\mathbb N$~\cite[Theorem 6.3.3]{Oosten}. We use a uniform family of decidable prefix-closed trees containing the empty sequence. Equivalently, the complement has the form $\exists f\in\mathbb N^{\mathbb N}\ \forall m\,R(f,m)$ with $R$ an oracle computation, by coding number witnesses into $f$. A finite prefix of length $l$ is retained unless some test $m<l$ fails within $l$ steps using only that prefix. This gives the required uniform version.
+
+For each node $s=(s_1,\ldots,s_l)$ of a tree $T$ use the rational number $t_s$ with ternary expansion
+\[
+    0.\,0^{s_1}2\,0^{s_2}2\,\cdots\,0^{s_l}2\,000\cdots .
+\]
+Include $t_\varnothing=0$. Put $A_T=\{2,3,4\}\cup\{t_s:s\in T\}$ and enumerate
+\[
+ D_T=\{(1,t,t^2):t\in A_T\}.
+\]
+The set $A_T$ is closed exactly if $T$ has no infinite branch. Indeed, ternary sequences on the two digits zero and two embed homeomorphically in the real line. A limit with finitely many twos already belongs to the set by prefix closure. Infinitely many twos give a branch, and every branch gives such a missing limit.
+
+If $A_T$ is closed, the convex hull of the compact set $D_T$ is compact in the plane of first coordinate one. Its cone is closed. Otherwise a missing limit $t$ gives a missing ray $(1,t,t^2)$ by the zero-variance argument. Thus Theorem~\ref{thm:exact} gives the reduction. In fact the closed sections at first coordinate one can be approximated uniformly in Hausdorff distance. Keep the common three points and the empty prefix. Test all ternary prefixes of lengths at most $l$ ending in two and retain the nodes of $T$. Completing a truncated prefix by zeros moves a parameter in $[0,1]$ by at most $3^{-l}$ and its square by at most $2\cdot3^{-l}$. The same bound in the supremum norm applies to the closed convex hull by using the same convex coefficients and then taking limits.
+
+To see the restriction on the matrix, the three common generators with $t=2,3,4$ supply a single interior ball, with center $a$ their sum, for all these targets. Take $\pi$ to be the identity. For an enumeration of index $i$ put $n=2^{i+1}$ and in \eqref{eq:select} take $\alpha=c n^2$ and $\beta=e n^2$, for fixed integers $c,e$ with $cr/4>1$ and $er>B(1+4c\|a\|_\infty)$. The map is
+\[
+ X+\big[c(n^2V-2nU+M)+e n^2\Delta\big]a .
+\]
+A fixed invertible rational change of coordinates taking $a$ to the third coordinate vector, followed by clearing denominators, has the claimed form. Hardness uses only the displayed powers of two. The upper bound works for all inputs.
+
+Finally the image is always closed in a line. In a plane its span is computable by the basis argument. Whether its closure is the entire plane is arithmetical by testing density at rational points. In this case the image contains the entire plane by convexity. For a proper full-dimensional closed cone, choose the sum of two independent image vectors as an interior direction. Measure angles relative to this direction with the cut at its opposite, which lies outside the closed cone. The two extreme angles are the infimum and supremum of the angles of the nonzero points in the rational dense list for the image. Their real codes can be computed with a halting oracle by testing strict rational bounds on that list. It suffices to test the two corresponding unit vectors for actual membership by the bounded formula above, since the image contains the interior. This also covers a closed half-plane.
+\end{proof}
+
+\newpage
+\section{Compact sections and infinite paths}\label{sec:compact}
+
+There is a second mode of computation. Reversing the direction of amplification lets an infinite run have finite total cost. All closures in this section are taken in the source cone.
+
+\begin{theorem}[Compact universality]\label{thm:compact}
+For each $d\ge1$ there are a fixed number of variables, integer forms $M,U,V,X_1,\ldots,X_d,\Delta,F$ and an effective integer $C$ with the following property. Let $K_i$ enumerate the relatively co-c.e.\ closed subsets of $[0,1]^d$ by programs listing open complements, and $t_i=2^{-i-1}$ for $i\ge0$. For either source cone $K$ and every field in the rank case,
+\[
+ \{X(h): h\in K,\ \Delta(h)=0,\ M(h)=1,\ F(h)\le C,\
+         U(h)=t_i,\ V(h)=t_i^2\}=\operatorname{conv} K_i.
+\]
+The common section before imposing the last two equalities is compact. The selected subset is given there by the single supporting equation $V-2t_i U+t_i^2M=0$, possibly with no solution. In particular every co-c.e.\ closed convex subset of the cube is represented exactly.
+\end{theorem}
+
+\begin{proof}
+We first construct an arbitrary co-c.e.\ closed $P\subseteq[0,1]^p$ up to convex hull. Use alphabet $\al=\bits^p$. An infinite word is read as $p$ simultaneous binary expansions, including expansions ending in all ones. A finite word $w$ determines the closed cube
+\[
+ B_w=\xi(w)+[0,2^{-|w|}]^p .
+\]
+Choose a machine halting on $w$ just when $B_w\cap P=\varnothing$. Search for a finite subcover by enumerated open balls. Coverage by a given finite family is decidable by quantifier elimination over the real closed field. Conversely, a list of the disjoint closed dyadic cubes suffices to enumerate the open complement. At each level enumerate finite unions of listed cubes of that level and take their relative interiors. These interiors cover the complement because all cubes of sufficiently high level through any point of the complement miss $P$. The use of unions handles points with more than one binary expansion.
+
+Give the machine a fresh terminal control, reached only when the test succeeds. Use one source and two identical target slots per execution step. At each halting control charge $H(X_z^c\mid Q_z^c(q_{\rm halt}))$ for each column and parity. No root in the models below is in that control.
+
+Use the one-sided entry $J$ itself as mass control, denoting its values by $M_w$. Add $p$ coordinate controls $Z_w$ and nonnegative slack controls, and impose the following equations at every word.
+\begin{equation}\label{eq:stream}
+ M_w=2\sum_b M_{wb},\qquad
+ Z_w=\sum_b(Z_{wb}+bM_{wb}),\qquad
+ 0\le Z_w\le M_w\mathbf1 .
+\end{equation}
+The second equality is componentwise. The cap is imposed by adding a slack to each coordinate to obtain $M_w$. The additions, shifts and comparisons use exactly the stationary and push-pop constructions of Section~\ref{sec:tree}. Write $M,Z$ for the empty-word forms.
+
+\key{Upper inclusion}
+On the face $\Delta=0$ in either closed cone, one can work with simultaneous nonnegative potentials satisfying all of \eqref{eq:stream}, and $M_w=0$ whenever the machine halts on $w$. Indeed approximate the given vector by finite conic combinations on intervals tending to the whole line. Sum each list of potentials with those same coefficients. Each is bounded by the combined $F$, so a diagonal subsequence converges at all configurations. The errors on each fixed instruction tend to zero. A halting computation has zero last potential, hence zero initial potential by backward induction through the inequalities $d\le2d'$, including the entry test. This argument needs no uniform bound on the time of a halting computation.
+
+If $M=0$ then $Z=0$. Otherwise normalize to $M=1$. At level $m$, the masses $2^mM_w$ sum to one. Unrolling \eqref{eq:stream} gives
+\[
+ Z=\sum_{|w|=m} 2^m M_w\,\xi(w)+\sum_{|w|=m} Z_w .
+\]
+The last sum has every coordinate between zero and $2^{-m}$. Every positive term in the first sum comes from a cube meeting $P$. Replacing each such corner by any point of $P$ in that cube changes the weighted sum by at most $2^{-m}$ in supremum norm. Thus $Z$ lies within $2^{1-m}$ of $\operatorname{conv}P$ for every $m$. The convex hull is compact by finite dimensionality, so $Z\in\operatorname{conv}P$. For empty $P$ even the initial mass must vanish. In particular the upper inclusion $Z/M\in\operatorname{conv}P$ for $M>0$ uses only $\Delta=0$, with no upper bound imposed on $F$.
+
+\key{Bounded lifts}
+Fix $x\in P$ and choose any binary word for it. On its unique chosen prefix of length $m$ set
+\[
+ M_w=2^{-m},\qquad Z_w=2^{-m}\xi(\text{infinite suffix after }w),
+\]
+where $\xi$ now denotes the infinite binary sum. Set other values to zero. These satisfy \eqref{eq:stream}. For a finite approximation take only the first $l$ digits, putting zero after them in the coordinate evaluations. Retain masses only through level $l$. Set shifts, partial sums and slacks to their prescribed rational values. The only failure of the tree equations is the mass identity at the last prefix, of size $2^{-l}$. All retained prefixes have nonhalting runs. Append the first $l$ moves of the run at each prefix of length $m\le l$, with multiplicity $2^{-m-t}$ at time $t$, sharing time zero with the entry. Different runs and generations use distinct roots, even when configurations coincide.
+
+Multiply all multiplicities by $2^{2l}$. The mass at level $m$ then equals $2^{2l-m}$ and each execution multiplicity equals $2^{2l-m-t}$. Each truncated coordinate before multiplication is a multiple of $2^{-l}$. The same integrality holds for all shifts, sums and slacks after multiplication. All assignments are bijective into the indicated slot lists on the arithmetic rules except the one failed comparison, and on each nonfinal execution generation the roots map bijectively onto two labelled copies of the next. Leave the unmatched source roots at the failed comparison and the last generation of each run unrouted. In the finite construction of Lemma~\ref{lem:local} use zero maps on those roots and their digit strings. All identities for readouts and shifts still hold, since both sides vanish on each unused string. Only the joint decoder can lose rank, at most one dimension per unmatched source-slot root. The same bound holds in bits. Thus after rescaling to $M=1$ the total defect is at most a fixed constant times
+\[
+       2^{-l}+\sum_{m=0}^l2^{-m-l}.
+\]
+The normalizing divisor is $3\cdot 2^{2l}$ in bits or rank units. There are only finitely many rules and placements, independent of $l$, so this estimate tends to zero even when several rules use the same root.
+
+There is an effective uniform bound on $F$. If $R$ exceeds the number of all leaf occurrences, comparisons and controls in the expanded arithmetic table combined, the total arithmetic multiplicity at depth $m$ is bounded by $R^2 2^{-m}$ before clearing denominators. Indeed every partial sum uses at most $R$ leaves each of value at most $2^{-m}$. Each root at execution time $t$ needs at most $m+t+2$ basis elements. For example one may take an integer larger than
+\[
+ 6\sum_{m\ge0}2^{-m}\left(R^2(m+2)+\sum_{t\ge0}2^{-t}(m+t+2)\right).
+\]
+The displayed bound is $36R^2+96$, so $C=36R^2+97$ suffices. All observations in the models are functions of the six frames, or lie in their span in the rank case. Thus every normalized coordinate stays in $[0,C]$ along the approximating sequence. On the entire zero-defect face, the costs of the site packets and of every edge variable give the same bound on joint entropy or rank by $F$ using the chain rule. The bounded section is therefore closed and bounded in finite dimension. Compactness yields a limit with $\Delta=0$, $M=1$, $Z=x$. Finite convex combinations retain the same bound.
+
+\key{A single section}
+Use $p=d+2$ and take
+\[
+ P=\big(\{(0,0)\}\times[0,1]^d\big)\ \cup\
+      \bigcup_{i\ge0}\{(t_i,t_i^2)\}\times K_i .
+\]
+This set is co-c.e.\ closed. To certify a closed rational box disjoint from it, first exclude the zero fiber, which excludes the tail effectively for boxes in the cube. Check the finitely many remaining fibers by the open-cover test. Such certified boxes cover the complement by their relative interiors. Write $Z=(U,V,X)$. The functional $V-2t_i U+t_i^2 M$ evaluates on normalized generators as a square and vanishes only at index $i$. Taking convex hulls gives the assertion, with the same rule on the unnormalized face for all $M>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:include}
+Inclusion and equality of the actual integer linear images of a fixed entropy cone in $\mathbb R^5$ are $\Pi^1_1$-complete. The same holds for each field-specific rank cone.
+\end{corollary}
+\begin{proof}
+The bounded membership formula in Theorem~\ref{thm:closed} gives the upper bounds. For the trees there, rescale the parameters by $1/4$ to put them in the unit interval. The closed convex hull of their listed points $(t,t^2)$ is uniformly co-c.e.\ closed by the finite Hausdorff approximations. Indeed a box separated by more than the certified approximation error from a finite convex hull is disjoint. Let $i$ be its index in Theorem~\ref{thm:compact}, and put $S=V-2t_iU+t_i^2M$. Use the five coordinates $(\Delta,S,M,X_1,X_2)$.
+
+By Theorem~\ref{thm:exact} we can add an independent image equal to
+\[
+ E=\{(a,b,y):a>0\}\cup\{(0,b,y):b>0\}\cup\{0\},\qquad y\in\mathbb R^3 .
+\]
+Indeed this cone is generated by its enumerable rational points, by taking surrounding rational simplices within each indicated stratum. Independent images can be summed on one larger source cone by using disjoint variable blocks. Restriction gives one inclusion and independent products or direct sums give the other, passing to limits. The resulting sum is exactly $E$ together with the points $(0,0,y)$ for $y$ in the closed cone over the tree section. Indeed $S\ge0$ on $\Delta=0$. If also $S=0$ and $M>0$, the upper inclusion without a frame bound puts $X/M$ in the selected compact convex hull. If $M=0$, all the marked coordinates vanish. Conversely every normalized point has a bounded lift, which we can scale. The independent summand $E$ already supplies every possible output with $\Delta>0$, or with $\Delta=0$ and $S>0$.
+
+Compare it with $E$ plus the embedded three-dimensional \emph{finite} conic hull from the same tree, realized by Theorem~\ref{thm:exact}. All maps can be scaled to integer matrices and unused variables ignored. Inclusion of the first image in the second, or equality, says precisely that the tree is well founded.
+\end{proof}
+
+\subsection{Effective countable unions and the additive language}
+\label{sec:fsigma}
+
+\begin{corollary}\label{cor:fsigma}
+Suppose a convex cone $D\subseteq\mathbb R^d$ containing zero is the union of uniformly co-c.e.\ closed subsets of a computably given sequence of rational compact boxes. Then an integer linear image of a fixed entropy cone is exactly
+\[
+ \{(a,b,y):a>0\}\ \cup\ \{(0,b,y):b>0\}\ \cup\ \{(0,0,y):y\in D\}.
+\]
+Its source dimension depends only on $d$. The same matrix works over each field. If source dimension may depend on the program, one can omit the second flag $b$.
+\end{corollary}
+\begin{proof}
+Write $D=\bigcup_j D_j$ and take a positive rational $\lambda_j$ small enough that $\lambda_jD_j$ is inside $[-2^{-j},2^{-j}]^d$, using the supplied boxes. The compact set $P=\{0\}\cup\bigcup_j\lambda_jD_j$ is co-c.e.\ closed, by the effective tail estimate, and its finite conic hull is exactly $D$. Translate and scale into the unit cube. Use Theorem~\ref{thm:compact}, undoing the translation homogeneously with $M$. The two coordinates $\Delta,S$ and the independent summand $E$ in Corollary~\ref{cor:include} give the assertion. To use only one flag, run the construction directly on $P$ instead of the universal marked compact set, and add the independent image $\{(a,y):a>0\}\cup\{0\}$.
+\end{proof}
+
+\key{Rational right sides}
+There is a \emph{single fixed} integer matrix on a fixed cone for which feasibility on a computable family of integral right sides is $\Sigma^0_2$-complete. Take any complete predicate $n\in A\iff\exists j\,\forall m\,R(n,j,m)$ on positive integers with computable $R$. Use $D=\cone\{(n^2,n,1):n\in A\}$. It has the required presentation. Enumerate finite lists of pairs $(n,j)$ and integer bounds on their nonnegative coefficients. Start with the resulting compact rational polytope of combinations and list its entire complement. If any chosen pair fails a test, enumerate the entire box as complement instead. Include zero separately. The union is $D$. By strict convexity $(0,0,n^2,n,1)$ is feasible exactly when $n\in A$. This is a classification on the specified family of inputs. It does not claim a matching upper bound on general rational feasibility.
+
+\key{Even without multiplication}
+The \emph{first-order theory} of the ordered additive group of the reals expanded by a suitable fixed cone predicate is interreducible with true full second-order arithmetic. We interpret the field relative to a chosen positive unit $u$. In the language without a named unit, common positive scaling is an automorphism, so the ordinary positive integers cannot be defined without parameters.
+
+Apply Corollary~\ref{cor:fsigma} to the cone generated by $(1,t,t^2)$ for every real $t$. This is a countable union of compact sets of finite combinations with bounded parameters and bounded coefficients, by taking all finite list lengths and integer bounds. These compact sets are uniformly semialgebraic over the rationals by quantifier elimination. Put both flags equal to zero. In the section of first coordinate $u>0$, the least third coordinate above second coordinate $x$ is $x^2/u$ by zero variance. Minimality is first-order in the additive language. Subtracting the values at $x$ and $y$ from that at $x+y$ and dividing by two defines $xy/u$. Thus $u$ is the unit in an interpreted real field, in which the positive integers correspond to the multiples $nu$ with $n\ge1$. Scaling all coordinates by $1/u$ preserves the cone predicate. Quantify over a positive unit and use Corollary~\ref{cor:integers}, taking a sufficiently large common number of variables. Smaller cone predicates are available by restriction, extending with constant observations. The upper bound is unchanged. This additive formulation uses quantifiers of both kinds.
+
+\section{Sharp constants for approximate implication}\label{sec:relax}
+
+For a finite set $\Sigma$ of constraints write $p_\Sigma$ for the sum of their nonnegative costs. A functional dependency with output $A$ and input tuple $B$ costs $H(A\mid B)$, and a marginal independence costs $I(A;B)$. The empty input costs $H(A)$. For a named variable $Y$ define
+\[
+ r(\Sigma,Y)=\inf\{c\ge0:H(Y)\le c\,p_\Sigma\text{ on all finite joint laws}\},
+\]
+where the infimum of the empty set is infinity. The conclusion in the original implication says that $Y$ is constant.
+
+\begin{theorem}\label{thm:spectrum}
+Use only dependencies with one output and at most two inputs, and marginal independences between two individual variables. Use each premise once. Even under the promise that $p_\Sigma=0$ implies $H(Y)=0$ on the whole almost-entropic cone,
+\begin{enumerate}
+\item the possible factors are exactly the positive left-c.e.\ reals and $+\infty$,
+\item existence of a finite factor is $\Sigma^0_2$-complete,
+\item testing whether the factor is at most one is co-r.e.-complete even on the promise that the factor is either one or two.
+\end{enumerate}
+The same construction attains the same values on linear ranks over all fields. Here a real is left-c.e.\ if it is the limit of a computable increasing sequence of rationals, allowing ties.
+\end{theorem}
+
+\begin{proof}
+Let $D$ be any c.e.\ language of nonempty binary words. Allow a word and its extensions to belong to $D$ simultaneously. Denote
+\[
+ a_m=\sum_{\substack{w\in D\\ |w|<m}}2^{-|w|},\qquad
+ a=\sup_m a_m\in(0,\infty].
+\]
+We assume only that the set is nonempty. Reuse the entry $J$ and the execution from Lemma~\ref{lem:vector}. In place of the vector registers introduce a one-sided load control $L$ and enforce
+\[
+               4L_w=L_{w0}+L_{w1}+4J_w .
+\]
+The stationary sums and child transfers in that lemma give absolute error at most $16(|w|+2)e$ in this equation. There are three additions on the left, five on the right, a comparison and two child occurrences. Put $Z=L_\varnothing$.
+
+Introduce a return state $R$. At both $J$ and $R$ add the rule on each nonempty right stack that pops one bit and routes one source to two destinations in control $R$. With $C=R_\varnothing$ and $n=|w|\ge1$, this gives
+\[
+ J_w\le 2^n C+e\sum_{r=1}^n 2^{n-r}(r+1)\le 2^n(C+3e).
+\]
+Indeed the occupied union for a return with $r$ bits has $r+1$ sites including bottom. In the load expansion $J_w$ occurs with weight $4^{-|w|}$. Apply the return bound to accepted words only. On all other words including the empty word use \eqref{eq:exec}. The level-$m$ remainder is at most $2^{-m}F$. Summing the discounted errors and letting the common execution horizon tend to infinity gives
+\begin{equation}\label{eq:relax}
+           Z\le 2^{-m}F+a_m(C+3e)+106e.
+\end{equation}
+The constant uses $16\cdot6+10$. The boundary forms are fixed. For each $m$ this inequality passes to the closed cones. In particular $C=e=0$ implies $Z=0$ even if $a$ is infinite.
+
+\key{Sharing the return budget}
+Fix a finite nonempty subset $S$ of accepted words. Choose an integer $c$ divisible by $4^{\max_{w\in S}|w|}$. Put $c2^{|w|}$ roots at each selected $J_w$, zero elsewhere. Append separate doubling execution trees to their first halts. At $R_u$ put $c2^{|u|}$ roots for every proper prefix $u$ of a selected word, including the empty word. A return from $ui$ needs exactly the two slots at the $c2^{|u|}$ roots of $R_u$. For a fixed rule the popped bit $i$ is specified, so distinct old words have distinct destination prefixes. The $J$ and $R$ returns have different guards. Thus these same return roots suffice for the whole set $S$.
+
+Solve the load equations backwards with zero values below the maximum selected depth. All counts are integral because a descendant $w$ contributes $4^{|u|-|w|} c2^{|w|}$ at its prefix $u$. Use the exact arithmetic routings from Lemma~\ref{lem:vector}. At a word that is both selected and a proper prefix, the controls for load, entry and return are distinct. Lemma~\ref{lem:local} gives
+\[
+   \Delta=0,\qquad C=3c,\qquad Z=3c\sum_{w\in S}2^{-|w|}.
+\]
+Giving each word a private empty return would replace the sum by a weighted average. Sharing the return roots is what yields the sum.
+
+\key{One numerator and one paid input}
+Let $B$ be the three frames at site zero, $A$ all their load guards at the empty word, $D_j$ the pair of terminal readouts in column $j$ (control $R$ and right bottom), and $D_*=(D_j)_j$. Introduce single variables $Y,V$ and put
+\[
+ \delta=\Delta+I(Y;A)+H(Y\mid B,A)+H(B\mid D_*,V).
+\]
+For all laws,
+\begin{equation}\label{eq:paid}
+ H(Y)\le Z+\delta,\qquad C\le H(V)+8\delta.
+\end{equation}
+For the first inequality use $H(B\mid A)\le Z$. For the second, writing $X_j$ for the three frames, expand the terminal sum to get
+\[
+ C\le H(B\mid D_*)+\tc(B)+\sum_j H(D_j\mid X_j).
+\]
+The total correlation and the six individual readout costs are each at most $\delta$. The last term of $\delta$ completes the bound. On each exact witness take $Y$ to be the hidden load coordinates across the three frames and $V$ the hidden terminal coordinates. These have entropies $Z,C$ respectively. The complementary projections reveal no information about $Y$, so $\delta=0$.
+
+If $a$ is finite, \eqref{eq:relax} and \eqref{eq:paid} imply
+\[
+ H(Y)\le a H(V)+[1+8a+4096(3a+106)]\delta .
+\]
+Choose a positive rational lower bound $a_0\le a$ and an integer $K_0\ge 8+3\cdot4096+(1+106\cdot4096)/a_0$. Then $H(V)+K_0\delta$ has sharp factor $a$. The exact finite witnesses prove sharpness, including the assertion of infinity for divergent $a_m$. The implication at zero follows in every case from \eqref{eq:relax}.
+
+\key{Bounded arity and unit weights}
+Keep the cost $H(V)$ exactly once. Expand the other terms by repetition and the chain rule for total correlation. Each of them vanishes on every lower-bound witness. We replace them by sums of simple costs that dominate them on arbitrary laws and vanish in suitable extensions of the same witnesses.
+\begin{itemize}
+\item Split a tuple output into single outputs by subadditivity. For a long input tuple, charge the costs of a fresh binary tree of concatenations, each parent given its two children, and the output given the root. The sum dominates the original conditional entropy by the chain rule. Assign the actual concatenations in the witnesses.
+\item For $I(A;B)$ charge $I(p;q)+H(A\mid p)+H(B\mid q)$ with fresh individual variables $p,q$. Adjoining the representatives proves domination. Take $p=A,q=B$ on witnesses.
+\item Finally replace every remaining dependency cost $H(x\mid S)$ in this expanded list by $H(x\mid d)+H(d\mid S)$ for a private fresh $d$, taking $d=x$ on witnesses. This makes all dependencies distinct, since the new private names are disjoint from the earlier names. The independence tests already use disjoint pairs of fresh names.
+\end{itemize}
+All these operations also work for rank functions. A conclusion with a nonempty determinant is obtained by using $H(Y\mid D')$ with a fresh variable chosen constant for the lower bound.
+
+\key{The spectrum and complexity}
+For each finite positive left-c.e.\ real take increasing dyadic lower approximants. Split each new increment into finitely many dyadic pieces at most one. For each positive piece $b$ choose a new larger length $n$ with $2^n b$ integral and list that many distinct words of this length. This realizes the desired $a$. Diverging approximants realize infinity. A positive lower bound can be obtained by waiting for a positive approximant. Conversely rational laws approximate every strict violation. Enumerating such laws and rational strict lower bounds on their ratios proves that every finite factor is left-c.e. It is positive by testing a nonconstant $Y$ with all other variables constant. The rank version uses prime-field enumeration as before.
+
+For an enumerated set $W_i$ of nonnegative integers, accept all words of length one and all words of length $n+2$ whenever $n\in W_i$. Then $a=1+|W_i|$ and $a_0=1$ always works. Finiteness of a c.e.\ set is $\Sigma^0_2$-complete. Indeed for any computable $R(i,k,j)$, at stage $s$ enumerate the least $k\le s$ passing all tests $j\le s$, or $s+1$ if none passes. The range is finite precisely when $\exists k\,\forall j\,R(i,k,j)$. Conversely a finite factor exists precisely when some integer bound has no rational violation. Taking $W_i$ to acquire just one element upon halting gives the gap $1$ versus $2$. Taking any prescribed number instead shows that no algorithm can approximate all promised finite factors within any fixed multiplicative guarantee.
+\end{proof}
+
+\begin{corollary}\label{cor:face}
+Delete the single cost $H(V)$ from the constructed premises and impose the remaining constraints exactly. The supremum of $H(Y)/H(V)$ for $H(V)>0$ is $a$. Equivalently, $a$ is the supremum of $h(Y)$ over this face of the closed cone with $h(V)\le1$. The other coordinates need no common cap. The same supremum is already approached by finite binary linear sources, and holds over each field.
+\end{corollary}
+\begin{proof}
+Vanishing of the other costs forces $\delta=0$. Apply \eqref{eq:relax} and \eqref{eq:paid} and use the exact witnesses. When $h(V)=0$ exact implication gives $h(Y)=0$, so including this endpoint leaves the supremum unchanged.
+\end{proof}
+
+\key{Attainment}
+For this construction one can see why the supremum need not be a maximum. Suppose $D$ is infinite and $a<\infty$. In the estimate leading to~\eqref{eq:relax}, for a single $v\in D$ with $|v|<m$ use the bound $J_v\le F$ along with the return bound. The right side improves by
+\[
+    4^{-|v|}\max\{0,\,2^{|v|}(C+3e)-F\}.
+\]
+Both choices give linear upper bounds, so the improvement persists under conic combinations and closure. On the exact face of Corollary~\ref{cor:face}, if $C>0$ one may choose $v$ long enough to make the improvement strictly positive. Letting $m$ tend to infinity then gives $Z<aC$. When $C=0$ we have $Z=0$. Thus no point with $H(V)>0$ has ratio $a$. For finite nonempty $D$ the model using all selected words attains it.
+
+\section{Scope and formal verification}
+
+Theorem~\ref{thm:exact} concerns linear images of unbounded cones. Theorem~\ref{thm:spectrum} compares quantities that can both be arbitrarily small relative to total entropy. These results leave open the additive approximation of the support function of the entropy region with every singleton entropy bounded by one.
+
+The Lean~4 development treats finite laws as observations on a finite probability space and ranks as dimensions of sums of subspaces. Its entry points are in the namespace \name{Amplify.U}. Entropies in the formalization use natural logarithms, so a binary coordinate contributes $\log 2$. This scale factor cancels in the conic statements.
+\begin{itemize}
+\item \name{lemma2} proves the local inequalities and the finite linear realization from injections of labelled roots. The statement includes the frame and readout counts.
+\item \name{lemma3} starts from a recursively enumerable language and proves the quantitative estimate, together with finite binary and arbitrary-field witnesses.
+\item \name{theorem4} gives the exact image of a single integer matrix on both classes of cones, with the source dimension fixed before the target enumeration. The theorem \name{theorem1} proves the equivalences for closed images, including the two necessity arguments.
+\item \name{theorem7} gives the compact section and the simultaneous realization of convex hulls, including empty sections. The predicate for effective compactness uses enumeration of disjoint closed dyadic cubes. The equivalence with the indexed family is \name{Stream.effective\_iff}.
+\end{itemize}
+The formal statements of the main image theorems quantify existentially over the dimension and the matrices. The algorithmic bounds for producing them with the indicated auxiliary data are justified in the text. The descriptive complexity results, logical interpretations and sharp relaxation factors also rely on the mathematical arguments above.
+
+\section*{Use of artificial intelligence}
+The author used OpenAI models in Codex throughout this work. Under the author's direction, the models developed mathematical constructions and proofs, searched the literature, drafted and revised the manuscript, and wrote and tested the Lean formalization.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{Li} C.~T. Li.
+Undecidability of network coding, conditional information inequalities, and conditional independence implication.
+\arxiv{2205.11461}.
+
+\bibitem{affine} C.~T. Li.
+The undecidability of conditional affine information inequalities and conditional independence implication with a binary constraint.
+\arxiv{2104.05634}.
+
+\bibitem{KY} L. K\"uhne and G. Yashfe.
+On entropic and almost multilinear representability of matroids.
+\arxiv{2206.03465}.
+
+\bibitem{Y} G. Yashfe.
+On the recognition problem for limits of entropy functions.
+\arxiv{2509.06302}.
+
+\bibitem{prob} C.~T. Li.
+First-order theory of probabilistic independence and single-letter characterizations of capacity regions.
+\arxiv{2108.07324}.
+
+\bibitem{Sun} H. Sun.
+Linear rank cones are not polyhedral.
+\arxiv{2612.07556}.
+
+\bibitem{companion} R. Chen.
+Undecidability of bag containment and linear information inequalities.
+Companion manuscript, 2026.
+
+\bibitem{KS} B. Kenig and D. Suciu.
+Integrity constraints revisited: from exact to approximate implication.
+\arxiv{1812.09987}.
+
+\bibitem{Oosten} J. van Oosten.
+\href{https://webspace.science.uu.nl/~ooste110/syllabi/compthmoeder.pdf}{Basic Computability Theory}.
+Utrecht University, revised 2013.
+
+\end{thebibliography}
+\end{document}

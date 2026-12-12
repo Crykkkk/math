@@ -1,0 +1,72 @@
+Amplify.U.theorem7 (d : ℕ) :
+  ∃ K x f,
+    f.Exact (entropyCone K) ∧
+      (∀ (k : Type) [inst : Field k], f.Exact (rankCone K k)) ∧
+        ∀ (P : Set (Fin d → ℝ)),
+          Stream.EffectiveCompact P →
+            ∃ i,
+              f.payload '' f.sliced (entropyCone K) i = (convexHull ℝ) P ∧
+                ∀ (k : Type) [inst : Field k], f.payload '' f.sliced (rankCone K k) i = (convexHull ℝ) P
+structure Amplify.U.Stream.Forms.Exact {d : ℕ} {K : Type} [Fintype K] (f : Stream.Forms d K) (S : Set (Profile K)) :
+  Prop
+number of parameters: 5
+fields:
+  Amplify.U.Stream.Forms.Exact.cost_nonnegative : ∀ g ∈ S, 0 ≤ eval f.cost g
+  Amplify.U.Stream.Forms.Exact.zero : ∀ g ∈ S, eval f.cost g = 0 → eval f.mass g = 0 → f.vec g = 0
+  Amplify.U.Stream.Forms.Exact.compact : IsCompact (f.feasible S)
+  Amplify.U.Stream.Forms.Exact.simultaneous : f.vec '' f.feasible S = (convexHull ℝ) (Stream.bank d)
+  Amplify.U.Stream.Forms.Exact.expose : ∀ (i : ℕ),
+      ∀ g ∈ f.feasible S,
+        0 ≤ Stream.tangent i (f.vec g) ∧
+          (Stream.tangent i (f.vec g) = 0 ↔
+            f.vec g none = ↑(Select.mark i) ∧ f.vec g (some none) = ↑(Select.mark i) ^ 2)
+  Amplify.U.Stream.Forms.Exact.image : ∀ (i : ℕ), f.payload '' f.sliced S i = (convexHull ℝ) (Stream.indexed d i)
+  Amplify.U.Stream.Forms.Exact.marked_image : ∀ (i : ℕ),
+      f.payload ''
+          {g | g ∈ f.feasible S ∧ f.vec g none = ↑(Select.mark i) ∧ f.vec g (some none) = ↑(Select.mark i) ^ 2} =
+        (convexHull ℝ) (Stream.indexed d i)
+constructor:
+  Amplify.U.Stream.Forms.Exact.mk {d : ℕ} {K : Type} [Fintype K] {f : Stream.Forms d K} {S : Set (Profile K)}
+    (cost_nonnegative : ∀ g ∈ S, 0 ≤ eval f.cost g)
+    (zero : ∀ g ∈ S, eval f.cost g = 0 → eval f.mass g = 0 → f.vec g = 0) (compact : IsCompact (f.feasible S))
+    (simultaneous : f.vec '' f.feasible S = (convexHull ℝ) (Stream.bank d))
+    (expose :
+      ∀ (i : ℕ),
+        ∀ g ∈ f.feasible S,
+          0 ≤ Stream.tangent i (f.vec g) ∧
+            (Stream.tangent i (f.vec g) = 0 ↔
+              f.vec g none = ↑(Select.mark i) ∧ f.vec g (some none) = ↑(Select.mark i) ^ 2))
+    (image : ∀ (i : ℕ), f.payload '' f.sliced S i = (convexHull ℝ) (Stream.indexed d i))
+    (marked_image :
+      ∀ (i : ℕ),
+        f.payload ''
+            {g | g ∈ f.feasible S ∧ f.vec g none = ↑(Select.mark i) ∧ f.vec g (some none) = ↑(Select.mark i) ^ 2} =
+          (convexHull ℝ) (Stream.indexed d i)) :
+    f.Exact S
+def Amplify.U.Stream.Forms.sliced : {d : ℕ} →
+  {K : Type} → [Fintype K] → Stream.Forms d K → Set (Profile K) → ℕ → Set (Profile K) :=
+fun {d} {K} [Fintype K] f S i => {g | g ∈ f.feasible S ∧ Stream.tangent i (f.vec g) = 0}
+def Amplify.U.Stream.EffectiveCompact : {d : ℕ} → Set (Fin d → ℝ) → Prop :=
+fun {d} P => IsCompact P ∧ (∀ x ∈ P, ∀ (j : Fin d), 0 ≤ x j ∧ x j ≤ 1) ∧ REPred fun w => Disjoint (Stream.cube w) P
+def Amplify.U.Stream.cube : {J : Type} → List (J → Bool) → Set (J → ℝ) :=
+fun {J} w => {x | ∀ (j : J), Stream.corner w j ≤ x j ∧ x j ≤ Stream.corner w j + (1 / 2) ^ w.length}
+def Amplify.U.Stream.Body : {J : Type} → (List (J → Bool) → Prop) → Set (J → ℝ) :=
+fun {J} D => {x | ∀ (n : ℕ), ∃ v, v.length = n ∧ Stream.Good D v ∧ x ∈ Stream.cube v}
+'Amplify.U.PartialRoutes.binary_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.PartialRoutes.rank_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.PartialFlow.lost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.PartialRoutes.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.upper_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.Runs.frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.Runs.lost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.bounded_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.Body.disjoint_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.indexed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.bank_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.effective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.universal_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.indexed_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.bank_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Stream.supporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.theorem7' depends on axioms: [propext, Classical.choice, Quot.sound]

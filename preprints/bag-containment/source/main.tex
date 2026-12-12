@@ -1,0 +1,871 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27.5mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,microtype}
+\definecolor{link}{RGB}{23,57,110}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Undecidability of bag containment and linear information inequalities},pdfauthor={Ruiyang Chen},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tc}{\operatorname{TC}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\homc}{\operatorname{hom}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\name}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{plain}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt plus 0.3pt}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=4000
+\title{\bfseries\LARGE Undecidability of bag containment\\[3pt]and linear information inequalities}
+\author{Ruiyang Chen}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that containment of two Boolean conjunctive queries is co-r.e.-complete under both bag and bag-set semantics. The same reduction works for both semantics, even when both queries are connected and $\alpha$-acyclic over one fixed finite schema. The main step is a reduction from nonhalting to the validity of a single unconditional linear information inequality. A finite list of entropy terms simulates a two-stack machine. A conditional entropy doubles at each step up to a loss that grows only linearly with time. Discounting these losses gives a single inequality valid for every finite joint law if the machine runs forever. Halting yields a strict violation by linear functions of independent fair bits. Three fixed linear forms suffice to encode the input in their coefficients. We deduce undecidability for comparing the homomorphism densities of two connected simple graphs and exhibit four fixed graphs whose density profile has nonsemialgebraic tropicalization.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+How can one decide whether one query always returns at most as many copies of an answer as another? Even when each query consists of a single conjunction of relational atoms, this question has remained open since the work of Chaudhuri and Vardi~\cite{CV}. We prove that there is no algorithm. The obstruction already appears when the queries have no free variables and every input relation is a set.
+
+For a Boolean conjunctive query (CQ) $Q$, let $\mathcal A(Q)$ be its list of atom occurrences. On a finite database $D$ with domain $V$, its value under bag semantics is
+\[
+  Q(D)=\sum_{\sigma:\operatorname{var}(Q)\to V}
+        \prod_{R(\mathbf x)\in\mathcal A(Q)}R^D(\sigma(\mathbf x)),
+\]
+where each tuple multiplicity $R^D(\mathbf a)$ is a nonnegative integer. Under \emph{bag-set} semantics those multiplicities belong to $\bits$. In both cases the answer counts assignments with their weights. For example, the query $R(x,y),R(x,z)$ on a set input returns the sum of the squared outdegrees of $R$, with assignments satisfying $y=z$ included. Containment means $A(D)\le B(D)$ for every $D$. We use computable many-one reductions throughout. A problem is co-r.e.-complete if its complement can be enumerated and every co-recursively enumerable set reduces to it.
+
+\begin{theorem}\label{thm:db}
+Containment of two ordinary Boolean CQs is co-r.e.-complete in both semantics. The queries may be required to be connected and $\alpha$-acyclic, over a fixed finite schema. They need no constants, comparisons, negation, unions or external coefficients. Self-joins are allowed. A single computable map from programs to query pairs witnesses both hardness statements.
+\end{theorem}
+
+Here $\alpha$-acyclicity means that the atom occurrences admit a join tree in which the occurrences of each variable induce a connected subtree. The construction allows a common variable in all atoms. The number of occurrences grows with the input, while all arities are fixed.
+
+For a tuple $X=(X_1,\ldots,X_d)$ of finite-valued random variables, $H(X_S)$ denotes the entropy of the subtuple indexed by $S\subseteq[d]$. The variables may have different alphabets. Validity quantifies over all finite joint laws with no bound on the alphabet sizes. The sign of the inequality is independent of the logarithm base.
+
+\begin{theorem}\label{thm:entropy}
+Universal validity of one inequality $\sum_S c_S H(X_S)\ge0$ with integer coefficients is co-r.e.-complete. This remains true for some fixed $d$. In fact there are three fixed forms $A,B,Z$, individually nonnegative on all polymatroids, such that validity of
+\[
+                u^2 A+B-3u Z\ge0,\qquad u=4^n,\quad n\ge1,
+\]
+encodes the nonhalting set of a universal interpreter. Every negative instance in the reduction has a finite binary linear counterexample, in which each variable is a vector of linear functions of independent fair bits.
+\end{theorem}
+
+In fact, after collecting like terms, we can fix the entire sign pattern of the coefficients while retaining co-r.e.-completeness. We give the short argument at the end of Section~\ref{fixed}. The coefficient magnitudes and the alphabet sizes have no common upper bound.
+
+For finite simple loopless graphs write $t(G,H)=\homc(G,H)/|V(H)|^{|V(G)|}$, with $H$ nonempty.
+\begin{theorem}\label{thm:graphs}
+For two connected simple graphs $F,G$, universal validity of $t(F,H)\le t(G,H)$ is co-r.e.-complete. The graphs can have equal order, equal size, diameter two and bounded tree-depth. Furthermore there are four fixed connected simple graphs $G_0,\ldots,G_3$ of equal order and size such that deciding
+\begin{equation}\label{eq:four}
+ t(G_0,H)^{u^2+1+3u}\le
+ t(G_1,H)^{u^2}t(G_2,H)t(G_3,H)^{3u}
+\end{equation}
+for every $H$, with $u=4^n$, is co-r.e.-complete. The tropicalization of their density profile is not semialgebraic.
+\end{theorem}
+
+\subsection{How the reduction works}
+A direct simulation faces a quantifier problem. It is natural to specify a computation by functional dependencies and independence assumptions and to derive a conclusion when all the assumptions hold. An unconditional inequality must also control laws violating the assumptions by arbitrarily small amounts. Compactness alone gives no linear rate for such control.
+
+We add the costs of violating the local requirements into a nonnegative integer linear form $\Delta$. Every finite law for the template can be extended along a tape of any prescribed finite length, retaining each required two-site marginal. Along a run of $N$ steps the extension defines numbers $d_t$ with $d_0=S$ and
+\[
+  0\le d_t\le F,\qquad d_{t+1}\ge 2d_t-96(t+2)\Delta .
+\]
+Here $S$ and $F$ depend only on the original law. Thus
+\[
+ S\le 2^{-N}F+96\Delta\sum_{t=0}^{N-1}(t+2)2^{-t-1}
+   \le 2^{-N}F+288\Delta .
+\]
+An infinite run gives $288\Delta-S\ge0$. A terminating run supplies a finite binary tree of coordinates. In the corresponding linear model every local cost is zero and $S$ is three bits. The model is uniform on its support, as is every projection. Its supports give an ordinary set database on which the two counts differ by a factor of eight.
+
+The first template depends on the program. To fix the template we run a universal interpreter and distinguish the desired input length by two different rates of information growth. This leads to the three coefficients in Theorem~\ref{thm:entropy}. A separate balancing step makes the numbers of variables and atom occurrences agree across four fixed query components. This is what allows their counts to be compared after conversion to graph densities.
+
+\subsection{Relation to earlier work}
+Abo Khamis, Kolaitis, Ngo and Suciu~\cite{AK,AKD} related containment on set inputs to validity of maxima of information inequalities and analyzed the arithmetical complexity of validity. We use the single-form case of the entropy-to-query construction and give the weighted argument to cover bag inputs as well. Results for unions, additional arithmetic operations and special classes of CQs~\cite{MO,MO2,KLM} leave open the comparison of two ordinary CQs. Our construction uses one query on each side. The join trees here can have adjacent bags sharing several variables, outside the simple join-tree condition of~\cite[Theorem 3.3]{AK}.
+
+Undecidability was known for conditional information inequalities, representability of matroids and recognition of almost-entropic vectors~\cite{Li,KY,Yashfe}. A conditional implication allows exact hypotheses on the law. A membership problem supplies a vector in place of a linear functional. Theorem~\ref{thm:entropy} treats weak validity of a single homogeneous inequality without hypotheses. Our amplification step was inspired by the doubling of subspaces in Sun's proof of nonsemialgebraicity for linear rank cones~\cite[Section 5]{Sun}. The present argument transports conditional entropy along a simulated tape and bounds all errors before taking a limit. The companion paper~\cite{companion} develops this method to characterize linear images of entropy and rank cones. The proofs here are self-contained.
+
+The graph comparisons are related to the homomorphism domination exponent of Kopparty and Rossman~\cite{KR}, to the questions in~\cite[Questions 1.1 and 1.2]{BRST}, and to the pure binomial problem in~\cite[Section 1]{BRRW}. Hatami and Norine~\cite{HN} proved undecidability for linear combinations of graph densities. Theorem~\ref{thm:graphs} restricts the comparison to a pair of connected graphs, or to two monomials in four fixed densities.
+
+\key{Reading guide}
+Sections~\ref{base}--\ref{model} give a direct reduction with three columns. Section~\ref{queries} transfers it to two CQs. Section~\ref{fixed} encodes the input by coefficients alone. Sections~\ref{blocks}--\ref{graph} turn this last refinement into the four-graph statement. Section~\ref{verification} specifies the verification boundary. Appendix~\ref{idx} gives a separate strict-improvement result for single-unicast index coding.
+
+\section{A finite list of entropy terms}\label{base}
+\subsection{The machine and its coordinates}
+
+Use a deterministic two-way tape machine with blank initial tape and only left or right moves. The finite state $q$ includes both the control state and the current scanned symbol. The cells on each side are stored as a stack, nearest symbol first, terminating with a bottom symbol $\bot$ outside the tape alphabet. Initially the stacks each consist of $\bot$. A nonhalting instruction
+\[
+r=(q,a_-,a_+)
+\]
+reads the state and the two tops. It chooses a move direction $s\in\{-1,+1\}$, puts $p=-s$, changes to $q'$, pushes a symbol $b\ne\bot$ on stack $p$, and pops the top of stack $s$ unless that top is $\bot$, in which case stack $s$ stays at $\bot$. Such machines include ordinary Turing machines. Put the written symbol on stack $p$ and take the new scanned symbol from stack $s$, reading a blank at $\bot$. A fixed finite input can be written by the finite control first. The initial state is $q_0$.
+
+Let $h=0$ initially. On a move $s$, set $h'=h+s$. At a given time a position of depth $d$ in stack $i\in\{-1,+1\}$, with the top at depth zero, is kept at absolute site $h+id$. The two tops and the state use one common root at $h$. A digit of positive old depth $d$ on the pushing side has new depth $d+1$, and one on the popping side has new depth $d-1$. Both stay at the same absolute site. The old top on the pushing side stays at $h$, with new depth one. An empty popped stack has no digit of positive depth. At time $t$ the interval of occupied sites has length at most $t+1$. The union of its old and new intervals has length $m\le t+2$ and contains both $h$ and $h'$.
+
+For example, put the head at $0$ with stacks $a\bot$ and $ef\bot$. A right move pushes $b$ on the left and pops $e$ on the right. The new stacks are $ba\bot$ and $f\bot$. The following array records the two stacks by absolute site. Brackets indicate the two tops stored together at the head.
+\[
+\begin{array}{r|cccc}
+  \text{site} &-1&0&1&2\\ \hline
+  \text{before}&\bot &[a,e]& f&\bot\\
+  \text{after} &\bot &a&[b,f]&\bot
+\end{array}
+\]
+The letter $a$ goes from depth zero to depth one and $f$ from depth one to depth zero. Neither changes its site. The evidence for the old edge from $0$ to $1$ will let us recover the new top $f$.
+
+\subsection{The two-site template}
+
+The variables below all belong to one arbitrary finite joint law. The frame $X_z^c$ contains the information available at site $z$ in column $c$. The state and digit readouts will serve as evidence that leaves a specified part of the frame unknown. An edge readout relates the unknown parts at adjacent sites. Finally, a mask allows a target column to inherit evidence from source columns with little information about their frames revealed. The proof for arbitrary laws uses only the explicit entropy terms below. A template has two sites of types 0 and 1. For purposes of naming variables or writing a local constraint on neighboring sites, let $z$ denote the site of type $z\bmod 2$ and $z+i$ the other type. Every constraint below is made for both choices of starting type. A direction is part of the name of a directed-edge variable even when its two endpoints are already specified. Superscripts $c=1,2,3$ range over columns.
+
+At each site $z$ include three frame variables $X_z^c$. For each frame introduce a separate variable for each readout in the list
+\[
+ Q_z^c(q),\qquad R_z^c(i,a),\qquad L_z^c(i)
+\]
+for all states, stack directions and stack symbols, including bottom. They will be \emph{complementary} coordinate projections in the finite model. For each direction and column introduce the edge variable $D_z^c(i)$ going from $z$ to $z+i$.
+
+In each instruction $r$ and for each target column $c$, take the other two columns in a fixed order as sources $u,v$. In formulas abbreviate
+\[
+ X_z=(X_z^u,X_z^v),\quad Y_z=X_z^c,
+\]
+and use $Q_z,R_z,L_z,D_z$ without superscript for \textbf{pairs of source variables}, using superscript $c$ for target variables. Write
+\[
+ A_z=(Q_z(q),R_z(-,a_-),R_z(+,a_+)).
+\]
+Only nonhalting instructions contribute transition terms. The following additional variables are specific to $r,c$. We suppress both indices.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $T_z$ is on the directed edge from $z$ to $z+s$.
+\item $W_z$ and $P_z(i)$ for each $i$ are at site $z$.
+\end{itemize}
+
+Let $U_z$ be the list of all site variables of type $z$, including all three frames, all readouts and all the site variables for all instructions. It excludes all $D,T$. Let $B_z$ denote the tuple of three frames. In particular $B_z$ is just a reordering of $(X_z,Y_z)$ for any choice of target.
+
+\subsection{The defect and the seed}
+
+Define $\Delta$ to be the sum of the following nonnegative terms. When a tuple is used inside entropy it denotes the corresponding list of variables. Each conditional entropy and mutual information below is an integer linear combination of ordinary joint entropies. Include the terms for every index for which they are stated. Repetitions are harmless. The construction uses no equality tests on alphabets.
+
+\noindent \textbf{Background.} Include
+\[
+I(U_0;U_1),\quad
+\sum_c H(X_z^c)-H(B_z),\quad H(U_z\mid B_z).
+\]
+For every readout $J$ of column $c$ at site $z$, include $H(J\mid X_z^c)$. For each column and direction include
+\[
+ H(D_z^c(i)\mid X_z^c,X_{z+i}^c),\qquad
+ H(L_{z+i}^c(i)\mid D_z^c(i)).
+ \tag{B}
+\]
+
+\noindent \textbf{Masks and decoding.} For each $r,c,z$, include
+\[
+\begin{aligned}
+&I(T_z,W_z; X_z,X_{z+s}),\qquad
+H(T_z,W_z\mid B_z,B_{z+s}),\\
+&I(P_z(i);X_z),\qquad
+H(P_z(i)\mid B_z),\\
+&H(X_z\mid A_z,Y_{z+s},T_z).
+\end{aligned} \tag{M}
+\]
+The two terms mentioning $i$ are taken for both directions. In particular the first line is a \emph{joint} independence cost.
+
+\noindent \textbf{Root and pushed digit.} Include each of
+\[
+\begin{aligned}
+&H(Q_{z+s}^c(q')\mid A_z,T_z),\\
+&H(R_{z+s}^c(p,b)\mid A_z,T_z),\\
+&H(R_z^c(p,a_p)\mid A_z,W_z),\\
+&H(D_{z+s}^c(p)\mid T_z,W_z),\\
+&H(D_z^c(p)\mid A_z,W_z,P_{z+p}(p),D_z(p)).
+\end{aligned} \tag{C}
+\]
+In the last line $P_{z+p}(p)$ is the site mask for the same $r,c$ at the neighbor in the push direction. In particular this line does not need the site $z+s$ at the same time.
+
+\noindent \textbf{Popped side.} If $a_s=\bot$ include
+\[
+ H(R_{z+s}^c(s,\bot)\mid A_z,T_z).
+ \tag{O0}
+\]
+Otherwise include
+\[
+ H(P_{z+s}(s)\mid A_z,T_z,D_z(s)).
+ \tag{O1}
+\]
+
+\noindent \textbf{Transport along the tails.} For every $i$ and every digit $a$, include
+\[
+\begin{aligned}
+&H(R_z^c(i,a)\mid P_z(i),L_z(i), R_z(i,a)),\\
+&H(D_z^c(i)\mid P_z(i),P_{z+i}(i),L_z(i),D_z(i)).
+\end{aligned} \tag{L}
+\]
+All variables in any one term lie in a single site or a pair of adjacent sites. In particular the penultimate and last lines of (C) are separate costs on $\{z,z+s\}$ and $\{z,z+p\}$. Replacing them by one joint cost would require a three-site marginal.
+
+Define
+\[
+ S=\sum_{c=1}^3 H(X_0^c\mid Q_0^c(q_0),R_0^c(-,\bot),R_0^c(+,\bot)).
+\]
+The single inequality is
+\[
+                    288\Delta-S\ge0. \tag{*}
+\]
+
+\section{Amplification along a finite path}\label{amplify}
+
+Fix an arbitrary template law and any finite run segment starting at time zero. Take an interval of consecutive integer sites containing the entire segment and the sites needed for all its stack digits. Put a copy of the site packet $U_z$ at each site of the appropriate parity. Generate these packets from left to right by the Markov transition given by the adjacent template marginal, using the reversed order of the template pair where necessary. This preserves every adjacent joint law exactly. Given the packets, independently for each adjacent pair generate its edge variables from their original conditional law given the two packets. We may sample all edge variables from the template on each edge and keep only the directions actually pointing between those sites. Thus every term used locally has its prescribed law. One may take arbitrary conditional kernels on null events.
+
+For a list $(Z_j)$ write $\operatorname{TC}(Z_j:j)=\sum_jH(Z_j)-H((Z_j)_j)$ for total correlation. It is nonnegative and does not increase when coordinates are discarded within a block, by the entropy chain rule or data processing. For an interval $I$ of length $m$, the site packets have total correlation $(m-1)I(U_0;U_1)$ by the Markov construction. In particular
+\[
+\begin{aligned}\tc(X_z^j:z\in I,1\le j\le3)
+&=\sum_{z\in I}\bigg(\sum_jH(X_z^j)-H(B_z)\bigg)+\operatorname{TC}(B_z:z\in I)
+\\&\le 2m\Delta.\end{aligned}\tag{A1}
+\]
+This bound also controls any regrouping of disjoint sublists of frames, by subadditivity.
+
+Use the same extended law at every time $t$ in the segment. In column $j$ take evidence $E_t^j$ consisting of
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $Q_h^j(q)$ at the root,
+\item $R_{h+id}^j(i,a)$ for every actual stack digit $a$ at depth $d$ on side $i$, including both tops and both bottom symbols,
+\item $D_{h+id}^j(i)$ for every step from a digit to the next deeper digit on that side.
+\end{itemize}
+
+Write $d_t^j=H(X_h^j\mid E_t^j)$ and $d_t=\sum_j d_t^j$. In particular $d_0=S$. Each $d_t$ is bounded by the fixed sum of the entropies of all six frame variables of the template. It will be essential that successive values are calculated in one common law. No assertion is made that a column of this law is itself a Markov chain.
+
+\subsection{One doubling step}
+
+Take any nonhalting step and any target $c$ with sources $u,v$. Use the old and new sites $h,h'=h+s$, and let $I$ be the union of the two occupied intervals. Denote by $E=(E_t^u,E_t^v)$ the source evidence, by $E'=E_{t+1}^c$ the desired target evidence, and by $X_I$ the list of the two source frames at every site of $I$.
+
+The following four estimates give the whole step.
+
+\noindent \textbf{(i) Two sources.} There are at most $2m+1\le3m$ evidence variables per column. Each has conditional entropy at most $\Delta$ given the frames of its column in $I$, by (B) and the readout constraints. Thus
+\[
+ H(E\mid X_I)\le6m\Delta.
+\]
+The mutual information of the two entire source frame columns is at most $2m\Delta$ by (A1). Adding each column's own evidence increases it by at most $6m\Delta$, by the chain rule. Subtracting evidence entropies from joint entropies, or using this mutual information bound directly, gives
+\[
+ H(X_h\mid E)\ge d_t^u+d_t^v-8m\Delta. \tag{A2}
+\]
+
+\noindent \textbf{(ii) Mask cost.} Let $G$ contain the following masks.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item the pair $(T_h,W_h)$ on the central block $\{h,h'\}$,
+\item one $P_z(i)$ for every positive-depth old digit of side $i$ outside the central block, at its site $z$.
+\end{itemize}
+
+These are disjoint site blocks. In particular the mask $P_{h'}(s)$ of the first popped-side digit, if present, is excluded. There are at most $m$ blocks. For each block $b$, let $G_b$ be its mask tuple, $X_b$ its source frames and $B_b$ all its frames. The conditions (M) give $I(G_b;X_b)\le\Delta$ and $H(G_b\mid B_b)\le\Delta$. Therefore
+\[
+\begin{aligned}
+ I(G;X_I)
+ &\le\sum_b I(G_b;X_b)+\operatorname{TC}((G_b,X_b):b)\\
+ &\le m\Delta+\operatorname{TC}(B_b:b)+\sum_b H(G_b\mid B_b)
+ \le4m\Delta .
+\end{aligned}
+\]
+Here the blocks cover $I$, with an empty mask allowed if necessary. The first bound follows by expanding the entropies, and the second by adding $B_b$ inside each block before applying the entropy chain rule. As $X_h$ is included in $X_I$,
+\[
+ I(G;X_h\mid E)\le I(G;X_I)+H(E\mid X_I)\le10m\Delta. \tag{A3}
+\]
+
+\noindent \textbf{(iii) Transport of evidence.} We show
+\[
+ H(E'\mid E,G)\le6m\Delta. \tag{A4}
+\]
+First adjoin to the conditioning data both source $L_z(i)$ readouts at every positive old depth, at total conditional entropy cost at most $2m\Delta$ by (B) and the incoming source edge. If the popped stack has a digit of depth 1, adjoin $P_{h'}(s)$ at cost at most $\Delta$ by (O1). We now have the masks for every positive old depth. The state at the new root, the newly pushed top, the old pushed-side top at new depth 1, the edge from the new root to that depth, and the next pushed-side edge if present, are supplied by (C). The new popped-side top when the stack was empty is supplied by (O0). Every digit retained from positive old depth is supplied by the first line of (L), also when it has become a top. Every remaining edge starts at positive old depth and is supplied by the second line of (L). All their conditioning data are available. There are at most $3m$ target evidence variables. Subadditivity proves (A4).
+
+\noindent \textbf{(iv) Root recovery.} Since $A_h$ is part of $E$, the last line of (M) gives
+\[
+ H(X_h\mid E,G,Y_{h'})\le \Delta. \tag{A5}
+\]
+
+Combining,
+\[
+\begin{aligned}
+ d_{t+1}^c=H(Y_{h'}\mid E')
+ &\ge H(Y_{h'}\mid E,G)-H(E'\mid E,G)\\
+ &\ge H(X_h\mid E)-I(G;X_h\mid E)-H(X_h\mid E,G,Y_{h'})-H(E'\mid E,G)\\
+ &\ge d_t^u+d_t^v-32m\Delta.
+\end{aligned}
+\]
+Each column is used as a source twice. Summing over the three targets and using $m\le t+2$ proves
+\[
+ d_{t+1}\ge2d_t-96(t+2)\Delta .
+\]
+
+If the run is infinite, apply this reasoning to any length $N$, using a sufficiently long finite interval each time. Then
+\[
+ S\le 2^{-N}d_N+96\Delta\sum_{t=0}^{N-1}(t+2)2^{-t-1}\le 2^{-N}d_N+288\Delta .
+\]
+The bound on $d_N$ is independent of $N$, so (*) holds. This reasoning only uses Shannon inequalities on the extended finite chain, and the explicit probabilistic construction of that chain.
+
+\section{A finite linear model for a halting run}\label{model}
+
+Suppose the computation halts after $N$ transitions. Form the complete binary tree of depth $N$. Label each vertex $v$ at level $t$ by the actual state and stacks at time $t$, and denote its two children by $v1,v2$ when it is not a leaf. Let $V$ be a vector space over $\mathbb F_2$ with the basis described below.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item a root vector $e_v$ for each tree vertex, including the leaves,
+\item $e_{v,i,d}$ for every digit of positive depth $d$ on side $i$ at $v$, including a bottom symbol of positive depth.
+\end{itemize}
+
+For indexing on either side set $e_{v,i,0}=e_v$. Let $D_i:V\to V$ move these basis vectors one step deeper on side $i$, when there is a next digit, and send every other basis vector to zero. Let $T_j$ for $j=1,2$ send a nonleaf $e_v$ to $e_{vj}$ and all other basis vectors to zero. Define coordinate subspaces
+\[
+\begin{aligned}
+ \mathcal Q_q &= \langle e_v:\text{state at } v\text{ is } q\rangle,\\
+ \mathcal R_{i,a} &= \langle e_{v,i,d}:\text{digit at depth }d\ge0\text{ of side }i\text{ at }v\text{ is }a\rangle,\\
+ \mathcal L_i &= \langle e_{v,i,d}:d\ge1\rangle,\\
+ \mathcal A_r &= \mathcal Q_q\cap\mathcal R_{-,a_-}\cap\mathcal R_{+,a_+}.
+\end{aligned}
+\]
+The last subspace is spanned precisely by root vectors of vertices with instruction $r$. In particular no root vector of a leaf belongs to such a subspace. Every named readout $Q(q),R(i,a),L(i)$ of a frame is its coordinate projection \textbf{outside} the respective subspace. The kernel of the tuple of three readouts in a guard is $\mathcal A_r$ for one source frame, and $\mathcal A_r\oplus\mathcal A_r$ for the source pair.
+
+Fix an instruction $r$ with push side $p$ and pop side $s$. Define
+\[
+ F_{i,j}e_{v,i,d}=
+ \begin{cases}
+ e_{vj,i,d+1},&i=p,\\
+ e_{vj,i,d-1},&i=s,
+ \end{cases}
+\]
+when $d\ge1$ and $v$ has instruction $r$. Put $F_{i,j}=0$ on all remaining basis vectors. The maps depend on $r$. In the pop case a depth-one basis vector goes to the child root. All these positions exist by the stack rule.
+
+For two inputs abbreviate $T(x_1,x_2)=T_1x_1+T_2x_2$ and $F_i(x_1,x_2)=F_{i,1}x_1+F_{i,2}x_2$. On a source pair we use $D_i$ componentwise, and on one frame we use it as defined on $V$. Evaluating on the indicated basis vectors gives
+\[
+\begin{array}{rl}
+ &D_i V\subseteq\mathcal L_i,\\
+ &D_iF_i=F_iD_i\quad\text{on }\mathcal L_i^2,\\
+ &F_i((\mathcal L_i\cap\mathcal R_{i,a})^2)\subseteq\mathcal R_{i,a},\\
+ &T\text{ is injective on }\mathcal A_r^2,\\
+ &T\mathcal A_r^2\subseteq\mathcal Q_{q'}\cap\mathcal R_{p,b},\qquad
+ D_p T\mathcal A_r^2\subseteq\mathcal R_{p,a_p},\\
+ &D_p^2T=F_pD_p\quad\text{on }\mathcal A_r^2,\\
+ &T\mathcal A_r^2\subseteq\mathcal R_{s,\bot}\quad\text{if }a_s=\bot,\\
+ &T=F_sD_s\quad\text{on }\mathcal A_r^2\quad\text{if }a_s\ne\bot .
+\end{array} \tag{A6}
+\]
+Here $K^2$ for a subspace means two independent copies in the direct sum. For injectivity, the images of the two source bases use distinct children, even across different parents. For commutation, stepping one deeper commutes with shifting the depth by one, and both expressions give zero at the last digit. The pop map need not preserve $\mathcal L_i$.
+
+Take the six frames to be independent uniform elements of $V$. Define variables in the template by
+\[
+\begin{aligned}
+ D_z^c(i)&=X_{z+i}^c-D_i X_z^c,\\
+ T_z&=Y_{z+s}-T X_z,\\
+ W_z&=Y_z-D_p T X_z,\\
+ P_z(i)&=Y_z-F_i X_z .
+\end{aligned} \tag{A7}
+\]
+Each formula uses the assigned instruction and target column as appropriate. In the template the neighboring site is the other parity even if the two opposite directions have the same neighbor. The formulas impose no conditions on having the same edge variable in the two directions.
+
+We check that every summand of $\Delta$ is zero. For linear functions of a uniform vector, a readout is determined by a list of other readouts whenever its kernel contains the intersection of their kernels. We use differences of inputs with the conditioning data held fixed.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The site packets are functions of their own frames and independent across sites. All functional dependence terms of the background hold, including $H(L_{z+i}^c(i)\mid D_z^c(i))=0$ by $D_iV\subseteq\mathcal L_i$.
+\item For (M), conditional on the two pairs of source frames, $(T_z,W_z)$ is a translation of the pair of independent uniform target frames. Each $P_z(i)$ is a translation of the independent uniform target at its site. All masks are functions of the prescribed frames. If the guard is unchanged, the difference of source inputs lies in $\mathcal A_r^2$. Holding $Y_{z+s}$ and $T_z$ fixed puts this difference in $\ker T$. Injectivity gives zero.
+\item In (C), changing source inputs by $x\in\mathcal A_r^2$ while keeping $T_z$ fixed changes $Y_{z+s}$ by $Tx$. The state and newly pushed digit readouts therefore stay fixed by (A6). Holding $W_z$ fixed changes $Y_z$ by $D_pTx$, giving the old top. The first target edge equals $W_z-D_pT_z$ identically. For the next edge, holding $D_z(p)$ fixed changes the source neighbor by $D_p x$. Holding its $P_{z+p}(p)$ fixed changes the target neighbor by $F_pD_p x$. The change in the target edge is $(F_pD_p-D_p^2T)x=0$.
+\item In (O0) the new pop-side bottom readout is fixed by (A6). In (O1) the change in $P_{z+s}(s)$ is $(T-F_sD_s)x=0$ for a guard-preserving difference $x$.
+\item In (L), equality of the $L$ and digit readouts puts the source difference in $(\mathcal L_i\cap\mathcal R_{i,a})^2$. Equality of $P_z(i)$ then fixes the target digit readout by (A6). For the edge clause the source difference $x$ lies in $\mathcal L_i^2$ and the source neighbor difference is $D_i x$. The change in the target edge is $(F_iD_i-D_iF_i)x=0$.
+\end{itemize}
+
+Thus $\Delta=0$. For each column the intersection of the three initial readout kernels contains the root vector of the tree root. Its conditional entropy in $S$ is at least one bit. The starting root is the only vertex with both stacks empty, since every move pushes a symbol. Thus $S=3$ bits, including when $N=0$. This proves strict failure of (*) on this finite law.
+
+\subsection{The decision problem and the finite-prefix estimate}
+Everything in the syntax of (*) can be computed before running the machine. Expand $H(V\mid W)$ as $H(V,W)-H(W)$ and mutual information as $H(V)+H(W)-H(V,W)$. All coefficients are integers. A universal interpreter with a hardwired initial input gives a many-one reduction from the complement of the halting problem. Sections~\ref{amplify} and~\ref{model} prove the two implications.
+
+In the reverse semidecision procedure, enumerate all finite alphabets and rational joint laws. A strict negative instance has a rational witness by continuity, including at zero probabilities. For an integer-weight representation of a law with weights $w_x$, total $m>0$, and projection fiber mass $m_S(x)$ in integer units, one has
+\[
+ m H(X_S)=\log\frac{m^m}{\prod_x m_S(x)^{w_x}}.
+\]
+Zero weights contribute the factor one. Thus one decides the sign exactly by integer products. This proves co-r.e.-completeness when the dimension is part of the input.
+
+The proof yields a quantitative statement even for terminating machines. Let $F$ be the sum of the six frame entropies. If there are at least $N$ transitions, the recurrence gives
+\begin{equation}\label{eq:prefix}
+ 2^N(S-288\Delta)+96(N+3)\Delta\le d_N\le F .
+\end{equation}
+The first inequality follows by induction, starting with equality at $N=0$. In particular a violation with margin $\eta=S-288\Delta>0$ needs $F\ge 2^N\eta$. This bound depends on the margin. The input alone cannot give a computable bound on the full size of a smallest finite database counterexample in the set case, since such a bound would decide containment.
+
+\section{One ordinary query on each side}\label{queries}
+We first give the direct conversion used in the formal proof. It is a specialization of the approach of~\cite[Section 5]{AK}. Let $P,N$ be lists of nonempty subsets of $[d]$, allowing repetitions. The form is
+\[
+ E(X)=\sum_{S\in P}H(X_S)-\sum_{S\in N}H(X_S).
+\]
+Write $k=1+|N|$. In this section and the query estimates below use natural logs. Take one $d$-ary relation $R$ and one relation $U_S$ of arity $|S|$ for each distinct $S$ in $P$. The subtuple order is increasing. In multiplicative notation one block is
+\[
+             L(x)=R(x)\prod_{S\in P}U_S(x_S).
+\]
+The left query consists of $k$ disjoint copies of this block. In the right query put a root row $R(y)$. For each occurrence of $S$ in $N$ add a row of $R$ sharing with $y$ exactly the coordinates in $S$, with fresh variables elsewhere. For each occurrence of $S$ in $P$ add $k$ copies of the atom $U_S$ on one common fresh tuple, separate from everything else. For example, two occurrences of $S$ in $P$ use the same relation symbol and two disjoint fresh tuples. Within each of the two groups the $k$ atoms share their tuple. Each occurrence contributes one factor to the weight. All variables occur in atoms. On the left, attach the auxiliary rows to their own full row. On the right, attach the other full rows to the root and join the atoms in each detached group as a path. Linking disjoint components arbitrarily yields a join tree on each side.
+
+\begin{lemma}\label{lemma:transfer}
+If $E\ge0$ on all finite laws, the constructed queries satisfy containment for every nonnegative weighting. If $E<0$ on a quasi-uniform law, there is a finite set database with right-to-left count ratio $\exp(E)$.
+\end{lemma}
+\begin{proof}
+Let $z=\sum_x L(x)$. When $z=0$ containment is immediate. Otherwise give $X$ probability $L(x)/z$. If a distribution $\pi$ on assignments is supported on positive weights $w$, concavity of the logarithm gives
+\[
+ \log\sum_a w(a)\ \ge\ H(\pi)+\mathbb E_\pi\log w(a).
+\]
+Equality holds for the distribution proportional to $w$. For the right side, sample the root from $X$. Given it, complete each attached row independently according to the conditional distribution of $X$ given its shared coordinates. Draw each new auxiliary tuple independently with law $X_S$. Each full row now has marginal $X$. Expected log weight agrees with that of $k$ independent left blocks. The entropy on the right is
+\[
+ H(X)+\sum_{S\in N}\bigl(H(X)-H(X_S)\bigr)+\sum_{S\in P}H(X_S)
+ =kH(X)+E(X).
+\]
+The right count is at least $z^k\exp(E(X))$.
+
+A quasi-uniform law is uniform on its support and so is every projection. Take $R=\supp X$ and $U_S=\supp X_S$ with unit weights, using a common domain of tagged values if necessary. Each extension of a right root to the row indexed by $S$ has $|\supp X|/|\supp X_S|$ choices. Each detached tuple has $|\supp X_S|$ choices. The ratio is exactly $\exp(E(X))$.
+\end{proof}
+
+Linear functions of a uniform vector over a finite field have the required quasi-uniformity because every nonempty fiber is a coset. In the three-column construction $E=-3\log 2$ on the binary witness, so the right count is exactly one eighth of the left count. Neither a limit of databases nor an external multiplier occurs in this reduction. Counterexamples for the two database semantics can be enumerated by finite domains and finite tables. This proves the main undecidability assertion of Theorem~\ref{thm:db}. The fixed schema follows from the next section.
+
+\key{Connectivity and repetitions}
+To require connected queries, add a common variable to every atom as a new first coordinate. The new counts sum the old counts over database slices with that coordinate fixed. To witness failure use a single nonempty slice. A join tree is still a join tree after this change. If identical repeated atoms are undesirable, give each occurrence one additional private argument. Summing over that argument recovers a tuple weight. Unit-weight examples can use a single private value. Extend the arity of each affected symbol consistently on both sides. The common first variable belongs to every bag of the join tree, and a private variable belongs to only one. Both modifications therefore preserve positive arity and acyclicity.
+
+\section{Putting the input in three coefficients}\label{fixed}
+We now fix the number of entropy variables. The construction separates the time when the input is selected from the time subsequently spent computing on it. A fourfold loading step can send its information to another loading configuration or to the interpreter. Reading back a selected input in the opposite direction can compress information sixteenfold. The different rates make both earlier and later choices too costly to account for the initial information at the selected scale.
+
+Fix a unary universal machine $U$. On input $n\ge1$ it reads $n$ copies of one mark on the right of a blank scanned square, decodes $n-1$ as a program and simulates it on input zero. Reserve a fresh entry state $J$ and never return to it. Write $a$ for the mark. Ordinary machine states encode the scanned symbol. The stack rules and absolute positions follow the three-column proof. All ordinary instruction states are disjoint from the two new controls $L,R$ below.
+
+\subsection{One transition with several sources and destinations}
+
+Use $b=17$ columns indexed modulo $b$ in each of two site types. A transition has $k$ source columns, $1\le k\le4$, and $\ell$ distinct destination columns, $1\le\ell\le16$, with $k+\ell\le17$. Include every cyclic translate of a fixed list of distinct columns. The first $k$ are sources and the rest are ordered destinations. All sources use the same old configuration. The destination configurations use the same movement, stack updates and pushed symbol, with a separately specified next state per slot. Multiple transitions may share a guard. They impose separate tests. The only other allowed rule uses solely the right stack, pops a mark, and moves right. It reads no left digit and makes no assertion about the left stack of the successor.
+
+Use the template in Section~\ref{base} with the following changes. Use all background terms in the three-column proof with total correlation on all 17 frames. Write $X$ for the tuple of $k$ source frames, and write $Y^j$ for destination slot $j$. The guard $A_h$ contains the state and selected top readouts in all $k$ sources. In the one-sided rule it has no left readout. For each transition, placement and slot $j$ provide distinct $T^j,W^j,P^j(i)$ at the same sites or edges as before. The one-sided rule omits $W$ and the left masks. Define $\Delta$ as the sum of the background terms and the following terms over all indicated indices.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The two central mask terms of (M) use the \textbf{whole list} of $(T^j,W^j)$, all slots at once. The two site mask terms for each retained direction use the joint list $(P^j(i))_j$. In both cases the source is the tuple of all $k$ sources at the indicated sites. The frame lists in these functional dependencies contain all 17 columns at those sites.
+\item The decoding term is a \textbf{single} conditional entropy $H(X_h\mid A_h,(Y^j_{h+s},T_h^j)_j)$. Thus a joint decoder may split a source over several destinations.
+\item Include (C), (O0) or (O1), and (L) for each slot separately, using its own destination, next state and masks. Every source pair in these terms is replaced by the tuple over the $k$ sources. For a one-sided rule retain only the state term of (C), (O1) on the right and (L) on the right. The top in that guard is required to be a mark.
+\end{itemize}
+
+These changes leave every test supported on a site or one adjacent pair. In particular all cyclic placements have their own masks and use the same underlying frames and digit and edge readouts. The background bridge terms (B) apply to all columns in the ordinary way. There is no assumption of independence between masks belonging to different placements or different transitions.
+
+Use the Markov extension of the two sites over any sufficiently large finite interval. At a configuration $x$ rooted at $h$, define $d^c(x)$ exactly as before, omitting all left-stack evidence for a one-sided transition at both endpoints. Write $d(x)=\sum_c d^c(x)$. Let $m$ be the length of the union of the old and new occupied intervals on the active stacks. With $K=4096$ we have
+\[
+              k d(x)\ \le\ \sum_{j=1}^{\ell} d(x'_j)+K m\Delta.          \tag{R1}
+\]
+We give the estimates to make clear that no cost depends on a later part of the run. In one placement let $E$ be all source evidence, and use the frames of the $k$ source columns on the occupied union $I$. Each column costs at most $3m\Delta$ in conditional entropy given its own frames. Their total correlation across columns before adding evidence is at most $2m\Delta$ by the background terms and Markov construction. Adding the evidence costs at most $3km\Delta$. Thus
+\[
+\sum_{\rm sources}d^c(x)\le H(X_h\mid E)+(2+3k)m\Delta.
+\]
+Use joint central masks and joint site masks at positive depths outside the central pair as $G$. The proof by disjoint blocks gives $I(G;X_I)\le4m\Delta$ unchanged. Conditioning on $G$ costs at most $(4+3k)m\Delta$ more. The decode costs $\Delta$ when all destination frames at the new root are made available.
+
+To transport all destination evidences, adjoin the $k$ auxiliary readouts at each positive old depth using incoming edges for a cost at most $km\Delta$. At most $\ell$ masks of the newly exposed top have to be adjoined, each costing at most $\Delta$ by (O1). Each destination has at most $3m$ evidence variables, each now obtainable for at most $\Delta$. This counts at most $(k+4\ell)m\Delta$. In the right-only case there are no pushed-side variables to recover. Subadditivity over the destination frames and the respective evidence gives
+\[
+ H((Y^j_{h+s})_j\mid E,G)
+ \le \sum_j d^{c_j}(x'_j)+(k+4\ell)m\Delta .
+\]
+The total per placement in units of $m\Delta$ is at most $7+7k+4\ell\le99$. Summing over the 17 translates proves (R1). Every source column is counted $k$ times and every individual slot uses each column once. This argument only uses the active interval in that particular application of (R1).
+
+\subsection{The three uses of a transition}
+
+Start with two empty stacks and control $L$. At time $t$ the loading configuration has $t$ marks on the right, an empty left stack and root $-t$. Let $L_t$ denote its potential $d$. Let $J_t$ be the same potential with control $J$. These are values in a common finite extension, not additional variables in the input inequality.
+
+\noindent\textbf{Load.} For the two reachable top pairs at $L$, move left writing a mark, with four sources and two destinations whose next states are $L,J$, respectively. The resulting stacks are the same, with one more mark on the right. Thus
+\[
+             4 L_t\le L_{t+1}+J_{t+1}+K(t+2)\Delta.                 \tag{R2}
+\]
+\noindent\textbf{Execute.} At $J$ and each ordinary machine state include the ordinary transitions of $U$ with two sources and one destination. If $U(n)$ never stops, take $N$ successive steps starting from $J_n$ to get
+\[
+ J_n\le 2^{-N}F+K(n+3)\Delta,                                      \tag{R3}
+\]
+where $F$ is the fixed sum of the 34 frame entropies in the original law. Indeed the active union after $t$ such steps has size at most $n+t+2$. The series of $(n+t+2)2^{-t-1}$ sums to $n+3$.
+\noindent\textbf{Read back.} At each of $J,R$ with a marked right top, also include a right-only transition with one source and sixteen destinations, all in state $R$. This rule pops a mark. With $r$ marks left the union has length $r+1$ and after the step there are $r-1$ marks. At $J_l$, $l\ge1$, discard the empty left stack evidence, increasing the potential. At the end only state $R$ and the empty right top remain at root zero. Denote this terminal potential by $C$. Thus
+\[
+ J_l\le16^l C+K\Delta\sum_{r=1}^l 16^{l-r}(r+1)
+       \le 16^l(C+K\Delta).                                       \tag{R4}
+\]
+The inequality uses $\sum_{r\ge1}(r+1)16^{-r}<1$. The right-only rule is useful here. Its error counts the \emph{remaining} marks, even on the last step.
+
+For the original finite template, with $z=0,1$ the two types and $c$ ranging over the 17 columns, define
+\[
+\begin{split}
+ Z&=L_0=\sum_c H(X_0^c\mid Q_0^c(L),R_0^c(-,\bot),R_0^c(+,\bot)),\\
+ C&=\sum_c H(X_0^c\mid Q_0^c(R),R_0^c(+,\bot)),\\
+ D_z&=\sum_c H(X_z^c\mid Q_z^c(L)).
+\end{split}
+\]
+Here $R$ as a control name is distinct from the family of digit readouts $R_z^c$. Put $D=D_{n\bmod 2}$ for a moment, so that $L_n\le D$. This parity dependence will be removed below.
+
+For a nonhalting $U(n)$ fix $N$ and use a single sufficiently long extension containing all loading steps up to $n$, every read-back path needed for $l<n$, and all $N$ execution steps starting at $J_n$. Put $u=4^n$. Unroll (R2) and apply (R3) and (R4) to get
+\[
+\begin{split}
+ Z &\le D/u+\sum_{l=1}^{n-1} 4^l(C+K\Delta)
+       +u^{-1}(2^{-N}F+K(n+3)\Delta)
+       +K\Delta\sum_{l=1}^n(l+1)4^{-l}\\
+   &\le D/u+(u/3)(C+K\Delta)+2K\Delta+2^{-N}F/u.
+\end{split}
+\]
+The last line uses $n\ge1$, $(n+3)/4^n\le1$ and $\sum_{l\ge1}(l+1)4^{-l}=7/9$. The remaining quantities are all original template entropies, so letting $N$ tend to infinity is valid. Since $u\ge4$, this yields $3uZ\le 3D+u^2(C+3K\Delta)$.
+
+Start the construction at both parities. Write $Z_z,C_z$ for the same initial and terminal formulas at parity $z$. For the other starting type, shift all absolute positions by one and use the same transition terms on that translate. Run the estimate with either starting parity and sum. The two terminal load parities are a permutation of $0,1$. With this convention set
+\[
+       Z=Z_0+Z_1,\qquad B=3(D_0+D_1),\qquad A=C_0+C_1+6K\Delta.
+\]
+This proves $u^2A+B-3uZ\ge0$ for every nonhalting input.
+
+\subsection{The finite linear model at the selected input}
+
+Suppose $U(n)$ halts. The following finite list of labelled vertices, each with its own basis root and digit basis as in the three-column model, specifies the underlying space $V$. Multiple vertices with identical labels are distinct. For the right-only $R$ vertices take an empty left stack. At a level of weight $w$ there are $w$ vertices with that label.
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Include loading configurations at levels $0,\ldots,n-1$, with weight $4^t w_0$ at level $t$, where $w_0=u=4^n$.
+\item Include $J_n$ with weight $w_*=4^n w_0=16^n$. Include the finite execution from there, doubling the weight at each ordinary move up to and including the first halted configuration. Entry $J$ is used only at the start.
+\item Starting from the same $J_n$, include the right-only return path with $r=n-1,\ldots,0$ marks remaining in state $R$, with weight $16^r$.
+\end{enumerate}
+
+A placement with $k$ sources and $\ell$ target slots needs a map
+\[
+          T: V^k\longrightarrow V^\ell
+\]
+injective on the direct sum of $k$ copies of the guard kernel. This kernel is spanned by exactly the roots with the selected control and top labels. For the right-only guards select roots by state and right top only. Define the map separately for each transition. On the copied basis roots of the guard use the following assignment of distinct output pairs (slot, vertex).
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item At loading levels $t<n-1$, the four copies of each level map bijectively to the next level in slot $L$. At the last loading level they instead map bijectively to the $J$ slot at $J_n$.
+\item At each ordinary execution step the two copies map to the doubled level in its sole destination slot.
+\item On the right-only path partition the $16^r$ old roots among the sixteen slots, mapping each part bijectively onto the $16^{r-1}$ next roots in its slot. This includes the first step from $J_n$.
+\end{itemize}
+
+Assignments are injective across all levels for each transition, even when a guard recurs. The two exits from $J_n$ have separate maps. For each assigned input basis vector $(b,v)$ send it to the assigned target root in the assigned slot and to zero in the other slots. Set $T$ to zero on all other basis vectors. Write $T_j$ for the component of this map at slot $j$.
+
+For every used side $i$, the map $F_{i,j}:V^k\to V$ transports the corresponding positive digit vectors of $(b,v)$ to that same assigned vertex in slot $j$, with the usual depth shift $+1$ on the pushing side and $-1$ on the popping side. For slot $j$ not assigned that root the corresponding images are all zero. On the right-only path the only shift is $-1$ and there is no map on the left. This proves each coordinate transport identity of (A6) of the three-column proof with $k$ sources, by inspection on the assigned basis vectors. Both sides are zero for an inactive slot. In the right-only case the needed identities are $T_j=F_{+,j}D_+$ on the guard, preservation of the digit label for positive old depth, and commutation of $F_{+,j}$ with the depth shift on the positive-depth subspace. They follow also when the old depth is one or the last digit is bottom. Only the \textbf{joint} map $T$ needs to be injective on the guard.
+
+Use independent uniform vectors of $V$ for all 34 frames, with the same projection readouts and bridge variables as before. In each placement and for each slot $j$, define the masks of (A7) using $T_j,F_{i,j}$ and the destination frame of that slot. Omit $W$ and left masks in the right-only case. All destination columns are distinct and disjoint from the source list. Hence the \emph{joint} central mask is a translation of independent uniform destination frames conditional on the sources. The joint site masks have the same property. All remaining checks are the componentwise identities just verified, except for the single joint decoder which uses injectivity of $T$. Thus $\Delta=0$. This construction works over every finite field.
+
+In bits for the binary model, at either starting parity $z$,
+\[
+ Z_z=17 w_0,\qquad
+ D_z=17w_0(4^n-1)/3,\qquad
+ C_z=17= Z_z/u .
+\]
+Only the first load level has two empty stacks, and only the terminal return level has state $R$ with no marks. Consequently $B=(u-1)Z$ and $A=Z/u$, so
+\[
+                  u^2A+B-3uZ=-(u+1)Z<0 .
+\]
+This proves the strict violation with a fixed list of observables. The zero-defect model makes no promise about the sizes of the execution levels, which may be arbitrarily large compared with the three displayed statistics.
+
+Thus Theorem~\ref{thm:entropy} holds with fixed variables. The three forms are sums of conditional entropies, mutual informations and total correlations with nonnegative integer multipliers. The mapping to the coefficients is primitive recursive. Applying Section~\ref{queries} with this fixed list of entropy coordinates completes Theorem~\ref{thm:db}. We may reserve $R$ and every $U_S$ for a nonempty subset of the fixed ground set once and for all. A coefficient of large magnitude becomes a long list of occurrences. No bound polynomial in the bit length of the coefficients is needed. This fixed-schema proof uses the strict violation just computed. The factor of eight pertains to the earlier three-column reduction.
+
+\key{Fixed positive and negative supports}
+After collecting equal nonempty subsets, each coefficient has the form $a_S u^2+b_S u+c_S$ with fixed integers $a_S,b_S,c_S$. For $u>1+\max_S(|b_S|+|c_S|)$ every nonzero polynomial has the sign of its leading term and every identically zero coefficient stays zero. Pad each program by a sufficiently long initialization that leaves its input unchanged. This gives an effective injection preserving halting and avoiding all codes below the fixed threshold. Thus even the sets of positive and negative coordinates can both be held fixed. This bounds the number of negative coordinates by an absolute constant, without giving a small value for that constant.
+
+\section{A fixed family of query components}\label{blocks}
+We need a stronger property than equality of relation multiplicities. Each of four queries will have the same number of variables in every coordinate. This allows passage from counts to densities. We start with Chan's balancing theorem~\cite{Chan}.
+
+\begin{lemma}\label{lem:balance}
+Let $E=\sum_S c_SH(X_S)$, and $b_i=\sum_{S\ni i}c_S$. Put
+\[
+ {\cal B}E=E-\sum_i b_i H(X_i\mid X_{[d]\setminus\{i\}}).
+\]
+The operator $\mathcal B$ is linear. Each coordinate coefficient sum of $\mathcal B E$ is zero. If $E\ge0$ is valid then so is $\mathcal B E\ge0$.
+\end{lemma}
+\begin{proof}
+The two algebraic assertions follow by expanding conditional entropies. Assume $E$ is valid and take a quasi-uniform law, so every subtuple is uniform on its support. For each $i$ all fibers of the projection to $X_{-i}$ have the same size $m_i$. Color the possible values of $X_i$ independently and uniformly in $m_i$ colors, obtaining a variable $Z_i$. On any fixed fiber the conditional color probabilities $p_j$ satisfy
+\[
+             \mathbb E_{\rm colors}\sum_j p_j^2
+               = 1/m_i+(1-1/m_i)/m_i \le 2/m_i .
+\]
+The entropy of a distribution dominates minus the logarithm of its collision probability by Jensen. Averaging over the fibers and colors, another application of Jensen gives a coloring with $H(Z_i\mid X_{-i})\ge \log m_i-\log 2$. Fix such a coloring separately for each $i$, and let $Z=(Z_i)_i$. In the chain rule for $I(X_S;Z)$ the term for $i\in S$ lies in $[\log m_i-\log2,\log m_i]$ since $Z_i$ is determined by $X_S$ and earlier colors are determined by $X_{-i}$. Each other term lies in $[0,\log 2]$ since both $X_S$ and the earlier colors are determined by $X_{-i}$. Consequently
+\[
+  \left|H(X_S\mid Z)-H(X_S)+\sum_{i\in S}\log m_i\right|\le d\log 2.
+\]
+Apply the original inequality to the conditional laws at each color vector and average. This gives $(\mathcal B E)(X)\ge -d\log 2\sum_S|c_S|$. Taking independent powers of this quasi-uniform law and dividing by the power removes the error. For a rational law use a uniform sample from the sequences of length $m$ having the prescribed empirical law, where $m$ is a multiple of a common denominator. Each projection is uniform on its own type class by transitivity of permutations of the $m$ positions. The logarithm of the projected multinomial coefficient divided by $m$ tends to the projected entropy by Stirling's estimate. Approximation on the finite simplex handles real probabilities. This proves the implication for all finite laws.
+
+\end{proof}
+
+Let $F_1=A$, $F_2=B$, $F_3=-Z$ be the fixed forms from Section~\ref{fixed}. Replace each $X_i$ by the joint variable $(X_{i,0},X_{i,1})$, so the variable set now has $2d$ entries. In a violating law assign the two variables in a pair the same value. Every conditional entropy subtracted during balancing is then zero. A valid inequality remains valid under this substitution of joint variables. This removes any need to test the sign of a coordinate coefficient and preserves the exact violation on the binary linear law. From now on let $E_j$ be the balanced version after duplication of $F_j$, and use $[d]$ for the enlarged ground set. The three forms are fixed. Their combination with weights $(u^2,1,3u)$ is universally nonnegative for a nonhalting input, and strictly negative on a quasi-uniform law for a halting input. Each $E_j$ is balanced separately.
+
+\subsection{Detaching and identifying}
+
+For each $j$ expand the positive and negative coefficients of $E_j$ into lists $P_j,N_j$ of nonempty subsets. Canceling common terms is optional. Use one fixed schema, a full relation $R$ of arity $d$ and an auxiliary relation $U_S$ for each distinct subset occurring positively anywhere. Define the single block
+\[
+ L(x)=R(x)\prod_S U_S(x_S)
+\]
+in multiplicative notation, with each auxiliary present once. A block count sums over all assignments. Take a common integer $k\ge1$ at least $\max_j(|P_j|+2|N_j|)$. Let $Q_0$ consist of $k$ disjoint copies of $L$. Make $Q_j$ as follows.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item For each $S$ in $P_j$, use one copy of $L$ and detach \emph{only} its $U_S$ atom to a fresh tuple of variables.
+\item For each $S$ in $N_j$, take two copies of $L$ and identify exactly their coordinates in $S$, retaining every atom occurrence.
+\item Fill out the $k$ blocks with unchanged copies of $L$. Distinct operations use disjoint variables.
+\end{itemize}
+
+In every $Q_j$ each relation has exactly $k$ occurrences. For coordinate $i$ the variable count is $k+\#\{S\in P_j:i\in S\}-\#\{S\in N_j:i\in S\}=k$. The left block, a detached block and a pair of blocks meeting on $S$ are all $\alpha$-acyclic. In the pair use the two full rows as adjacent bags and attach every auxiliary row to its own full row.
+
+Let $z$ denote the count of $L$ on any common nonnegative weighted database, $q_j$ the count of $Q_j$. If $z>0$, give $X$ law $L(x)/z$. For a detached atom, use $X$ on the main row and an independent copy of $X_S$ on the detached tuple. For an identified pair, sample the shared $X_S$ and complete two rows independently with the conditional law given $X_S$. All atom marginals agree with those of $L$. Relative to the same number of independent blocks the entropy changes are $+H(X_S)$ and $-H(X_S)$ respectively. The finite log-sum inequality therefore gives, with natural log entropies,
+\[
+           \log q_j\ge k\log z+E_j(X),\qquad q_0=z^k.              \tag{G2}
+\]
+This holds for all three $j$ with the \emph{same} law. Hence for nonnegative integer weights $w_j$, $w=\sum_jw_j>0$, universal validity of $\sum_j w_jE_j\ge0$ implies
+\[
+                       q_0^w\le \prod_j q_j^{w_j}.                 \tag{G3}
+\]
+If $z=0$ the conclusion is immediate.
+
+For any quasi-uniform law take its support as $R$ and all the projected supports as the auxiliary relations, with unit multiplicities. A detached atom multiplies a block count by $|\operatorname{supp}X_S|$. Identifying two rows divides their independent count by this same number, since every projection fiber has equal size. Consequently (G2) is an equality for all $j$. This proves strict failure of (G3) on a finite set instance for a halting input. More generally approximation by type classes gives the same equivalence for arbitrary forms.
+
+\section{Four fixed connected simple graphs}\label{graph}
+\subsection{Typed incidence paths}
+Encode the queries as bipartite colored graphs $P(Q_j)$. In the order used for the anchors below, the colors on the two sides are $(T,L_2,L_4)$ and $(V,L_{10},L_{11},L_3)$. Each occurrence is a $T$ vertex and each variable a $V$ vertex. Choose a distinct common-length bit word for every relation-position pair, of length $r\ge1$. Each argument path starts at $T$, then has four fresh vertices of colors $L_{1b},L_2,L_3,L_4$ per bit $b$, and ends at $V$. These graphs have equal numbers of vertices of every color and equal numbers of edges, as the path multiplicities by relation and position agree. Every vertex is incident with a cross-color edge.
+
+For arbitrary allowed sets of images for the seven colors, overlapping or otherwise, fix the $V$ images. The numbers of ways of mapping the $T$ vertex and the private internal paths of each occurrence give a nonnegative integer weight depending just on the corresponding tuple. These factors multiply, hence validity of the bag inequality implies the colored comparison. Conversely, encode any bag database by the analogous typed graph with one $T$ per tuple copy. At an internal vertex the predecessor and successor colors differ. A path starting at the required tuple copy must traverse a private path forwards through the required word, and then reach the designated value. Distinct words therefore enforce the position. The typed host has only the path edges just described. This proves the reverse comparison. If the variable set of possible images is empty, the four counts all vanish.
+\subsection{A common subgraph to remove the types}
+Use a clique $K_6$ whose vertices are $0,\ldots,5$. In the color order just given assign the seven anchor sets
+\[
+       012,\quad 013,\quad 014,\quad 015,\quad 023,\quad 024,\quad 123 .
+\]
+They are pairwise intersecting. The numbers of occurrences of the six anchor vertices are $6,5,4,3,2,1$, so the only permutation preserving the family is the identity.
+
+Let $J$ be the Mycielskian of the 5-cycle. It has cycle vertices $x_i$, clones $y_i$ adjacent to $x_{i-1},x_{i+1}$, and a root $w$ adjacent to all clones, with indices modulo five. This connected graph is triangle-free. In a hypothetical 3-coloring, replace each cycle vertex of color $w$ by the color of its clone. The result would 2-color the odd cycle. Four colors suffice by copying the cycle colors to the clones and using a fourth for the root. Deleting any one vertex admits a 3-coloring. On deleting $w$ copy a 3-coloring of the cycle. On deleting $x_i$ 2-color the remaining path and color all clones with a third color, leaving one of the first two colors for $w$. On deleting $y_i$ give $w$ and $x_i$ color three and alternate the other two colors on the remaining path, copying these to the remaining clones.
+
+Attach each vertex of each $J$ to the three anchors of its type. Write $C$ for this graph consisting of the anchor clique and those seven attached graphs. To make $G_j$, add $P(Q_j)$ to $C$, joining each of its vertices to the three anchors and the small-graph root of its own type. All four graphs have diameter two because the anchor sets pairwise intersect. Counts of vertices and edges agree across the four graphs.
+
+\key{Arbitrary hosts}
+Fix an arbitrary homomorphism $\alpha$ from $C$ to the host. A vertex of $P(Q_j)$ must land in the common neighborhood of the images of its three anchors and its corresponding small-graph root. These sets may overlap or be empty. By the encoding above, extension counts are $q_j(\alpha)$ for one database independent of $j$. Thus $\homc(G_j,H)=\sum_\alpha q_j(\alpha)$.
+
+\key{The counterexample host}
+Given a strict set counterexample, attach $C$ to its typed host exactly as in the construction of $G_j$. Outside the clique the graph is triangle-free, and each outside vertex sees only three anchors. Consequently the only six-clique is the anchor, and every $\alpha$ permutes it. The common neighborhood of three distinct anchors is the disjoint union of the complementary triangle and all the exterior vertices with that anchor triple. Each $J$ is connected and needs four colors. Thus it must land in one exterior type, forcing preservation of the family of triples. Their stabilizer is trivial, so every anchor is fixed.
+
+Within a type the available graph consists of its $J$ with leaves attached at the root. The image of $J$ must cover all of $J$ since omitting any vertex of $J$ leaves a three-colorable graph. With just eleven vertices the restriction is an automorphism of $J$. Its unique vertex of degree five is the root, so the root is fixed. A vertex of $P(Q_j)$ cannot map to an anchor. It must be adjacent to its three anchors and its fixed root, and the root sees exactly those three anchors inside the clique. Each such vertex therefore maps to an exterior vertex of its type. It has a neighbor in a different type, excluding all vertices of $J$ because they have no exterior neighbors of a different type. The image thus lies in the original typed host. All four counts are multiplied by precisely the same positive integer $|\operatorname{Aut}(J)|^7$.
+
+\subsection{Density inequalities and the fixed profile}
+For $(w_1,w_2,w_3)=(u^2,1,3u)$ and $w=w_1+w_2+w_3$, apply (G3) for each $\alpha$. H\"older gives
+\[
+ \sum_\alpha q_0(\alpha)
+   \le\sum_\alpha \prod_j q_j(\alpha)^{w_j/w}
+   \le \prod_j\left(\sum_\alpha q_j(\alpha)\right)^{w_j/w}.       \tag{G4}
+\]
+The counterexample host preserves every strict violation because the total exponents on both sides agree. This proves the assertion for counts. The common order of the four graphs gives~\eqref{eq:four} for densities. The graphon version follows by finite sampling or density of finite simple graphs in graphon space. Universal density inequalities are co-r.e. by enumerating finite simple hosts.
+
+For the single-pair version glue $w$ copies of $G_0$ over their one common copy of $C$ and do the same with $w_j$ copies of each $G_j$ on the right. After fixing $\alpha$ the counts are exactly the two sides of (G3), and summing gives the result without H\"older. The counterexample still has the same common multiplier. Both graphs are connected of diameter two, with equal order and size. Removing $C$ leaves components of bounded size, so tree-depth is at most $|C|+\max_j|V(G_j)|$ by putting $C$ on one chain above the components. This proves the single-pair assertion of Theorem~\ref{thm:graphs}.
+
+\key{The tropicalization}
+
+For a finite host $H$ put $v(H)=(t(G_i,H))_{i=0}^3$. We use the convention of negative logarithms. The tropicalization of the profile is
+\[
+ \mathcal T=\overline{\{a(-\log v(H)):a>0,\ v(H)>0\}},
+\]
+with the positivity test and logarithm applied coordinatewise. This agrees with the definition by limits of rescaled logarithms at scales tending to zero~\cite{BRST,BRRW}. Indeed, tensor powers of $H$ give the same vector at scales $a/m$ for all powers $m$. Taking a diagonal sequence handles the closure. Conversely each strictly positive point of the closed profile can be approximated by positive finite host vectors, with any prescribed accuracy after taking logarithms. Products of hosts also show that $\mathcal T$ is a convex cone, first for rational ratios of the two scales and then by closure.
+
+Use the polar $\mathcal T^\circ=\{\lambda:\lambda\cdot x\le0\ \text{for all }x\in\mathcal T\}$. For
+\[
+  \lambda(u)=\bigl(-(u^2+1+3u),\,u^2,\,1,\,3u\bigr)
+\]
+the condition $\lambda(u)\in\mathcal T^\circ$ is precisely~\eqref{eq:four} on strictly positive host vectors. In the halting case our counterexample has positive counts in all four coordinates, since the underlying support is nonempty and every detached or identified block has an assignment. Thus on the inputs $u=4^n$ the polar test is equivalent to nonhalting.
+
+If $\mathcal T$ were semialgebraic, real quantifier elimination would make $\{u:\lambda(u)\in\mathcal T^\circ\}$ semialgebraic. A semialgebraic subset of the line is a finite union of intervals and points, so its membership would be eventually constant along $4^n$.
+The nonhalting set of a universal interpreter is neither finite nor cofinite. This contradiction applies even if the semialgebraic description has arbitrary real coefficients. It also shows that the four graphs are pairwise nonisomorphic. If there were only three distinct coordinates, the zero-sum exponent curve would lie in a space of dimension at most two, where every closed convex cone is semialgebraic.
+
+\section{Transfer to rank and consequences for proof systems}\label{rank}
+
+\begin{corollary}\label{cor:rank}
+Over every fixed field, validity of homogeneous integer linear rank inequalities is co-r.e.-complete, even for a sufficiently large fixed number of subspaces. The same holds for validity simultaneously over all fields.
+\end{corollary}
+\begin{proof}
+A rank vector assigns to each set of names the dimension of the sum of the corresponding subspaces. The proof of the nonhalting direction uses monotonicity, submodularity and a path extension. For subspaces the extension is an elementary amalgamation. Start with one copy of the arrangement. For the next edge take a fresh copy of the arrangement and identify the span of its overlapping site packet with that of the preceding copy, matching all its named subspaces. If the old ambient space is $V$ and the new copy is $W$, quotient $V\oplus W$ by the graph of the negative of this identification. The two embedded spaces intersect exactly in the common span. Iterate down the path. Every edge retains its original ranks. The joint rank of site packets increases at each step by the new packet rank minus its mutual information with the preceding packet, since the whole overlap lies in the old packet span. This also proves the interval total-correlation identity used in Section~\ref{amplify}. All later steps through the amplification and selection estimates apply unchanged.
+
+For the halting direction take the row spaces of the linear maps in the construction, with dimension in place of entropy. Functional dependence follows from the same kernel inclusions over any field. The independence of the joint masks from the sources follows from an identity block on the distinct destination frames. Thus the rank violation works in every characteristic.
+
+For the upper bound let $K$ be the prime subfield of the field under consideration. Any finite list of achieved ranks is specified by the vanishing and nonvanishing of finitely many minors of the representing matrices. A nonvanishing condition can be written $a b=1$ with one new unknown. If the resulting polynomial system has a solution in an extension of $K$, its ideal over $K$ is proper and it has a solution in an algebraic closure of $K$ by the weak Nullstellensatz. The finitely many entries lie in a finite extension $K'/K$. Restricting scalars multiplies every dimension by the same positive integer $[K':K]$. Hence a strict homogeneous violation has a witness over the prime field itself. Enumerate matrices over that field, or dovetail over all prime fields for simultaneous validity.
+\end{proof}
+
+The same input family tests every class of entropy vectors containing the binary linear witnesses and contained in the closed cone of almost-entropic vectors. In particular a finite, effectively checkable system of proof rules cannot be sound and complete for all valid inequalities, even if one allows unbounded proof length. Indeed, enumerating proofs would enumerate the nonhalting set. The argument applies to any effective sound enumeration of proofs. It does not assert an obstruction to approximating a compactly normalized cone at a prescribed additive tolerance.
+
+\key{Three statistics}
+For the fixed forms in Theorem~\ref{thm:entropy}, consider
+\[
+ \rho(u)=\inf_{Z>0}\frac{u^2A+B}{uZ}
+\]
+over finite laws. Nonhalting gives $\rho(u)\ge3$, whereas halting gives $\rho(u)\le 2-1/u$ by the explicit witness. The set of laws with $Z>0$ is nonempty, for instance by taking independent nonconstant frames and constant readouts. Thus even the promise gap between these two relative thresholds is undecidable. This normalization is important. In the halting model the entropies of all the frames together can be much larger than $Z$.
+
+\section{Formal verification}\label{verification}
+The Lean~4 development models observations on a finite probability space by partitions ordered by refinement. An encoded query is a list of atoms, each specified by a relation name and an ordered list of variables. Evaluation sums over the variables occurring in the query. All declarations below are in the namespace \name{Amplify}.
+
+\begin{itemize}
+\item \name{main} proves co-r.e.-completeness for unrestricted entropy validity and for both containment problems. The theorem \name{database} gives arity consistency, positive arities and a common reduction for the two semantics.
+\item \name{simultaneous} relates nonhalting to entropy validity, rank validity over each field, both containment predicates, and a graph comparison. In this reduction the queries have a common variable and join-tree certificates. Halting is equivalent to the existence of a set-input witness with an eightfold gap.
+\item \name{Fixed.fixed\_complete} fixes the three entropy forms and the schema before quantifying over programs. It gives the fixed-variable and fixed-schema results of Theorems~\ref{thm:entropy} and~\ref{thm:db}, with the query restrictions in force. The theorem \name{Fixed.Signs.fixed\_signs} verifies the fixed supports after collection and padding.
+\end{itemize}
+
+The graph and coding formalizations cover parts of the remaining arguments. The graph development uses a different type-enforcing graph. It proves the program-indexed comparison in \name{Graph.Query.program\_complete} and a transfer from specified query components in \name{Graph.Query.menu\_bridge}. The construction of the particular four graphs in Theorem~\ref{thm:graphs} and the tropicalization argument are given here on paper. For Appendix~\ref{idx}, \name{Index.saves\_iff\_entropy} and \name{Index.saves\_iff\_bits} treat strict savings. The formal achievability argument for balanced forms uses translation-invariant witnesses. The general type approximation, the supplied scalar code and the promise of linear optimality in the appendix rely on the proofs below.
+
+\appendix
+\section{A strict threshold for single-unicast index coding}\label{idx}
+We ask whether a specified achievable broadcast rate admits a strict improvement. Throughout this appendix entropies are measured in bits, except where we explicitly use field symbols.
+
+A directed loopless graph specifies one independent $t$-bit message and one receiver at each vertex. The receiver wants its own message and knows those at the outgoing neighbors. Let $\beta$ be the infimum over $t$ of the base-two log of the smallest zero-error broadcast alphabet size, divided by $t$. Write $\beta_{\rm lin,q}$ for the corresponding vector linear rate in field symbols over $\FF_q$.
+\begin{theorem}\label{idxthm}
+Given a single-unicast graph and an integer $K$, deciding $\beta<K$ is r.e.-complete, even on instances supplied with an achievable length-$K$ scalar linear code. The hardness persists under the additional promise that $\beta_{\rm lin,q}=K$ for every finite field $\FF_q$. The semidecision procedure tests for a strict improvement on promised inputs.
+\end{theorem}
+
+The reduction uses broadcast fibers, related to the graph-entropy viewpoint of Riis~\cite{Riis}, and a chain of pads from the multiple-unicast construction of Dougherty and Zeger~\cite{DZ}. We drew on the pad chain in a public attempt at a related problem~\cite[step 2.2]{AI}. The subsequent discussion of co-located demands~\cite{AI2} concerns a different reduction. We prove the bounds used here directly. Below each pad chain pays for its own loss. This is needed to decide whether a supplied code can be strictly improved.
+
+\subsection{Preparing the demands}
+Take a balanced signed integer form $F$ for which the question is whether $F\le0$ for all laws. Negate the machine inequality and use pair duplication and Lemma~\ref{lem:balance} so binary linear strict violations are preserved. Write the positive list as $P_1,\ldots,P_k$, ensuring $k\ge1$ by a canceling pair if necessary. There are $m$ terms in total, counting the negative list $N_1,\ldots,N_{m-k}$. For $X=(X_i)_{i=1}^d$ write
+\[
+          F(X)=kH(X)-\sum_{\ell=1}^m d_\ell ,
+ \qquad d_\ell\in\{ H(X\mid X_{P_a}),\ H(X_{N_b})\},
+\]
+where the first cost corresponds to a positive term and the second to a negative term.
+
+We first describe a system of functional dependencies on assignments. Later each variable will have exactly one rule, with its right side giving the out-neighbors. Each variable has at most $2^t$ values. For each cost introduce $k+1$ filling variables $Y_{\ell,0},\ldots,Y_{\ell,k}$. Let $V$ be the tuple of the $R=d+m(k+1)$ original variables consisting of $X$ and the fillings. Also introduce channel variables $W_{\ell,0},\ldots,W_{\ell,k}$, each with a rule making it a function of $V$. Suppress the cost index inside a group. Demand the following recoveries, counting one demand per required variable.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item For $j\ge1$, recover all $Y_{-j}$, the fillings other than $Y_j$, from $W_j$.
+\item At a negative term recover $X_{N_b}$ and $Y_{-0}$ from $W_0$.
+\item At a positive term recover $X_{[d]\setminus P_a}$ and $Y_{-0}$ from $(W_0,X_{P_a})$.
+\end{itemize}
+Each filling has $k$ demands. For $X_i$ the number is $k-\#\{a:i\in P_a\}+\#\{b:i\in N_b\}=k$ by balance. No demand includes its target in its side information.
+
+Allow failures of the original-variable demands at a cost $H(M\mid U)$ per demand to recover $M$ from $U$. Let $e_{\ell,j}$ be the sum of the costs at that channel. By the chain rule,
+\[
+ H(Y_{-j}\mid X)+{\bf1}_{j=0}d_\ell\le t+e_{\ell,j}.
+\]
+For a negative term expand $H(X_{N_b},Y_{-0})$ and condition the filling entropy further on $X$. For a positive term do the same conditioned on $X_{P_a}$. Conditionally on $X$, the chain rule also gives $kH(Y\mid X)\le\sum_j H(Y_{-j}\mid X)$ by counting how many times each variable is present. Summing over the groups gives
+\begin{equation}\label{eq:demand}
+ H(V)\le \frac{m(k+1)}k t+\frac{F(X)}k+
+             \frac1k\sum_{\text{demands}} H(M\mid U).
+\end{equation}
+
+\subsection{One demand per vertex}
+For each original variable $M$ order its demands $U_1,\ldots,U_k$. When $k=1$ simply enforce the one rule. Otherwise introduce private variables $P_1,\ldots,P_{k-1}$ and $B_1,\ldots,B_{k-1}$, with $P_j$ now denoting a pad. Together with the channel rules, use the following dependencies.
+\[
+\begin{aligned}
+ B_1&\leftarrow(U_1,P_1),&
+ B_j&\leftarrow(B_{j-1},P_{j-1},P_j) &&(2\le j<k),\\
+ P_j&\leftarrow(B_j,U_{j+1})\quad(1\le j<k),&
+ M&\leftarrow(B_{k-1},P_{k-1}).
+\end{aligned}
+\]
+The system gives one loopless graph on $N=(2k-1)R+m(k+1)$ vertices.
+
+Take any joint law satisfying all graph rules exactly. Every $U_i$ is a function of $V$. For each $M$ let $\delta_M=(k-1)t-H(P\mid V)$. We claim $H(M\mid U_i)\le\delta_M$ for every one of its original demands. For $U_1$, observe that $U_1,P$ determines $M$ and bound $I(M;P\mid U_1)$ by $\delta_M$. For $U=U_{j+1}$, put $T=(P_{j+1},\ldots,P_{k-1})$. From $B_j,U$ one gets $P_j$ and with $T$ one gets $M$. Thus
+\[
+ t\ge H(B_j\mid U,T)
+   = H(M\mid U,T)+H(B_j\mid M,U,T)
+   \ge H(M\mid U,T)+H(P_j\mid V,T).
+\]
+Also $I(M;T\mid U)\le(k-1-j)t-H(T\mid V)$. Adding gives
+$H(M\mid U)\le(k-j)t-H(P_j,T\mid V)\le\delta_M$.
+
+All vertices are functions of $V$ and the pads. Each $\delta_M$ pays for exactly $k$ terms at weight $1/k$ in~\eqref{eq:demand}. It follows that
+\begin{equation}\label{eq:idx}
+ H(\text{all})\le g_0t+F(X)/k,\qquad
+ g_0=m(k+1)/k+(k-1)R .
+\end{equation}
+A set of assignments is confusion-free if equal side information implies equal demanded values at every vertex. Every fiber of a zero-error broadcast has this property. Apply~\eqref{eq:idx} to the uniform law on a fiber. If $F\le0$ is valid then $\beta\ge K_0=N-g_0$. For a linear broadcast use the uniform law on its kernel. Validity on linear ranks over that field suffices for the analogous linear bound, using log-field units.
+
+\subsection{Attainment and improvement}
+For the baseline set $X$ constant and $t=k$. Give each filling variable one free symbol in its length-$t$ vector and store the $k$ required symbols in each channel. For each $M$ take independent free pads of length $t$ and set $B_j=M+P_j$. The exact demands imply all chain rules. This is a linear confusion-free space of dimension $t g_0$. Broadcasting a parity-check matrix times the message vector achieves rate $K_0$ over every field.
+
+If a strict entropic violation exists, take a quasi-uniform one with $F(X)>km$ by the type approximation above and independent powers. Choose an integer $t\ge H(X)$. For a cost $d_\ell$ put $a=\lfloor(t-d_\ell)/k\rfloor$. Give each of $Y_1,\ldots,Y_k$ an independent free block of $a$ bits and $Y_0$ a block of $t-(k-1)a$ bits. For $j\ge1$ channel $W_j$ holds all required blocks. For $j=0$ use $\lceil d_\ell\rceil$ bits for the index of the projected tuple or the index within its known projection fiber, as appropriate. The remaining capacity holds $Y_{-0}$. Pad all variables into $t$ bits and use independent XOR pads in each chain. The resulting confusion-free set $I$ has
+\[
+             \log_2|I|>t g_0+F(X)/k-m>t g_0 .
+\]
+For binary linear violations one can instead take $k$ independent copies and $t$ divisible by $k$, with linear coordinates for each index and a linear complement for each conditional index. All the dimensions then fit without rounding.
+
+To pass from $I$ to codes, its $b$-fold power is confusion-free at blocklength $bt$. Random independent XOR translates of that power cover the whole space with positive probability when their number is
+$\lceil(1+btN\ln2)2^{btN}/|I|^b\rceil$, by the expected number of uncovered points. Broadcast the index of a translate containing the assignment. Letting $b$ grow gives $\beta<K_0$. For linear spaces use cosets directly.
+
+Replace each vertex by $k$ nonadjacent copies and each arc by all corresponding arcs. Grouping each class gives the old problem at blocklength $kt$. Taking powers shows that restricting to multiples of $k$ leaves the infimum unchanged. Hence all rates multiply by $k$. Now $K=kK_0$ is an integer, with a supplied scalar code. The strict comparison is r.e. by enumeration of finite code tables. A witness at length $t$ uses fewer than $2^{Kt}$ output symbols, and any strict improvement of the infimum has such a finite witness. The machine construction gives r.e.-hardness.
+
+\key{A promise of linear optimality}
+For a second, fixed graph apply the construction to the balanced form
+\[
+ I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D).
+\]
+It is nonpositive on all ranks by Ingleton's inequality. Indeed if $T=A\cap B$, the first conditional term is at least $\dim T-\dim(T\cap C)$, similarly for the second, and $\dim(T\cap C)+\dim(T\cap D)\le\dim T+\dim(C\cap D)$. It is positive for independent fair bits $C,D$ and their OR and AND as $A,B$. Each conditioning makes one of $A,B$ constant, while $A,B$ are dependent. Hence this fixed graph admits a strict improvement over its scalar baseline but no linear improvement.
+
+Pad both graphs with isolated vertices to a common integer baseline. Each isolated vertex adds one to all rates, since different isolated-message tuples must have disjoint broadcast ranges. Take the complete bidirectional join of the two graphs. Its rate is the maximum of their rates, both unrestricted and over each field. Fix the other side's messages for the lower bound. For the upper bound match blocklengths by powers, pad the shorter broadcast, and add the two broadcasts, since each side knows the other's messages. Thus the joined graph has linear optimum equal to the supplied baseline over every finite field, while a strict unrestricted improvement exists exactly on halting inputs. This proves Theorem~\ref{idxthm}.
+
+\section*{Use of artificial intelligence}
+The author used OpenAI models in Codex throughout this work. Under the author's direction, the models developed mathematical constructions and proofs, searched the literature, drafted and revised the manuscript, and wrote and tested the Lean formalization.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{CV} S. Chaudhuri and M. Y. Vardi.
+\href{https://doi.org/10.1145/153850.153856}{Optimization of real conjunctive queries}.
+\emph{PODS}, 59--70, 1993.
+
+\bibitem{AK} M. Abo Khamis, P. G. Kolaitis, H. Q. Ngo and D. Suciu.
+Bag query containment and information theory.
+\emph{PODS}, 95--112, 2020. \arxiv{1906.09727}.
+
+\bibitem{AKD} M. Abo Khamis, P. G. Kolaitis, H. Q. Ngo and D. Suciu.
+Decision problems in information theory.
+\emph{ICALP}, article 106, 2020. \arxiv{2004.08783}.
+
+\bibitem{MO} J. Marcinkowski and P. Ostropolski-Nalewaja.
+Bag semantics query containment: the CQ vs.\ UCQ case and other stories.
+\arxiv{2503.07219}.
+
+\bibitem{MO2} J. Marcinkowski and M. Orda.
+Bag semantics conjunctive query containment. Four small steps towards undecidability.
+\arxiv{2503.18003}.
+
+\bibitem{KLM} G. Konstantinidis, X. Li and F. Mogavero.
+Attacking Diophantus: special cases of bag containment.
+\arxiv{2609.30956}.
+
+\bibitem{Li} C. T. Li.
+Undecidability of network coding, conditional information inequalities, and conditional independence implication.
+\arxiv{2205.11461}.
+
+\bibitem{KY} L. K\"uhne and G. Yashfe.
+On entropic and almost multilinear representability of matroids.
+\arxiv{2206.03465}.
+
+\bibitem{Yashfe} G. Yashfe.
+On the recognition problem for limits of entropy functions.
+\arxiv{2509.06302}.
+
+\bibitem{Sun} H. Sun.
+Linear rank cones are not polyhedral.
+\arxiv{2612.07556}.
+
+\bibitem{KR} S. Kopparty and B. Rossman.
+The homomorphism domination exponent.
+\arxiv{1004.2485}.
+
+\bibitem{BRST} G. Blekherman, A. Raymond, M. Singh and R. R. Thomas.
+Tropicalization of graph profiles.
+\emph{Transactions of the American Mathematical Society} 375, 6281--6310, 2022.
+\arxiv{2004.05207}.
+
+\bibitem{BRRW} G. Blekherman, A. Raymond, A. Razborov and F. Wei.
+On domination exponents for pairs of graphs.
+\arxiv{2506.12151}.
+
+\bibitem{HN} H. Hatami and S. Norine.
+Undecidability of linear inequalities in graph homomorphism densities.
+\arxiv{1005.2382}.
+
+\bibitem{Chan} T. H. Chan.
+Balanced information inequalities.
+\emph{IEEE Transactions on Information Theory} 49(12), 3261--3267, 2003.
+\href{https://doi.org/10.1109/TIT.2003.820037}{doi:10.1109/TIT.2003.820037}.
+\bibitem{Riis} S. Riis.
+Graph entropy, network coding and guessing games.
+\arxiv{0711.4175}.
+
+\bibitem{DZ} R. Dougherty and K. Zeger.
+Nonreversibility and equivalent constructions of multiple-unicast networks.
+\emph{IEEE Transactions on Information Theory} 52(11), 5067--5077, 2006.
+\href{https://doi.org/10.1109/TIT.2006.883634}{doi:10.1109/TIT.2006.883634}.
+
+\bibitem{AI} Agentic Information Theory.
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/c235f5dced0efe861f904801fad4f6162067c983/attempts/index-coding-single-letter/2026-12-06-gemini-4-neon-entropic-equivalence-and-exact-undecidability.md}{Index coding, entropic equivalence and exact undecidability}.
+Public AI-generated attempt dated 6 December 2026, step 2.2. Unrefereed.
+
+\bibitem{AI2} Agentic Information Theory.
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/5c54a538282473d8071d7f7ed5a15ad82fb021f9/attempts/index-coding-single-letter/2026-12-12-claude-opus-5-5-colocated-bottleneck-reduction.md}{Index coding and co-located demands}.
+Public AI-generated note, 12 December 2026.
+
+\bibitem{companion} R. Chen.
+Universal linear images of entropy and rank cones.
+Companion manuscript, 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,89 @@
+Amplify.U.theorem1 (d : ℕ) :
+  ∃ n,
+    ∀ (C : Set (Fin d → ℝ)),
+      (Generated C ↔ EntropyImage C) ∧
+        (∀ (k : Type) [inst : Field k], Generated C ↔ RankImage k C) ∧ (Generated C ↔ Simultaneous n C)
+def Amplify.U.RankImage : {d : ℕ} → (k : Type) → [Field k] → Set (Fin d → ℝ) → Prop :=
+fun {d} k [Field k] C => ∃ n L, C = closure (qAt L '' rankCone (Fin n) k)
+Amplify.U.theorem1_entropy (d : ℕ) :
+  ∃ n, ∀ (C : Set (Fin d → ℝ)), (Generated C ↔ EntropyImage C) ∧ (Generated C ↔ Simultaneous n C)
+def Amplify.U.Generated : {d : ℕ} → Set (Fin d → ℝ) → Prop :=
+fun {d} C => ∃ S, Select.RationalCE S ∧ C = closedCone (Select.realify '' S)
+def Amplify.U.EntropyImage : {d : ℕ} → Set (Fin d → ℝ) → Prop :=
+fun {d} C => ∃ n L, C = closure (qAt L '' entropyCone (Fin n))
+def Amplify.U.Simultaneous : {d : ℕ} → ℕ → Set (Fin d → ℝ) → Prop :=
+fun {d} n C =>
+  ∃ m,
+    C = closure (matrixAt m '' entropyCone (Fin n)) ∧
+      ∀ (k : Type) [inst : Field k], C = closure (matrixAt m '' rankCone (Fin n) k)
+Amplify.U.theorem4 (d : ℕ) :
+  ∃ n,
+    ∀ (S : Set (Fin d → ℚ)),
+      Select.RationalCE S →
+        ∃ m,
+          matrixAt m '' entropyCone (Fin n) = {y | Hull (Select.realify '' S) y} ∧
+            (∀ (k : Type) [inst : Field k], matrixAt m '' rankCone (Fin n) k = {y | Hull (Select.realify '' S) y}) ∧
+              ∀ x ∈ S,
+                Witness (binaryRaw (Fin n)) m (Select.realify x) ∧
+                  ∀ (k : Type) [inst : Field k], Witness (rankRaw (Fin n) k) m (Select.realify x)
+def Amplify.U.Select.RationalCE : {d : ℕ} → Set (Fin d → ℚ) → Prop :=
+fun {d} S => ∃ f, Computable f ∧ ∀ (q : Fin d → ℚ), q ∈ S ↔ ∃ n x, f n = some x ∧ Select.rational x = q
+@[reducible] def Amplify.U.MatrixRows : ℕ → ℕ → Type :=
+fun n d => Fin d → ColumnSet n → ℤ
+def Amplify.U.matrixAt : {n d : ℕ} → MatrixRows n d → Profile (Fin n) → Fin d → ℝ :=
+fun {n d} m h j => ∑ s, ↑(m j s) * h ↑s
+def Amplify.U.Witness : {d n : ℕ} → Set (Profile (Fin n)) → MatrixRows n d → (Fin d → ℝ) → Prop :=
+fun {d n} P m x => ∃ g ∈ P, ∃ c, 0 < c ∧ matrixAt m g = c • x
+Amplify.U.exact_images (d : ℕ) :
+  ∃ K x cost,
+    (∀ g ∈ admissible K, 0 ≤ eval cost g) ∧
+      ∀ (P : Select.RatCode d → Prop),
+        REPred P →
+          ∃ m,
+            imageAt m '' entropyCone K = {y | Hull (Select.ratVector '' {x | P x}) y} ∧
+              (∀ (k : Type) [inst : Field k],
+                  imageAt m '' rankCone K k = {y | Hull (Select.ratVector '' {x | P x}) y}) ∧
+                ∀ (x_1 : Select.RatCode d),
+                  P x_1 →
+                    Lift (binaryRaw K) cost m (Select.ratVector x_1) ∧
+                      ∀ (k : Type) [inst : Field k], Lift (rankRaw K k) cost m (Select.ratVector x_1)
+@[reducible] def Amplify.U.Select.RatCode : ℕ → Type :=
+fun d => Fin d → (ℕ × ℕ) × ℕ
+def Amplify.U.Select.ratVector : {d : ℕ} → Select.RatCode d → Fin d → ℝ :=
+fun {d} x j => (↑(x j).1.1 - ↑(x j).1.2) / (↑(x j).2 + 1)
+inductive Amplify.U.Hull : {E : Type} → [Zero E] → [Add E] → [SMul ℝ E] → Set E → E → Prop
+number of parameters: 5
+constructors:
+Amplify.U.Hull.zero : ∀ {E : Type} [inst : Zero E] [inst_1 : Add E] [inst_2 : SMul ℝ E] {S : Set E}, Hull S 0
+Amplify.U.Hull.basic : ∀ {E : Type} [inst : Zero E] [inst_1 : Add E] [inst_2 : SMul ℝ E] {S : Set E} {x : E},
+  x ∈ S → Hull S x
+Amplify.U.Hull.add : ∀ {E : Type} [inst : Zero E] [inst_1 : Add E] [inst_2 : SMul ℝ E] {S : Set E} {x y : E},
+  Hull S x → Hull S y → Hull S (x + y)
+Amplify.U.Hull.scale : ∀ {E : Type} [inst : Zero E] [inst_1 : Add E] [inst_2 : SMul ℝ E] {S : Set E} (c : ℝ) {x : E},
+  0 ≤ c → Hull S x → Hull S (c • x)
+def Amplify.U.imageAt : {K : Type} → [Fintype K] → {I : Type} → (I → Form K) → Profile K → I → ℝ :=
+fun {K} [Fintype K] {I} rows g i => eval (rows i) g
+def Amplify.U.entropyCone : (K : Type) → Set (Profile K) :=
+fun K => closedCone (entropyRaw K)
+def Amplify.U.rankCone : (K k : Type) → [Field k] → Set (Profile K) :=
+fun K k [Field k] => closedCone (rankRaw K k)
+def Amplify.U.binaryRaw : (K : Type) → Set (Profile K) :=
+fun K => {h | ∃ X Y x x_1 x_2 x_3 x_4 x_5 v, h = profile (Amplify.Law.uniform X).H fun i => Amplify.Obs.read ⇑(v i)}
+'Amplify.U.Select.universal_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Select.universal_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Select.selector_auto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Select.integer_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Select.chosen_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.representations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.exact_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.theorem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.closed_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Grid.ok_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Grid.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.entropy_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.theorem1_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Restrict.rankCone_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Restrict.rankCone_ZMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.rank_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]

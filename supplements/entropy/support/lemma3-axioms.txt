@@ -1,0 +1,45 @@
+Amplify.U.lemma3 {B J : Type} [Fintype J] [Fintype B] [Nonempty B] [Primcodable B] (bit : B → J → Bool)
+  (D : List B → Prop) (re : REPred D) :
+  ∃ K x A cost rows,
+    Evaluates bit D A cost rows ∧
+      0 < Tree.factor A ∧
+        ∀ g ∈ admissible K,
+          0 ≤ eval cost g ∧
+            Metric.infDist (imageAt rows g) (closedCone (Tree.generators bit D)) ≤ ↑(Tree.factor A) * eval cost g
+structure Amplify.U.Evaluates {B J K : Type} [Fintype K] (bit : B → J → Bool) (D : List B → Prop) (A : ℕ)
+  (cost : Form K) (rows : Option J → Form K) : Prop
+number of parameters: 9
+fields:
+  Amplify.U.Evaluates.upper : ∀ g ∈ admissible K,
+      0 ≤ eval cost g ∧
+        Tree.Near bit D A (eval cost g) (imageAt rows g) ∧
+          (eval cost g = 0 → Hull (Tree.generators bit D) (imageAt rows g))
+  Amplify.U.Evaluates.binary : ∀ (w : List B), D w → Lift (binaryRaw K) cost rows (Tree.ray bit w)
+  Amplify.U.Evaluates.ranks : ∀ (w : List B),
+      D w → ∀ (k : Type) [inst : Field k], Lift (rankRaw K k) cost rows (Tree.ray bit w)
+constructor:
+  Amplify.U.Evaluates.mk {B J K : Type} [Fintype K] {bit : B → J → Bool} {D : List B → Prop} {A : ℕ} {cost : Form K}
+    {rows : Option J → Form K}
+    (upper :
+      ∀ g ∈ admissible K,
+        0 ≤ eval cost g ∧
+          Tree.Near bit D A (eval cost g) (imageAt rows g) ∧
+            (eval cost g = 0 → Hull (Tree.generators bit D) (imageAt rows g)))
+    (binary : ∀ (w : List B), D w → Lift (binaryRaw K) cost rows (Tree.ray bit w))
+    (ranks : ∀ (w : List B), D w → ∀ (k : Type) [inst : Field k], Lift (rankRaw K k) cost rows (Tree.ray bit w)) :
+    Evaluates bit D A cost rows
+def Amplify.U.Lift : {K : Type} → [Fintype K] → {I : Type} → Set (Profile K) → Form K → (I → Form K) → (I → ℝ) → Prop :=
+fun {K} [Fintype K] {I} S cost rows x => ∃ g ∈ S, eval cost g = 0 ∧ ∃ a, 0 < a ∧ imageAt rows g = a • x
+def Amplify.U.admissible : (K : Type) → Set (Profile K) :=
+fun K => {h | h ∈ entropyCone K ∨ ∃ k x, h ∈ rankCone K k}
+def Amplify.U.binaryRaw : (K : Type) → Set (Profile K) :=
+fun K => {h | ∃ X Y x x_1 x_2 x_3 x_4 x_5 v, h = profile (Amplify.Law.uniform X).H fun i => Amplify.Obs.read ⇑(v i)}
+def Amplify.U.rankRaw : (K k : Type) → [Field k] → Set (Profile K) :=
+fun K k [Field k] => {h | ∃ V x x_1, ∃ (_ : FiniteDimensional k V), ∃ v, h = profile Amplify.Rank.H v}
+'Amplify.U.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Sound.globalTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.word_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Device.has_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Device.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Tree.Near.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]

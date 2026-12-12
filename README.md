@@ -5,6 +5,8 @@
 <!-- papers -->
 | Date | Preprint | Materials |
 | --- | --- | --- |
+| 2026-12-12 | [Undecidability of bag containment and linear information inequalities](https://crykkkk.com/math/bag-containment/) | [PDF](preprints/bag-containment/paper.pdf) · [TeX](preprints/bag-containment/source) · [Partial Lean proofs](supplements/entropy) |
+| 2026-12-12 | [Universal linear images of entropy and rank cones](https://crykkkk.com/math/universal-images/) | [PDF](preprints/universal-images/paper.pdf) · [TeX](preprints/universal-images/source) · [Partial Lean proofs](supplements/entropy) |
 | 2026-12-12 | [Margin-independent mixing of the rectangle heat bath for contingency tables](https://crykkkk.com/math/contingency/) | [PDF](preprints/contingency/paper.pdf) · [TeX](preprints/contingency/source) · [Partial Lean proofs](preprints/contingency/lean) · [Checks](preprints/contingency/review) |
 | 2026-12-12 | [A sharp shadow-enumerator bound on the distance of qubit codes](https://crykkkk.com/math/qubit/) | [PDF](preprints/qubit/paper.pdf) · [TeX](preprints/qubit/source) · [Partial Lean proofs](lean) |
 | 2026-12-12 | [The sharp asymptotic distance of Type II weight enumerators](https://crykkkk.com/math/type-ii/) | [PDF](preprints/type-ii/paper.pdf) · [TeX](preprints/type-ii/source) · [Partial Lean proofs](lean) |
@@ -13,6 +15,8 @@
 <!-- /papers -->
 
 ## Formalization and reproducibility
+
+**Bag containment and universal images.** The two papers share a [Lean 4 supplement](supplements/entropy/). It covers the fixed-schema containment reduction, fixed entropy forms, closed and exact images, and the compact section theorem. The [guide](supplements/entropy/README.md) maps the results to eight audit drivers and describes which arguments remain in the manuscripts. For either paper, run `pdflatex main.tex` three times in its `source` directory.
 
 **Contingency tables.** The [Lean project](preprints/contingency/lean/) proves the two-row entropy inequality for integer tables. The three-row proof in Lean assumes a local comparison. The paper supplies the coupling and the general mixing proof. [Reproduction instructions](preprints/contingency/) cover the Lean audit, regression tests and two exact calculations for Appendix B.
 
@@ -23,7 +27,7 @@
 
 ## Provenance and attribution
 
-The contingency table and coding theory papers disclose the use of OpenAI models in proof development, drafting and verification. The Hexagon records document AI use and the scope of human review for the other two papers.
+The database, information theory, contingency table and coding theory preprints disclose the use of OpenAI models in proof development, drafting and verification. The Hexagon records document AI use and the scope of human review for the other two papers.
 
 The PDFs of [The Price of Budgets in Matroid Intersection](https://hexagonmath.org/2612.00276v1) and [Pointwise optimality of the Angel–Spinka disagreement bound](https://hexagonmath.org/2612.00238v1) by Ruiyang Chen are reproduced unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This license applies only to those two PDFs.
 

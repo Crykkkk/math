@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+exec lake "$@"
