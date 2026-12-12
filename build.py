@@ -3,6 +3,7 @@ from datetime import date
 from html import escape as esc
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import hashlib
 import json
 import re
 import shutil
@@ -14,7 +15,9 @@ SITE = Path("_site")
 papers = json.loads(Path("papers.json").read_text())
 papers.sort(key=lambda p: date.fromisoformat(p["date"]), reverse=True)
 SITE.mkdir(exist_ok=True)
-shutil.copyfile("style.css", SITE / "style.css")
+css = Path("style.css").read_bytes()
+stylesheet = "style-" + hashlib.sha256(css).hexdigest()[:10] + ".css"
+(SITE / stylesheet).write_bytes(css)
 
 
 def document(title, description, content, slug="", metadata=""):
@@ -34,7 +37,7 @@ def document(title, description, content, slug="", metadata=""):
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="article">
 {metadata}
-<link rel="stylesheet" href="{prefix}style.css">
+<link rel="stylesheet" href="{prefix}{stylesheet}">
 </head>
 <body>
 <main>{content}</main>
@@ -64,7 +67,7 @@ def heading(title):
 
 
 readme_rows = []
-rows = []
+rows = {}
 urls = [URL]
 for p in papers:
     s, t, d = p['slug'], p['title'], date.fromisoformat(p['date'])
@@ -76,7 +79,7 @@ for p in papers:
     assert pdf.read_bytes().startswith(b'%PDF-')
     shutil.copyfile(pdf,directory/'paper.pdf')
     stamp = f'<time datetime="{d}">{d:%d %b %Y}</time>'
-    rows.append(f'''<li><h3><a href="{s}/">{heading(t)}</a></h3>
+    rows.setdefault(d.year, []).append(f'''<li><h3><a href="{s}/">{heading(t)}</a></h3>
 <p class="meta">{esc(p['area'])} · {stamp}</p>
 {linkset(p,s+'/')}</li>''')
     materials = [f"[PDF]({pdf})"]
@@ -125,11 +128,12 @@ The Hexagon record describes the use of AI and the extent of human verification.
 <details><summary>Cite this paper</summary><pre>{esc(bib)}</pre></details></section>'''
     (directory/'index.html').write_text(document(t,p['summary'],content,s,tags))
 
-intro = f'''<h1>Ruiyang Chen</h1>
-<p>Shanghai Jiao Tong University</p>
+groups = ''.join(f'<section><h2>{year}</h2><ul>{"".join(items)}</ul></section>'
+                 for year, items in rows.items())
+intro = f'''<p class="profile">Ruiyang Chen · Shanghai Jiao Tong University</p>
 <p class="profile"><a href="https://crykkkk.com/">Blog</a> · <a href="{REPO}">GitHub</a> · <a href="{ORCID}">ORCID</a></p>
-<h2 id="papers">Preprints</h2>
-<ul>{''.join(rows)}</ul>'''
+<h1 id="papers">Preprints</h1>
+{groups}'''
 (SITE/'index.html').write_text(document('Preprints', 'Research preprints and Lean formalizations in coding theory, combinatorial optimization and probability by Ruiyang Chen.',intro))
 (SITE/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')

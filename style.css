@@ -9,18 +9,18 @@ body {
 a { color: #16478c; text-decoration: none }
 a:hover, a:focus-visible { text-decoration: underline }
 h1, h2, h3 { line-height: 1.28 }
-h1 { font-size: 1.8em; margin: 0 0 .25em }
-h2 { font-size: 1.35em; margin: 1.35em 0 .7em }
+h1 { font-size: 1.35em; margin: 1.35em 0 .75em }
+h2 { font-size: 1.08em; margin: 1.25em 0 .85em }
 h3 { font-size: 1.04em; margin: 0 }
 p { margin: 0 }
 .profile { margin-top: .2em }
 ul { padding-left: 1.2em; margin: 0 }
-li { padding-left: .15em; margin-bottom: 1.2em; break-inside: avoid }
+li { padding-left: .15em; margin-bottom: 1.55em; break-inside: avoid }
 .meta, .links { font-size: .93em }
 .meta { color: #555; margin: .13em 0 }
 .links a { white-space: nowrap; margin-right: .35em }
 .pair { white-space: nowrap }
-.detail h1 { font-size: 1.6em; margin: 1em 0 .4em }
+.detail h1 { font-size: 1.42em; margin: 1em 0 .4em }
 .detail h2 { font-size: 1.22em; margin: 1.25em 0 .3em }
 .detail p { line-height: 1.55 }
 .detail .links { margin-top: .45em }
@@ -30,5 +30,5 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85em }
 @media (max-width: 600px) {
   body { margin: 1.45em auto; font-size: 16px }
   .links { line-height: 1.75 }
-  h1 { font-size: 1.65em }
+
 }
