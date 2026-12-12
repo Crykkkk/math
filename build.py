@@ -45,23 +45,35 @@ def document(title, description, content, slug="", metadata=""):
 </body></html>'''
 
 
+def lean_path(p):
+    local = Path('preprints') / p['slug'] / 'lean'
+    return local if local.is_dir() else Path('lean')
+
+
 def linkset(p, prefix):
     links = [(prefix+'paper.pdf','PDF'), (prefix+'cite.bib','BibTeX')]
     if (Path('preprints')/p['slug']/'source').is_dir():
         links.append((REPO+'/tree/main/preprints/'+p['slug']+'/source','TeX'))
     if p.get('lean'):
-        links.append((REPO+'/tree/main/lean','Lean (partial)'))
+        links.append((f'{REPO}/tree/main/{lean_path(p)}','Lean (partial)'))
+    if (Path('preprints')/p['slug']/'review').is_dir():
+        links.append((REPO+'/tree/main/preprints/'+p['slug']+'/review','Checks'))
     if p.get('hexagon'):
         links.append(('https://hexagonmath.org/'+p['hexagon'],'Hexagon'))
     return '<div class="links">' + ''.join(f'<a href="{href}">[{name}]</a> ' for href,name in links) + '</div>'
 
 
-with ZipFile(SITE / "lean.zip", "w", ZIP_DEFLATED) as archive:
-    names = ['lean-toolchain','lakefile.toml','lake-manifest.json','check.sh','audit.txt','README.md']
-    for f in sorted(Path("lean").glob("*.lean")) + [Path("lean")/n for n in names]:
-        entry = ZipInfo(f.as_posix())
-        entry.external_attr = (0o100755 if f.name == "check.sh" else 0o100644) << 16
-        archive.writestr(entry, f.read_bytes(), compress_type=ZIP_DEFLATED)
+def bundle(target, base, files):
+    with ZipFile(target, "w", ZIP_DEFLATED) as archive:
+        for f in files:
+            entry = ZipInfo(f.relative_to(base).as_posix())
+            entry.external_attr = (0o100755 if f.name == "check.sh" else 0o100644) << 16
+            archive.writestr(entry, f.read_bytes(), compress_type=ZIP_DEFLATED)
+
+
+names = ['lean-toolchain','lakefile.toml','lake-manifest.json','check.sh','audit.txt','README.md']
+bundle(SITE / 'lean.zip', Path('.'),
+       sorted(Path('lean').glob('*.lean')) + [Path('lean')/n for n in names])
 
 def heading(title):
     return esc(title).replace("Angel–Spinka", '<span class="pair">Angel–Spinka</span>')
@@ -87,7 +99,19 @@ for p in papers:
     if (pdf.parent / 'source').is_dir():
         materials.append(f"[TeX]({pdf.parent}/source)")
     if p.get("lean"):
-        materials.append("[Partial Lean proofs](lean)")
+        project = lean_path(p)
+        materials.append(f"[Partial Lean proofs]({project})")
+        download, label = '../lean.zip', 'Download Lean project'
+        if project.parent == pdf.parent:
+            download, label = 'materials.zip', 'Download paper, Lean and checks'
+            patterns = ['README.md', 'paper.pdf', 'source/*.tex', 'lean/*.lean',
+                        'lean/*/*.lean', 'lean/lean-toolchain', 'lean/lakefile.toml',
+                        'lean/lake-manifest.json', 'lean/check.sh', 'lean/README.md',
+                        'lean/verified.txt', 'review/*.py', 'review/*-output.txt']
+            files = [f for pattern in patterns for f in sorted(pdf.parent.glob(pattern))]
+            bundle(directory / download, pdf.parent, files)
+    if (pdf.parent / 'review').is_dir():
+        materials.append(f"[Checks]({pdf.parent}/review)")
     hx = p.get('hexagon')
     if hx:
         assert re.fullmatch(r'[0-9]{4}\.[0-9]+v[0-9]+', hx)
@@ -105,6 +129,7 @@ for p in papers:
 }}
 """
     (directory/'cite.bib').write_text(bib)
+    # Highwire Press tags belong to the individual abstract page.
     metadata = {
         'citation_title':t, 'citation_author':'Ruiyang Chen',
         'citation_publication_date':d.strftime('%Y/%m/%d'), 'citation_language':'en',
@@ -117,10 +142,11 @@ for p in papers:
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 The Hexagon record describes the use of AI and the extent of human verification.</p>'''
     elif p.get('lean'):
+        provenance = p.get('provenance', 'Under the contributor’s direction, OpenAI models developed the arguments, drafted the manuscript and carried out separate checks. The full asymptotic theorem has not been formalized. See the disclosure in the paper for details.')
         info = f'''<h2>What Lean checks</h2><p>{esc(p['lean'])}</p>
-<div class="links"><a href="../lean.zip">Download Lean project</a>
-<a href="{REPO}/tree/main/lean">Coverage by module</a></div>
-<h2>Provenance</h2><p>Under the contributor’s direction, OpenAI models developed the arguments, drafted the manuscript and carried out separate checks. The full asymptotic theorem has not been formalized. See the disclosure in the paper for details.</p>'''
+<div class="links"><a href="{download}">{label}</a>
+<a href="{REPO}/tree/main/{project}">Coverage by module</a></div>
+<h2>Provenance</h2><p>{esc(provenance)}</p>'''
     else:
         info = '<h2>Provenance</h2><p>' + esc(p['provenance']) + '</p>' if p.get('provenance') else ''
     paragraphs = ''.join('<p>' + esc(part) + '</p>' for part in p['abstract'].split('\n\n'))

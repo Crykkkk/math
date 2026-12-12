@@ -1,0 +1,40 @@
+Lean (version 4.26.0, arm64-apple-darwin24.6.0, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+✔ [2124/2139] Built RectangleBath.Spectral (13s)
+✔ [2125/2139] Built RectangleBath.Entropy (13s)
+✔ [2126/2139] Built RectangleBath.Fibers (4.1s)
+✔ [2127/2139] Built RectangleBath.Compression (5.0s)
+✔ [2128/2139] Built RectangleBath.Channel (4.0s)
+✔ [2129/2139] Built RectangleBath.Coalescence (3.7s)
+✔ [2130/2139] Built RectangleBath.Quantile (4.4s)
+✔ [2131/2139] Built RectangleBath.ThreeRows (4.7s)
+✔ [2132/2139] Built RectangleBath.Intervals (3.2s)
+✔ [2133/2139] Built RectangleBath.TwoRows (4.4s)
+✔ [2134/2139] Built RectangleBath.Boundary (5.2s)
+✔ [2135/2139] Built RectangleBath.Slices (3.2s)
+✔ [2136/2139] Built RectangleBath.ThreeTables (3.6s)
+✔ [2137/2139] Built RectangleBath.Local (7.6s)
+ℹ [2138/2139] Built RectangleBath (5.4s)
+info: RectangleBath.lean:16:0: 'RectangleBath.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RectangleBath.lean:17:0: 'RectangleBath.Three.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RectangleBath.lean:18:0: 'RectangleBath.charge_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RectangleBath.lean:19:0: 'RectangleBath.Cert.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RectangleBath.lean:20:0: 'RectangleBath.Spectral.schur_to_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RectangleBath.lean:21:0: 'RectangleBath.Spectral.caputo_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RectangleBath.lean:22:0: 'RectangleBath.Compression.large_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2139 jobs).
+RectangleBath.Boundary: 10 theorem declarations (including generated declarations)
+RectangleBath.Channel: 7 theorem declarations (including generated declarations)
+RectangleBath.Coalescence: 4 theorem declarations (including generated declarations)
+RectangleBath.Compression: 9 theorem declarations (including generated declarations)
+RectangleBath.Entropy: 33 theorem declarations (including generated declarations)
+RectangleBath.Fibers: 20 theorem declarations (including generated declarations)
+RectangleBath.Intervals: 14 theorem declarations (including generated declarations)
+RectangleBath.Local: 10 theorem declarations (including generated declarations)
+RectangleBath.Quantile: 5 theorem declarations (including generated declarations)
+RectangleBath.Slices: 19 theorem declarations (including generated declarations)
+RectangleBath.Spectral: 11 theorem declarations (including generated declarations)
+RectangleBath.ThreeRows: 11 theorem declarations (including generated declarations)
+RectangleBath.ThreeTables: 26 theorem declarations (including generated declarations)
+RectangleBath.TwoRows: 66 theorem declarations (including generated declarations)
+PASS. Checked 245 theorem declarations in 14 modules.
+Transitive axioms: [propext, Quot.sound, Classical.choice]

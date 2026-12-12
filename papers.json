@@ -1,5 +1,15 @@
 [
   {
+    "slug": "contingency",
+    "title": "Margin-independent mixing of the rectangle heat bath for contingency tables",
+    "date": "2026-12-12",
+    "area": "Markov chains and discrete probability",
+    "summary": "The rectangle heat bath mixes in polynomially many steps independently of the margins. For two or three rows the worst-case mixing time at fixed accuracy is Θ(n² log n).",
+    "abstract": "Fix the row and column sums of a nonnegative integer matrix. The rectangle heat bath chooses a 2 × 2 submatrix uniformly and resamples it uniformly given its exterior. From every initial table the mixing time is polynomial in the dimensions and the logarithm of the inverse error, uniformly over all margins. The same bound holds for uniform volume on real transportation polytopes, including starts at vertices.\n\nFor two or three rows and n columns, the worst-case mixing time at fixed accuracy is Θ(n² log n). This settles a conjecture of Dyer and Greenhill for two rows. For three rows we prove entropy factorization with an absolute constant by coupling pairs of bounded compositions. In general dimensions, allowing a variance remainder gives the sharp leading coefficient 2 − 2/min(m,n).\n\nThe proof transfers a variance bound on partially specified tables to local moves on complete tables. Two rounds in which every rectangle is visited suffice to produce a warm component of the law, with bounds independent of the margins.",
+    "lean": "The Lean companion proves the two-row entropy inequality on integer tables and reduces the three-row inequality to a local comparison for one unit transfer. It also covers selected spectral arguments. The general mixing theorem and the local coupling construction are proved in the paper.",
+    "provenance": "The author used OpenAI models to develop and review the proofs, draft the manuscript, run computational checks, and formalize selected arguments in Lean."
+  },
+  {
     "slug": "qubit",
     "title": "A sharp shadow-enumerator bound on the distance of qubit codes",
     "date": "2026-12-12",

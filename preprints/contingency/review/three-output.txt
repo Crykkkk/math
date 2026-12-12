@@ -1,0 +1,1 @@
+{'joint atoms': 796488, 'positive layers': 110250, 'channels': 25200, 'exceptional indices': 7716}

@@ -1,0 +1,11 @@
+name = "RectangleBath"
+version = "0.1.0"
+defaultTargets = ["RectangleBath"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "2df2f0150c275ad53cb3c90f7c98ec15a56a1a67"
+
+[[lean_lib]]
+name = "RectangleBath"

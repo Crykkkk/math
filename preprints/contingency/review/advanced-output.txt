@@ -1,0 +1,7 @@
+threshold masks 3 2 25
+threshold masks 3 3 265
+threshold masks 3 4 2161
+threshold masks 3 5 16081
+threshold masks 4 4 41503
+threshold masks 5 3 16081
+{'atoms': 4738, 'lift starts': 360385, 'max distance': 6, 'clique edges': 341172, 'B deletion needed': 42074, 'positive cuts': 13795, 'profiles': 419416, 'decompositions': 1500, 'proper blocks': 274}

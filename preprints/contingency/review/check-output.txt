@@ -1,0 +1,3 @@
+KPC checks: 6 > 5 forced crossings, 40^9 > 51^8.
+4209744 quantile subintervals, all neighboring sums, capacities 0 through 32.
+8112 tables pass the product version of the basis inequality.
