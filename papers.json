@@ -1,29 +1,29 @@
 [
   {
     "slug": "bag-containment",
-    "title": "Undecidability of bag containment and linear information inequalities",
+    "title": "Undecidability of bag query containment and unconditional linear information inequalities",
     "date": "2026-12-13",
     "area": "Database theory and information theory",
     "summary": "Containment of Boolean conjunctive queries is co-r.e.-complete under bag and bag-set semantics, even for connected α-acyclic queries over a fixed schema.",
-    "abstract": "Containment of two Boolean conjunctive queries is co-r.e.-complete under both bag and bag-set semantics. One reduction proves both results for connected, α-acyclic queries over a fixed finite schema. The main step proves co-r.e.-completeness of validity for a single unconditional linear information inequality. A finite list of entropy terms simulates a two-stack machine. At each step a sum of conditional entropies doubles up to a loss growing only linearly with time. Discounting the losses gives an inequality valid for every finite joint law if the machine runs forever. Halting gives a binary linear counterexample whose support witnesses failure of containment on a set database. Three fixed entropy forms suffice, with the input encoded in their coefficients. We also prove undecidability of comparing the homomorphism densities of two connected simple graphs and exhibit four fixed graphs whose density profile has nonsemialgebraic tropicalization.",
+    "abstract": "We prove that containment of Boolean conjunctive queries is co-r.e.-complete under both bag and bag-set semantics, answering a question of Chaudhuri and Vardi from 1993. The same reduction works for connected, α-acyclic queries over a fixed finite schema.\n\nThe central step proves co-r.e.-completeness of validity for a single unconditional linear information inequality, even with a fixed number of random variables. A finite list of entropy terms describes a two-stack machine. Along a run, a conditional-entropy potential doubles at each step up to a linearly growing error. Discounting these errors proves validity for nonhalting computations. Halting gives a finite binary linear counterexample.\n\nWe obtain undecidability for linear rank inequalities over every field, for comparing the homomorphism densities of two connected simple graphs and for improving a supplied index code. We also give four fixed graphs whose density profile has nonsemialgebraic tropicalization. The central entropy and query reductions have public Lean 4 proofs.",
     "lean": "The shared Lean project covers the reduction to entropy validity and both containment problems, including the fixed schema and fixed entropy forms. The four-graph construction, tropicalization argument and parts of the index coding results are proved in the manuscript.",
     "supplement": "entropy",
     "companion": "universal-images",
-    "provenance": "The author used OpenAI models in Codex throughout this work. Under the author's direction, the models developed mathematical constructions and proofs, searched the literature, drafted and revised the manuscript, and wrote and tested the Lean formalization.",
-    "version": "v1.1"
+    "provenance": "The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs.",
+    "version": "v1.2"
   },
   {
     "slug": "universal-images",
     "title": "Universal linear images of entropy and rank cones",
     "date": "2026-12-13",
     "area": "Information theory and computability",
-    "summary": "The closures of rational linear images of almost-entropic cones are exactly the closed conic hulls of computably enumerable sets of rational vectors.",
-    "abstract": "The closures of rational linear images of almost-entropic cones are exactly the closed conic hulls of computably enumerable sets of rational vectors. In each output dimension a fixed number of random variables suffices. For any prescribed enumeration, one integer matrix works simultaneously for entropy and for linear ranks over every field. Before closure its image can be made exactly the set of finite conic combinations of the enumerated vectors. The proof uses a finite family of local information inequalities to evaluate a tree of computations with a uniform error bound. As consequences, a fixed entropy cone defines the integers in the ordered real field, and closedness of its three-dimensional integer linear images is Π¹₁-complete. A compact section of a fixed cone realizes every effectively closed convex subset of the unit cube in a prescribed dimension by one supporting equation and a projection. On a face specified by functional dependencies and marginal independences, a single marginal can have a noncomputable maximum at unit joint entropy. We also characterize the sharp relaxation factors of these constraints under a promise of exact implication.",
+    "summary": "In each output dimension, integer linear images of a fixed almost-entropic cone realize the exact conic hull of every computably enumerable set of rational vectors.",
+    "abstract": "For every output dimension d, a fixed number of random variables suffices to realize the conic hull of any computably enumerable set of rational vectors as an exact integer linear image of the almost-entropic cone. The same matrix works for linear ranks over every field. Taking closures yields precisely the closed cones generated by computably enumerable rational sets.\n\nWe encode a tree of computations by local information inequalities and bound the error accumulated over all branches. For a fixed source cone, closedness of three-dimensional images is Π¹₁-complete. The first-order theory of the ordered additive group of the reals with one fixed cone predicate is interreducible with true second-order arithmetic under full semantics. A second construction represents effectively closed convex sets by projections of faces of a fixed compact section. Under functional dependencies and marginal independences, a single marginal entropy can have a noncomputable maximum at unit joint entropy. Public Lean 4 proofs cover the image and compact section theorems.",
     "lean": "The shared Lean project covers the local and vector constructions, closed and exact images, the compact section and the exact two-value theorem. It also proves normalization and penalty estimates under explicit hypotheses. The manuscript supplies the finite coordinate padding, the conversion of tuple constraints and the computability hypotheses for this application. The logical, complexity and sharp relaxation factor applications are proved in the manuscript.",
     "supplement": "entropy",
     "companion": "bag-containment",
-    "provenance": "The author used OpenAI models in Codex throughout this work. Under the author's direction, the models developed mathematical constructions and proofs, searched the literature, drafted and revised the manuscript, and wrote and tested the Lean formalization.",
-    "version": "v1.1"
+    "provenance": "The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs.",
+    "version": "v1.2"
   },
   {
     "slug": "contingency",

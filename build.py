@@ -111,7 +111,7 @@ for p in papers:
     version = p.get('version')
     if version:
         assert re.fullmatch(r'v[0-9]+\.[0-9]+', version)
-        snapshot = f'{REPO}/tree/{s}-{version}/preprints/{s}'
+        snapshot = f'{REPO}/releases/tag/{s}-{version}'
         stamp += f' · <a href="{snapshot}">{version}</a>'
     rows.setdefault(d.year, []).append(f'''<li><h3><a href="{s}/">{heading(t)}</a></h3>
 <p class="meta">{esc(p['area'])} · {stamp}</p>
