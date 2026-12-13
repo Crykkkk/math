@@ -58,8 +58,8 @@ def linkset(p, prefix):
         links.append((REPO+'/tree/main/preprints/'+p['slug']+'/source','TeX'))
     if p.get('lean'):
         links.append((f'{REPO}/tree/main/{lean_path(p)}','Lean (partial)'))
-    if (Path('preprints')/p['slug']/'review').is_dir():
-        links.append((REPO+'/tree/main/preprints/'+p['slug']+'/review','Checks'))
+    if (Path('preprints')/p['slug']/'scripts').is_dir():
+        links.append((REPO+'/tree/main/preprints/'+p['slug']+'/scripts','Checks'))
     if p.get('hexagon'):
         links.append(('https://hexagonmath.org/'+p['hexagon'],'Hexagon'))
     return '<div class="links">' + ''.join(f'<a href="{href}">[{name}]</a> ' for href,name in links) + '</div>'
@@ -130,14 +130,14 @@ for p in papers:
             label = 'Download shared Lean project'
         elif project.parent == pdf.parent:
             download, label = 'materials.zip', 'Download paper, Lean and checks'
-            patterns = ['README.md', 'paper.pdf', 'source/*.tex', 'lean/*.lean',
+            patterns = ['README.md', 'REPRODUCIBILITY.md', 'paper.pdf', 'source/*.tex', 'lean/*.lean',
                         'lean/*/*.lean', 'lean/lean-toolchain', 'lean/lakefile.toml',
                         'lean/lake-manifest.json', 'lean/check.sh', 'lean/README.md',
-                        'lean/verified.txt', 'review/*.py', 'review/*-output.txt']
+                        'lean/verified.txt', 'scripts/*.py', 'scripts/*-output.txt']
             files = [f for pattern in patterns for f in sorted(pdf.parent.glob(pattern))]
             bundle(directory / download, pdf.parent, files)
-    if (pdf.parent / 'review').is_dir():
-        materials.append(f"[Checks]({pdf.parent}/review)")
+    if (pdf.parent / 'scripts').is_dir():
+        materials.append(f"[Checks]({pdf.parent}/scripts)")
     hx = p.get('hexagon')
     if hx:
         assert re.fullmatch(r'[0-9]{4}\.[0-9]+v[0-9]+', hx)

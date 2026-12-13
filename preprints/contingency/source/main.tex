@@ -1,12 +1,24 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.08in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,enumitem,xcolor}
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz,booktabs,tabularx}
+\newcommand{\artifacts}{https://github.com/Crykkkk/math/tree/20694a2be2fe9ed44328d85e490151cd883850c9/preprints/contingency}
+\newcommand{\proofsrc}{https://github.com/Crykkkk/math/blob/20694a2be2fe9ed44328d85e490151cd883850c9/preprints/contingency}
+\newcommand{\entry}[1]{\texttt{#1}}
+\usepackage[margin=27.5mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
 \definecolor{ink}{HTML}{17465C}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
   pdftitle={Margin-independent mixing of the rectangle heat bath for contingency tables},
   pdfauthor={Ruiyang Chen},pdfsubject={Markov chains and discrete probability},
   pdfkeywords={contingency tables, heat bath, mixing time, entropy factorization, spectral gap}]{hyperref}
+\urlstyle{same}
 \pagestyle{plain}
+\tikzset{diagram/.style={font=\small,line width=.55pt,line cap=round,line join=round},
+  active/.style={draw=ink,line width=1pt},missing/.style={dashed,draw=black!65},
+  vertex/.style={circle,fill=ink,inner sep=1.8pt}}
 \widowpenalty=8000\clubpenalty=8000
 \newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
@@ -26,14 +38,14 @@ rectangle heat bath for contingency tables\par}
 \vspace{10pt}
 {\large\href{https://orcid.org/0009-0005-2936-1832}{Ruiyang Chen}\par}
 \vspace{4pt}
-{\small 12 December 2026\par}
+{\small 14 December 2026\par}
 \end{center}
 \begin{abstract}
-Fix the row and column sums of a nonnegative integer matrix. The rectangle heat bath chooses a $2\times2$ submatrix uniformly and resamples it uniformly given its exterior. From every initial table the mixing time is polynomial in the dimensions and the logarithm of the inverse error, uniformly over all margins. The same bound holds for uniform volume on real transportation polytopes, including starts at vertices.
+Fix the margins of a nonnegative integer matrix. The rectangle heat bath chooses a $2\times2$ submatrix uniformly and resamples it uniformly given its exterior. From every initial table the mixing time is polynomial in the dimensions and the logarithm of the inverse error, uniformly over all margins. The bound also holds for real transportation polytopes with uniform volume, even from vertices.
 
-For two or three rows and $n$ columns, the worst-case mixing time at fixed accuracy is $\Theta(n^2\log n)$. This settles a conjecture of Dyer and Greenhill for two rows. For three rows we prove entropy factorization with an absolute constant by coupling pairs of bounded compositions. In general dimensions, allowing a variance remainder gives the sharp leading coefficient $2-2/\min(m,n)$.
+For two or three rows and $n$ columns, the worst-case mixing time at fixed accuracy is $\Theta(n^2\log n)$. The two-row bound settles the worst-case mixing-time conjecture of Dyer and Greenhill. For three rows we prove entropy factorization with an absolute constant by coupling pairs of bounded compositions. In general dimensions, allowing a variance remainder gives the sharp leading coefficient $2-2/\min(m,n)$.
 
-The proof transfers a variance bound on partially specified tables to local moves on complete tables. Two rounds in which every rectangle is visited suffice to produce a warm component of the law, with bounds independent of the margins.
+For the integer spectral gap we lift moves on partially specified tables to rectangle switches. Two rounds of rectangle coverage yield a warm component uniformly over the margins. The two-row entropy inequality and a conditional three-row reduction are formalized in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -56,11 +68,11 @@ For all such margins, from every initial table, and for $0<\ep<1$,
 Here $\mix$ uses total variation distance to $\pi$. The same bounds hold for the real rectangle heat bath with arbitrary nonnegative real margins, using uniform relative volume on the transportation polytope and uniform length on each feasible segment.
 \end{thm}
 
-For either state space the gap $\gamma$ controls mixing from a point via
+The explicit mixing bound uses the two rounds of Section~\ref{warm} and $L^2$ decay, with the real case obtained by a limit. A second estimate combines the two rounds with the entropy contraction in Theorem~\ref{entropy}. It has an absolute constant $C$ and can exploit any improvement in the spectral bound. For either state space the gap $\gamma$ controls mixing from a point via
 \begin{equation}\label{transfer}
  \mix(\ep)\le C\left(b+\frac{d\log d}{\gamma}\right)\big(\log d+\log(1/\ep)\big).
 \end{equation}
-For every fixed $\eta>0$, Section~\ref{gapsection} gives $\gamma^{-1}=O_\eta(d^{24+\eta})$ on integer tables. For real tables \eqref{transfer} yields $O(d^9\log d\,(\log d+\log(1/\ep)))$ using a continuous gap estimate, as detailed in Section~\ref{apps}. For two and three rows we have much sharper bounds independent of the general spectral argument.
+For every fixed $\eta>0$, Section~\ref{gapsection} gives $\gamma^{-1}=O_\eta(d^{24+\eta})$ on integer tables. For real tables \eqref{transfer} yields $O(d^9\log d\,(\log d+\log(1/\ep)))$ using $\gamma^{-1}=O(d^8)$, as detailed in Section~\ref{apps}. For two and three rows we have much sharper bounds independent of the general spectral argument.
 \begin{thm}[Narrow tables]\label{narrowintro}
 For $m\in\{2,3\}$ and $n\ge3$, on both state spaces, the worst case over all margins satisfies
 \[
@@ -84,16 +96,25 @@ $1-1/[C(b+d\log d/\gamma)]$ in one step.
 Entropy contraction follows by convexity. Section~\ref{sharpkl} gives the exact limiting worst-case contraction at high entropy. For two rows the variance term can be dropped, and for three rows it can be dropped after increasing the leading coefficient to an absolute constant. These bounds give Theorem~\ref{narrowintro} via the warm-up argument. For densities of finite entropy, $D_R(f)=\Ent_\pi f-\Ent_\pi(P_R f)$. The bound on point starts in Theorem~\ref{main} requires a separate argument, since a point can have arbitrarily large or infinite relative entropy.
 
 \subsection{Relation to previous work}
-Dyer and Greenhill \cite{DG} proved rapid mixing for two rows. Cryan, Dyer, Goldberg, Jerrum and Martin \cite{CD} treated any fixed number of rows, with a polynomial depending on that number. Dittmer \cite[Remark 5.2.11]{Dit} discussed polynomial mixing for all margins of the hit-and-run version of the Diaconis--Gangolli walk. Theorem~\ref{main} gives this conclusion for the rectangle directions. Both dimensions vary and even the logarithm of the total disappears. The stronger quantitative prediction arising from Destainville's multi-decomposition conjecture \cite[Section 5]{Des} remains open in this work. Our two-row result gives the order conjectured at the end of \cite[Section 5]{DG}. Appendix~\ref{exacttest} also gives the sharp spectral constant in a restricted three-row regime. The recent binary result of Fu, Qin and Wang \cite{FQW} concerns a different state space. Their introduction raises the integer swap problem as a next target. For real tables Smith \cite[Theorem 2]{Smith} obtained a much sharper estimate for a particular family with two columns. Stanley and Windisch \cite{SW} studied heat baths along general Markov bases in fixed dimension.
+Dyer and Greenhill \cite{DG} proved rapid mixing for two rows. Cryan, Dyer, Goldberg, Jerrum and Martin \cite{CD} treated any fixed number of rows, with a polynomial depending on that number. Dittmer \cite[Remark 5.2.11]{Dit} discussed polynomial mixing for all margins of the hit-and-run version of the Diaconis--Gangolli walk. Theorem~\ref{main} gives this conclusion for the rectangle directions. Both dimensions vary and even the logarithm of the total disappears. The stronger quantitative prediction arising from Destainville's multi-decomposition conjecture \cite[Section 5]{Des} remains open in this work. For two rows, Theorem~\ref{narrowintro} settles the worst-case order conjectured at the end of \cite[Section 5]{DG}. Appendix~\ref{exacttest} also gives the sharp spectral constant in a restricted three-row regime. The recent binary result of Fu, Qin and Wang \cite{FQW} concerns a different state space. Their introduction raises the integer swap problem as a next target. For real tables Smith \cite[Theorem 2]{Smith} obtained a much sharper estimate for a particular family with two columns. Stanley and Windisch \cite{SW} studied heat baths along general Markov bases in fixed dimension.
 
-OpenAI \cite{O} gave exact sampling in expected polynomial bit complexity for arbitrary margins. Their algorithm works with an auxiliary graph carrying defects and uses a separate dense completion procedure. We use their conditional transport argument on small entries. EcoDataLab \cite{Eco} developed sharper bounds for this auxiliary graph, including a version allowing zero padding. We give the precise input we need and a proof in Appendix~\ref{external}. We make no claim of priority for general polynomial-time sampling. Our object is the original local dynamics, with no defect states, padding or completion oracle in a step. We also derive a bound for the unit walk of Diaconis and Gangolli \cite{DGang} in Section~\ref{apps}. Entry caps, structural zeros and factorial weights are outside our hypotheses.
+OpenAI \cite{O} gave exact sampling in expected polynomial bit complexity for arbitrary margins. Their algorithm works with an auxiliary graph carrying defects and uses a separate dense completion procedure. Our auxiliary graph uses their conditional transport argument on small entries. EcoDataLab \cite{Eco} developed sharper bounds for this auxiliary graph, including a version allowing zero padding. We give the precise input we need and a proof in Appendix~\ref{external}. We make no claim of priority for general polynomial-time sampling. Our object is the original local dynamics, with no defect states, padding or completion oracle in a step. Entry caps, structural zeros and factorial weights are outside our hypotheses.
 
 \subsection{Proof outline}
-Sections~\ref{dense}--\ref{gapsection} prove the integer spectral bound. We first compare dense tables to a convex body in rescaled coordinates. For general margins we expose entries on small rows and columns. An edge of the resulting auxiliary graph can be represented by at most three rectangle switches on complete tables. The comparison still leaves a within-group variance. Asymmetric cutoffs ensure that only one side can have small residual margins, except in a bounded block. We disperse squared mass from those exceptional groups until the remaining variance can be absorbed.
+\paragraph{Where the auxiliary graph enters.}
+Only the general integer gap argument uses the auxiliary variance estimate of Lemma~\ref{aux}. Appendix~\ref{external} proves the form needed here, with no padding and with different row and column cutoffs, using the transport of \cite{O} and the localized spectral estimates of \cite{Eco}. The explicit real bound in Theorem~\ref{main} inherits this argument by passage to the limit. The comparison for unit increments also requires a gap bound to give a numerical rate.
 
-Section~\ref{warm} turns a gap into a bound from a point by covering the rectangles twice. On an event of high probability the first round creates long fibers at the relevant scales. The second supplies linearly independent directions for counting paths to each endpoint. The two- and three-row bounds use this argument directly, bypassing the general spectral comparison. The new ingredient for three rows is Lemma~\ref{channel}, which controls a product average after a single unit transfer.
+The auxiliary graph is absent from the proofs of Theorem~\ref{narrowintro} and the sharp factorization in Theorem~\ref{entropy}. The two-round construction, the high-entropy limit, the transfer to real tables and the finite test in Appendix~\ref{exacttest} are independent of Lemma~\ref{aux} as well. In particular, the continuous gap estimate of Section~\ref{apps} gives a separate route from an arbitrary real starting point to a mixing bound.
 
-Section~\ref{entsec} proves the sharp entropy estimate by counting independent rectangle directions at each scale. Combined with the two rounds, it gives \eqref{transfer}. Section~\ref{apps} passes to real tables and compares the unit walk. Appendix~\ref{external} proves the auxiliary estimate. The finite spectral test in Appendix~\ref{exacttest} is independent of all main theorems.
+\paragraph{From profiles to rectangle moves.}
+Three steps connect the auxiliary estimate to the original chain. Lemma~\ref{thick} smooths the table function in rescaled coordinates and moves mass away from the boundary in the dense case. Proposition~\ref{comparison} lifts an auxiliary edge to at most three rectangle switches with controlled congestion. The lift leaves a within-group variance. Asymmetric cutoffs and the dispersion estimate of Lemma~\ref{disp} control this variance without a recursion through successively narrower tables.
+
+Section~\ref{warm} turns a gap into a bound from a point by covering the rectangles twice. On the retained paths the first round creates long fibers at the relevant scales. The second supplies linearly independent directions for counting paths to each endpoint. The two- and three-row bounds use this argument directly, bypassing the general spectral comparison. The new ingredient for three rows is Lemma~\ref{channel}, which controls a product average after a single unit transfer.
+
+Section~\ref{entsec} proves the sharp entropy estimate by counting independent rectangle directions at each scale. Combined with the two rounds, it gives \eqref{transfer}. Section~\ref{apps} passes to real tables and compares the unit walk of Diaconis and Gangolli \cite{DGang} by a path inequality on each fiber. We also give a counterexample to the path count in \cite[Lemma 9]{KPC}.
+
+\paragraph{Verification.}
+The Lean~4 proofs and the two integer checks for Proposition~\ref{finitegap} are available at \url{https://github.com/Crykkkk/math} in \href{\artifacts}{\entry{preprints/contingency}} at commit \href{\artifacts}{\entry{20694a2be2fe9ed44328d85e490151cd883850c9}}. Appendix~\ref{artifacts} gives the entry points, assumptions and reproduction commands.
 
 \section{Energy and the dense case}\label{dense}
 Use counting measure throughout the spectral proof. Set
@@ -111,35 +132,42 @@ At a step $X\to Y$ insert the common fiber mean $P_R f(X)=P_R f(Y)$. Each endpoi
 \end{proof}
 
 \begin{lem}[Dense tables]\label{thick}
-If every margin is at least $L=1024d^3$, then $V(f)\le 2^{18}d^7\dd(f)$.
+If every margin is at least $L_0=1024d^3$, then $V(f)\le 2^{18}d^7\dd(f)$.
 \end{lem}
 \begin{proof}
-Use $s_{ij}=\min(r_i,c_j)$, $\delta=1/(64d^2)$, $w=\delta/(4d)$ and call $X$ deep if $X_{ij}\ge2\delta s_{ij}$ everywhere. Write $D=\dd(f)$. We first bound the squared deviations on deep tables, then bring the boundary into the estimate.
+Use $s_{ij}=\min(r_i,c_j)$, $\delta=1/(64d^2)$, $w=\delta/(4d)$ and call $X$ deep if $X_{ij}\ge2\delta s_{ij}$ everywhere. We first bound the squared deviations on deep tables, then bring the boundary into the estimate.
 
 \emph{Rounding and smoothing.}
-Place a largest row and column last. Use the $h=(m-1)(n-1)$ free entries scaled to $X_{ij}/s_{ij}$ as coordinates. In this scaling, used in \cite[Section 5.1]{O} following \cite{DKM}, each remaining entry in its own scale has affine coefficients of magnitude at most one. Its scale dominates that of every contributing free entry. Write $K\subseteq[0,1]^h$ for the real tables with all normalized entries at least $\delta$. To see that it has interior, place $2\delta s_{ij}$ in each cell and fill the residual margins proportionally by an outer product.
+Place a largest row and column last. Use the $h=(m-1)(n-1)$ free entries scaled to $X_{ij}/s_{ij}$ as coordinates. In this scaling, used in \cite[Section 5.1]{O} following \cite{DKM}, each remaining entry in its own scale has affine coefficients of magnitude at most one. Its scale dominates that of every contributing free entry. Write ${\mathcal{K}}\subseteq[0,1]^h$ for the real tables with all normalized entries at least $\delta$. To see that it has interior, place $2\delta s_{ij}$ in each cell and fill the residual margins proportionally by an outer product.
 
-Round each free cell down in original units and restore the margins. This changes all normalized entries by at most $d/L\le\delta/16$. Each deep table has its full half-open box of volume $v=\prod_{\rm free}s_{ij}^{-1}$ inside $K$. Every point of $K+[-w,w]^h$ rounds to a feasible table since the perturbation costs at most $hw\le\delta/4$. Define $G$ there by taking $f$ of the rounded table. Smooth by independent offsets $Z_j$ of density $w^{-1}\cos^2(\pi z/(2w))$ on $[-w,w]$, indexed by free cells. Write $F(x)=\E G(x+Z)$.
+Round each free cell down in original units and restore the margins. This changes all normalized entries by at most $d/L_0\le\delta/16$. Each deep table has its full half-open box of volume $v=\prod_{\rm free}s_{ij}^{-1}$ inside ${\mathcal{K}}$. Every point of ${\mathcal{K}}+[-w,w]^h$ rounds to a feasible table since the perturbation costs at most $hw\le\delta/4$. Define $G$ there by taking $f$ of the rounded table. Smooth by independent offsets $Z_j$ of density $w^{-1}\cos^2(\pi z/(2w))$ on $[-w,w]$, indexed by free cells. Write $F(x)=\E G(x+Z)$.
 
-For a free coordinate $j$ let $R_j$ be its rectangle using the final row and column. Changing only that coordinate before rounding keeps the result on one $R_j$-fiber. For every fixed offset in the box, the integral over $K$ of the squared difference from the rounded table's $R_j$-fiber mean is at most $v\sum_X(f(X)-P_{R_j}f(X))^2$, by translation and the box volumes. Telescope one offset at a time and insert the common fiber mean at each step. Jensen and Cauchy--Schwarz give
+For a free coordinate $j$ let $R_j$ be its rectangle using the final row and column. Changing only that coordinate before rounding keeps the result on one $R_j$-fiber. For every fixed offset in the box, the integral over ${\mathcal{K}}$ of the squared difference from the rounded table's $R_j$-fiber mean is at most $v\sum_X(f(X)-P_{R_j}f(X))^2$, by translation and the box volumes. Telescope one offset at a time and insert the common fiber mean at each step. Jensen and Cauchy--Schwarz give
 \[
- \int_K(G-F)^2\le4hvD.
+ \int_{\mathcal{K}}(G-F)^2\le4hv\dd(f).
 \]
 For the derivative of $F$ in coordinate $j$, differentiate the translated density, whose logarithmic derivative has second moment $\pi^2/w^2$. We can subtract the same fiber mean inside the derivative integral. With the other offsets fixed, this mean is constant as $Z_j$ varies and the density vanishes at the endpoints. Cauchy--Schwarz and the translated box bound give
 \[
- \int_K|\nabla F|^2\le(\pi^2/w^2)vD.
+ \int_{\mathcal{K}}|\nabla F|^2\le(\pi^2/w^2)v\dd(f).
 \]
-The convolution can be taken after extending $G$ by zero outside the neighborhood. With $a$ the mean of $F$ on $K$, the convex diameter inequality of Payne and Weinberger \cite{PW} and $\operatorname{diam}(K)\le\sqrt h$ give
+The convolution can be taken after extending $G$ by zero outside the neighborhood. With $a$ the mean of $F$ on ${\mathcal{K}}$, the convex diameter inequality of Payne and Weinberger \cite{PW} and $\operatorname{diam}({\mathcal{K}})\le\sqrt h$ give
 \[
- \sum_{X\ {\rm deep}}(f(X)-a)^2\le v^{-1}\int_K(G-a)^2\le (8h+2h/w^2)D .
+ \sum_{X\ {\rm deep}}(f(X)-a)^2\le v^{-1}\int_{\mathcal{K}}(G-a)^2\le (8h+2h/w^2)\dd(f) .
 \]
 
 \emph{Moving away from the boundary.}
-At every nondeep table choose a violating cell $(i,j)$ deterministically and put $s=s_{ij}$. Choose uniformly among all triples consisting of another column in its row, another row in its column, and a positive integer amount at most both donor entries. Subtract that amount at both donors and add it at the crossed cells. This is a variant of the donor argument in \cite[Lemma 2.2]{O}. There are at least $s/2$ choices, since $\sum_{u,v}\min(a_u,b_v)\ge\min(\sum_u a_u,\sum_v b_v)$ for nonnegative lists. For a fixed target and donor pair the output and the old target value recover the input. There are at most $3\delta s$ old values, at most $d$ targets and at most $d$ donor pairs per target. Thus unit starting masses give incoming mass at most $6d^2\delta<1/8$ per table. For the random endpoint $Y$ use
+At every nondeep table choose a violating cell $(i,j)$ deterministically and put $s=s_{ij}$. Choose uniformly among all triples consisting of another column in its row, another row in its column, and a positive integer amount at most both donor entries. Subtract that amount at both donors and add it at the crossed cells. This is a variant of the donor argument in \cite[Lemma 2.2]{O}. There are at least $s/2$ choices, since each list of donors has total at least $s-X_{ij}>s/2$. In fact for nonnegative lists and any cap $M>0$,
+\begin{equation*}
+ \sum_{u,v}\min(a_u,b_v,M)\ \ge\
+ \min\left(\sum_u a_u,\sum_v b_v,M\right).
+\end{equation*}
+To see this, use $\sum_i\min(x_i,c)\ge\min(\sum_i x_i,c)$ first over $v$ and then over $u$. The one-list inequality holds by retaining one term if it reaches $c$, and by summing all terms otherwise. Here the cap can be omitted.
+
+For a fixed target and donor pair the output and the old target value recover the input. There are at most $3\delta s$ old values, at most $d$ targets and at most $d$ donor pairs per target. Thus unit starting masses give incoming mass at most $6d^2\delta<1/8$ per table. For the random endpoint $Y$ use
 \[
  (f(X)-a)^2\le2(f(X)-f(Y))^2+2(f(Y)-a)^2.
 \]
-By Lemma~\ref{path}, the nondeep contribution is at most $8D+\tfrac14\sum_X(f(X)-a)^2$. Absorption and $w^{-1}=256d^3$ prove the lemma.
+By Lemma~\ref{path}, the nondeep contribution is at most $8\dd(f)+\tfrac14\sum_X(f(X)-a)^2$. Absorption and $w^{-1}=256d^3$ prove the lemma.
 \end{proof}
 
 
@@ -181,8 +209,8 @@ For every choice of the large lines as above,
 \begin{proof}
 Use $H_X=h_{\rho(X)}$ in Lemma~\ref{aux}, with left side $V-W$. For a joined pair fix its display, a pivot $s=(i,j)$ and two distinct removal coordinates. Write $a$ for the displayed row readings. For removal at $t=(k,l)$ put $\theta=1$ for an $x$ removal and $\theta=0$ for a removal in $U\one-q$. The repaired specification is
 \[
- z=a-e_s+D(t,\theta),\qquad
- D(t,\theta)=\one_{\{(i,l)\in S\}}e_{il}-\theta e_t .
+ z=a-e_s+\delta(t,\theta),\qquad
+ \delta(t,\theta)=\one_{\{(i,l)\in S\}}e_{il}-\theta e_t .
 \]
 This includes $t=s$ and follows by direct substitution. Thus the change $z'-z$ is fixed by the pivot and the ordered removal labels, and $\alpha_0=\|z'-z\|_1\le4$.
 
@@ -190,10 +218,10 @@ Orient the edge so that the total change $\Delta$ on $B$ is nonnegative. Let $u,
 \[
  \|u\|_1+\|v\|_1+|\Delta|\le\alpha_0,
 \]
-since the two norms are bounded by the absolute changes in the two strips of $S$, and the change in total on $B$ equals that on the small-row/small-column block. Moreover one can meet the new margins by deleting at most one unit from any given completion and then adding units. Here are the details. For a label with small column $l$, the contribution of $D$ to the large row sums on $S$ is
-$\one_{\{i\ {\rm large}\}}e_i-\theta\one_{\{k\ {\rm large}\}}e_k$, and its contribution to large column sums is zero. For large $l$, the row contribution is zero and the column contribution is $(\one_{\{i\ {\rm small}\}}-\theta)e_l$. In each case the difference of two labels has at most one unit of each sign on each side, since the pivot row is fixed. If both labels have small columns only rows can change. If both have large columns only columns can change. In the mixed case the column change is supported at a single index, hence has no excess to remove as $\Delta\ge0$. This proves the deletion claim. Delete from a surplus line if necessary and fill all deficits greedily on the complete block. For an empty block there is no change to make.
+since the two norms are bounded by the absolute changes in the two strips of $S$, and the change in total on $B$ equals that on the small-row/small-column block. Moreover one can meet the new margins by deleting at most one unit from any given completion and then adding units. Here are the details. For a label with small column $l$, the contribution of $\delta$ to the large row sums on $S$ is
+$\one_{\{i\ {\rm large}\}}e_i-\theta\one_{\{k\ {\rm large}\}}e_k$, and its contribution to large column sums is zero. For large $l$, the row contribution is zero and the column contribution is $(\one_{\{i\ {\rm small}\}}-\theta)e_l$. In each case the difference of two labels has at most one unit of each sign on each side, since the pivot row is fixed. If both labels have small columns only rows can change. If both have large columns only columns can change. In the mixed case the column change is supported at a single index, hence has no excess to remove as $\Delta\ge0$. Thus at most one line is in surplus, by at most one unit. Its current sum exceeds a nonnegative target sum, so we can delete a unit at any positive entry on that line. We never need a particular intersection to be positive. All remaining deficits are nonnegative and have equal total on both sides. Pair row and column deficits greedily on the complete block. These additions preserve nonnegativity. An empty block requires no change.
 
-If $k_0$ units were deleted, the cost in $\ell^1$ on $B$ is at most $2k_0+\Delta\le\|u\|_1+\|v\|_1-\Delta\le\alpha_0$. Indeed the deletion count is at most the total initial row and column excess. The full displacement costs at most eight. Split its signed discrepancies into simple alternating cycles by orienting the bipartite edges by sign and decomposing the resulting circulation. A cycle with $p$ decrements requires $p-1$ switches. Label the decrements $(i_j,c_j)$ and increments $(i_{j+1},c_j)$ cyclically. For $j=2,\ldots,p$ subtract at $(i_1,c_{j-1})$ and $(i_j,c_j)$ and add at the crossed positions. After the first step the first donor was just increased, and the other decrements are available by conformity. With at most four decrements overall the lift costs at most three switches. Given the deleted cell, the deficits depend only on $z^\prime-z$ and that cell. Use a fixed rule on those deficits for the additions and a fixed rule on the resulting displacement for the cycle decomposition and switches. Append holds to length three.
+If $\nu_0$ units were deleted, the cost in $\ell^1$ on $B$ is at most $2\nu_0+\Delta\le\|u\|_1+\|v\|_1-\Delta\le\alpha_0$. Indeed the deletion count is at most the total initial row and column excess. The full displacement costs at most eight. Split its signed discrepancies into simple alternating cycles by orienting the bipartite edges by sign and decomposing the resulting circulation. A cycle with $p$ decrements requires $p-1$ switches. Label the decrements $(i_j,c_j)$ and increments $(i_{j+1},c_j)$ cyclically. For $j=2,\ldots,p$ subtract at $(i_1,c_{j-1})$ and $(i_j,c_j)$ and add at the crossed positions. After the first step the first donor was just increased, and the other decrements are available by conformity. With at most four decrements overall the lift costs at most three switches. Given the deleted cell, the deficits depend only on $z^\prime-z$ and that cell. Use a fixed rule on those deficits for the additions and a fixed rule on the resulting displacement for the cycle decomposition and switches. Append holds to length three.
 
 For each edge spread $\min(w_X,w_Y)$ equally over all starts in $\Om_z$, at most one per start. Encode the pivot, the two ordered removals, and the deleted cell or a null symbol. There are at most $d(2d)^2d=4d^4$ codes. At any given time the code fixes the full list of increments, so the intermediate table recovers the start. Its specification and the first removal give the display by the formula for $z$, hence recover the edge. The maximum mass at each time is therefore at most $4d^4$. Inserting both endpoint values between the group means on each edge and using Lemma~\ref{path} gives
 \[
@@ -207,7 +235,7 @@ Together with the auxiliary bound this proves the proposition.
 Two different cutoffs let us avoid recursing on narrower and narrower tables. We first give a uniform estimate in bounded dimensions. We give an explicit bound for blocks with at most four rows and four columns.
 
 \begin{lem}\label{narrow}
-If both dimensions are at most four, then $V\le2^{55}\dd$. More generally if both are less than a fixed $s$, the same conclusion holds with a constant depending only on $s$.
+If both dimensions are at most four, then $V\le2^{55}\dd$. More generally if both are less than a fixed $s_0$, the same conclusion holds with a constant depending only on $s_0$.
 \end{lem}
 \begin{proof}
 For any ordered pair $X,Y$, orient the entries of $Y-X$ by sign on the bipartite graph, breaking zero ties deterministically. The magnitudes form a nonnegative circulation. Repeatedly choose a directed simple cycle by a fixed rule on the current oriented graph alone. Subtract the minimum magnitude on it and delete one edge attaining the minimum, keeping all ties other than the chosen edge, even at zero. Stop when no directed cycle remains, so no positive circulation remains. Every deletion decreases the dimension of the cycle space by one. The signed unit cycles $g_1,\ldots,g_l$ used are linearly independent since each has a deleted edge absent from all later cycles. Write
@@ -216,103 +244,179 @@ For any ordered pair $X,Y$, orient the entries of $Y-X$ by sign on the bipartite
 \]
 All nonzero terms are sign compatible. For dimensions at most four, $l\le9$. The orientations and successive deleted-edge choices give at most $2^{16}8^9=2^{43}$ possible lists, by padding the choices after the deterministic stopping time. For each cycle fix the path from its negative part $g_i^-$ to its positive part $g_i^+$ from the switch construction in Proposition~\ref{comparison}. In block $i$, translate and dilate this path, using the states
 \[
- Z=X+\sum_{k<i}a_k g_k+a_i(H-g_i^-)
+ Z=X+\sum_{k<i}a_k g_k+a_i(Z_*-g_i^-)
 \]
-for path states $H$. These are feasible by sign compatibility and the total length is at most 27. Pad with holds as needed.
+for path states $Z_*$. These are feasible by sign compatibility and the total length is at most 27. Pad with holds as needed.
 
 Given the list, time and $Z$, encode the endpoints by one more feasible table. Both $W_0=Y-\sum_{k<i}a_k g_k$ and $W_1=W_0-a_i g_i$ are feasible. Subtracting $Z$ from either gives
 \[
- -\sum_{k<i}a_k g_k + a_i(g_i^{\pm}-H)+\sum_{k>i}a_k g_k
+ -\sum_{k<i}a_k g_k + a_i(g_i^{\pm}-Z_*)+\sum_{k>i}a_k g_k
 \]
-with $+$ for $W_0$ and $-$ for $W_1$. At least one middle vector is independent of the others, as their difference is $g_i$. Use that choice. This recovers every coefficient and then both endpoints. On final holds use $X$ as encoder. Sending mass $1/(2|\Om|)$ per ordered pair thus puts at most $2^{42}$ at each table at any given time. Lemma~\ref{path} proves the claim as $4\cdot27^2 2^{42}\le2^{55}$. For any fixed $s$ the same list counts and lengths are bounded in terms of $s$.
+with $+$ for $W_0$ and $-$ for $W_1$. At least one middle vector is independent of the others, as their difference is $g_i$. Choose $W_0$ whenever its middle vector works, and $W_1$ otherwise. The list and time alone determine $i$, the state $Z_*$ on the unit cycle path and the independence test. No bit depending on the endpoints is needed, even if $a_i=0$. This recovers every coefficient and then both endpoints. On final holds use $X$ as encoder. Sending mass $1/(2|\Om|)$ per ordered pair thus puts at most $2^{42}$ at each table at any given time. Lemma~\ref{path} proves the claim as $4\cdot27^2 2^{42}\le2^{55}$. For fixed $s_0$ both the list count and the path length are bounded in terms of $s_0$ alone.
 \end{proof}
 
-Take $s=5$, $R_0=2^{32}d^{10}$ and $U=2d R_0$. By Proposition~\ref{comparison} the comparison cost is
+Take $s_0=5$, $R_0=2^{32}d^{10}$ and $U=2d R_0$. By Proposition~\ref{comparison} the comparison cost is
 \[
- A=2^{10}d^5 U^2=2^{76}d^{27}.
+ C_{\rm cmp}=2^{10}d^5 U^2=2^{76}d^{27}.
 \]
-If each side has fewer than $s$ lines of margin at least $U$, take exactly those lines as large. By Lemma~\ref{narrow} and \eqref{energyrestriction}, $W\le2^{55}\dd$. Otherwise transpose so at least $s$ columns have margin at least $U$. Take these columns as large, but take the rows of margin at least $R_0$ as large. Every residual large column then has margin at least $U-dR_0\ge L$ because all omitted rows together have mass below $dR_0$. Only rows can be bad. Singleton blocks can be discarded.
+If each side has fewer than $s_0$ lines of margin at least $U$, take exactly those lines as large. By Lemma~\ref{narrow} and \eqref{energyrestriction}, $W\le2^{55}\dd$. Otherwise transpose so at least $s_0$ columns have margin at least $U$. Take these columns as large, but take the rows of margin at least $R_0$ as large. Every residual large column then has margin at least $U-dR_0\ge L_0$ because all omitted rows together have mass below $dR_0$. Only rows can be bad. Singleton blocks can be discarded.
 
 \begin{lem}[Dispersion on bad groups]\label{disp}
 For the asymmetric choice,
 \[
- W\le (2^{18}d^7+8s^2d)\dd(f)+2d\left(32dL/R_0\right)^s V(f).
+ W\le (2^{18}d^7+8s_0^2d)\dd(f)+2d\left(32dL_0/R_0\right)^{s_0} V(f).
 \]
 \end{lem}
 \begin{proof}
-Center $f$ on the full space. Groups with all residual rows of size at least $L$ contribute at most $2^{18}d^7\dd$ by Lemma~\ref{thick}. For one large row $i$ let $A_i$ be all tables with sum below $L$ in that row on $B$. Choose $s$ distinct large columns and put $M=\lfloor R_0/(4s)\rfloor\ge R_0/32$.
+Center $f$ on the full space. Groups with all residual rows of size at least $L_0$ contribute at most $2^{18}d^7\dd$ by Lemma~\ref{thick}. For one large row $i$ let $A_i$ be all tables with sum below $L_0$ in that row on $B$. Choose $s_0$ distinct large columns and put $M=\lfloor R_0/(4s_0)\rfloor\ge R_0/32$.
 
-Start with one unit of mass at every table in $A_i$. Increase the cell in row $i$ of each chosen column successively. Use the uniform donor triples from Lemma~\ref{thick}, restricting the row donor to small columns and the amount to at most $M$. The row mass in small columns stays at least $R_0-L-sM\ge R_0/2$. The current target column has not been used earlier, so at least $U-L$ is available outside row $i$, and the old target is below $L$. There are at least $M$ triples, by the same sum-of-minima inequality with the cap $M$.
+Start with one unit of mass at every table in $A_i$. Increase the cell in row $i$ of each chosen column successively. Use the uniform donor triples from Lemma~\ref{thick}, restricting the row donor to small columns and the amount to at most $M$. The row mass in small columns stays at least $R_0-L_0-s_0M\ge R_0/2$. The current target column has not been used earlier, so at least $U-L_0$ is available outside row $i$, and the old target is below $L_0$. There are at least $M$ triples, by the capped inequality in Lemma~\ref{thick}, since both donor sums are at least $M$. Figure~\ref{fig:block} shows one such move.
 
-The output, the donor pair and the old target value recover a step. Thus each step multiplies the maximum point mass by at most $dL/M\le32dL/R_0<1$. The initial bound is one. As in Lemma~\ref{thick}, the inequality $f(X_0)^2\le2f(X_s)^2+2(f(X_0)-f(X_s))^2$ and Lemma~\ref{path} imply
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[diagram]
+\begin{scope}[x=.70cm,y=.54cm]
+\fill[ink!5] (0,0) rectangle (7,5);
+\fill[ink!16] (2,0) rectangle (7,3);
+\fill[ink!27] (2,1) rectangle (7,2);
+\foreach \a in {1,...,6} \draw[black!38,thin] (\a,0)--(\a,5);
+\foreach \a in {1,...,4} \draw[black!38,thin] (0,\a)--(7,\a);
+\draw (0,0) rectangle (7,5);
+\draw[active] (2,0)--(2,3)--(7,3);
+\node at (4.5,4.5) [fill=ink!5] {$S$};
+\node at (4.5,.5) [fill=ink!16] {$B$};
+\node[above] at (1,5) {$c<U$};
+\node[above] at (4.5,5) {$c\ge U$};
+\node[left] at (0,4) {$r<R_0$};
+\node[left] at (0,2.5) {$r\ge R_0$};
+\node[left] at (0,1.5) {row $i$};
+\node[font=\normalsize] at (.5,1.5) {$-$};
+\foreach \x in {2,3,4,5,6} \node[text=ink,font=\normalsize] at (\x+.5,1.5) {$+$};
+\node at (3.5,-.75) {(a) Five successive targets};
+\end{scope}
+\begin{scope}[shift={(8.5,0)}]
+\node at (-1,2.77) {small $l$};
+\node at (1,2.77) {large $j$};
+\node[left] at (-1.7,1.92) {$i$};
+\node[left] at (-1.7,.69) {$i'$};
+\draw[black!55] (-1.7,.15) rectangle (1.7,2.46)
+  (-1.7,1.3)--(1.7,1.3) (0,.15)--(0,2.46);
+\fill[ink!15] (.02,1.32) rectangle (1.68,2.44);
+\foreach \x/\y/\sign in {-.9/1.9/-,.9/1.9/+,-.9/.7/+,.9/.7/-}
+ \node at (\x,\y) {$\sign u$};
+\draw[->,active] (-.51,1.9)--(.51,1.9);
+\draw[<-,active] (-.51,.7)--(.51,.7);
+\node at (0,-.405) {(b) One switch, $1\le u\le M$};
+\end{scope}
+\end{tikzpicture}
+\caption{Dispersion from a table in $A_i$ for $s_0=5$. In row $i$ the total on $B$ starts below $L_0$. Each step uses a fresh large column $j$. The small column $l$ and donor row $i'\ne i$ may change from step to step.}
+\label{fig:block}
+\end{figure}
+
+The output, the donor pair and the old target value recover a step. Thus each step multiplies the maximum point mass by at most $dL_0/M\le32dL_0/R_0<1$. The initial bound is one. As in Lemma~\ref{thick}, the inequality $f(X_0)^2\le2f(X_{s_0})^2+2(f(X_0)-f(X_{s_0}))^2$ and Lemma~\ref{path} imply
 \[
- \sum_{X\in A_i}f(X)^2\le 2(32dL/R_0)^s V(f)+8s^2\dd(f).
+ \sum_{X\in A_i}f(X)^2\le 2(32dL_0/R_0)^{s_0} V(f)+8s_0^2\dd(f).
 \]
 Sum over at most $d$ rows and bound bad group variances by their sums of squares.
 \end{proof}
 
-Since $32dL/R_0=2^{-17}d^{-6}$, at most $2dA(32dL/R_0)^5\le1/2$ of $V$ returns to the right. Combining the two cases gives
+Since $32dL_0/R_0=2^{-17}d^{-6}$, at most $2dC_{\rm cmp}(32dL_0/R_0)^5\le1/2$ of $V$ returns to the right. Combining the two cases gives
 \begin{equation}\label{vg}
  V\le d^{48}\dd,\qquad
  \gap(P)^{-1}\le d^{50}.
 \end{equation}
 Indeed the small block case costs $2^{76}d^{27}(1+2^{55})\le d^{48}$ and the other costs at most $2^{97}d^{34}\le d^{48}$. The gap claim uses these separate bounds and $b\le d^2$.
 
-For a smaller asymptotic exponent, take any fixed $\eta>0$, $R_0=\lceil d^{4+\eta/2}\rceil$ and a fixed integer $s$ so large that $s\eta/2>16+\eta$. For sufficiently large $d$ the dispersion argument applies with $8s$ in place of 32, while the small block constant depends only on $s$. Now $A=O(d^{15+\eta})$ and the returning coefficient is $O_s(d^{16+\eta-s\eta/2})=o(1)$. Hence $\gap(P)^{-1}=O_\eta(d^{24+\eta})$. The uniform estimate \eqref{vg} handles the remaining values of $d$.
+For a smaller asymptotic exponent, take any fixed $\eta>0$, $R_0=\lceil d^{4+\eta/2}\rceil$ and a fixed integer $s_0$ so large that $s_0\eta/2>16+\eta$. For sufficiently large $d$ the dispersion argument applies with $8s_0$ in place of $32$, while the small block constant depends only on $s_0$. Now $C_{\rm cmp}=O(d^{15+\eta})$ and the returning coefficient is $O_{s_0}(d^{16+\eta-s_0\eta/2})=o(1)$. Hence $\gap(P)^{-1}=O_\eta(d^{24+\eta})$. The uniform estimate \eqref{vg} handles the remaining values of $d$.
 
 
 \section{Two rounds of rectangle coverage}\label{warm}
-For the rest of the discrete proof use the shifted scales
+In Sections~\ref{warm} and~\ref{entsec} we add one to the cell scales $s_{ij}$ of Lemma~\ref{thick}. For the rectangle $R$ on rows $i,k$ and columns $j,l$, put
 \[
- s_{ij}=1+\min(r_i,c_j),\qquad y_{ij}=1+X_{ij},\qquad
- s_R=1+\min\{r_i,r_k,c_j,c_l\}
+ \widehat{s}_{ij}=1+\min(r_i,c_j),\qquad y_{ij}=1+X_{ij},\qquad
+ \widehat{s}_R=1+\min\{r_i,r_k,c_j,c_l\}.
 \]
-for a rectangle on rows $i,k$ and columns $j,l$. Denote its number of admissible outcomes by $\ell_R(X)$. This depends only on the exterior. Explicitly,
+These quantities are positive even at zero margins. Denote the number of admissible outcomes on $R$ by $\ell_R(X)$. This depends only on the exterior. Explicitly,
 \[
  \ell_R=1+\min(X_{ij},X_{kl})+\min(X_{il},X_{kj}).
 \]
-In particular each new entry is uniform on a consecutive interval of length $\ell_R$. Call a step successful if all four updated shifted entries are at least $\ell_R/H$, where $H\ge 2$. Its conditional failure probability is at most $4/H$. At a successful step every updated shifted entry satisfies
+In particular each new entry is uniform on a consecutive interval of length $\ell_R$. Call a step successful if all four updated shifted entries are at least $\ell_R/\tau$, where $\tau\ge 2$. Its conditional failure probability is at most $4/\tau$. At a successful step every updated shifted entry satisfies
 \begin{equation}\label{persistence}
- y_{\rm new}\ge y_{\rm old}/(H+1)
+ y_{\rm new}\ge y_{\rm old}/(\tau+1)
 \end{equation}
 because the entry changes by at most $\ell_R-1$.
 
 \begin{lem}[Warm subprobability]\label{sub}
-Set $T=\lceil b\log(128b)\rceil$, $H=256T$ and $C_0=d(H+1)^{2T}$. From any initial table $P^{2T}(X,\cdot)$ dominates a measure $\nu$ satisfying
+Set $T=\lceil b\log(128b)\rceil$, $\tau=256T$ and $C_0=d(\tau+1)^{2T}$. From any initial table $P^{2T}(X,\cdot)$ dominates a measure $\nu$ satisfying
 \[
  \nu(\Om)\ge 15/16,\qquad
  \nu(Y)\le (2C_0)^T\pi(Y)\quad(Y\in\Om).
 \]
 \end{lem}
 \begin{proof}
-Require each of the two consecutive rounds of $T$ updates to cover all rectangles, and all updates to be successful. The discarded probability is at most $2b e^{-T/b}+8T/H<1/16$. Use the unnormalized law on these paths.
+Require each of the two consecutive rounds of $T$ updates to cover all rectangles, and all updates to be successful. The discarded probability is at most $2b e^{-T/b}+8T/\tau<1/16$. Use the unnormalized law on these paths.
 
-Fix a covering scan sequence. For each target $(i,j)$ choose a largest initial entry in its row and one in its column. Their shifted values are at least $s_{ij}/d$. If either is the target, \eqref{persistence} already protects it. Otherwise these two entries are opposite corners in a rectangle visited in round one. Just before its visit at time $t$ both shifted donors are at least $s_{ij}/[d(H+1)^{t-1}]$. The fiber length is at least their minimum. Success therefore gives the target the bound $s_{ij}/[d(H+1)^t]$, which persists with the indicated loss at each later step. Throughout round two every shifted entry is at least $s_{ij}/C_0$. Thus an update of $R$ has length at least $s_R/C_0$.
+Fix a covering scan sequence. For each target $(i,j)$ choose a largest initial entry in its row and one in its column. Their shifted values are at least $\widehat{s}_{ij}/d$. If either is the target, \eqref{persistence} already protects it. Otherwise these two entries are opposite corners in a rectangle visited in round one. Just before its visit at time $t$ both shifted donors are at least $\widehat{s}_{ij}/[d(\tau+1)^{t-1}]$. The fiber length is at least their minimum. Success therefore gives the target the bound $\widehat{s}_{ij}/[d(\tau+1)^t]$, which persists with the indicated loss at each later step. Throughout round two every shifted entry is at least $\widehat{s}_{ij}/C_0$. Thus an update of $R$ has length at least $\widehat{s}_R/C_0$.
 
-Fix a successful first-round history. For each free cell $(i,j)$, mark one occurrence in round two of the rectangle through it and the last row and column, again placed at largest margins. For this step $s_R=s_{ij}$. Record each move by its signed increment in a fixed orientation. Its absolute value is at most $s_R-1$ because each diagonal crosses a line of smallest margin. For a prescribed endpoint, fixing all unmarked increments uniquely determines each marked increment by its free coordinate. There are fewer than $2s_R$ choices at each unmarked step. Each particular admissible good trajectory has probability at most $\prod_{t=1}^T C_0/s_{R_t}$ in round two, using the original transition probabilities. Summing gives the endpoint bound
+Fix a successful first-round history. For each free cell $(i,j)$, mark one occurrence in round two of the rectangle through it and the last row and column, again placed at largest margins. For this step $\widehat{s}_R=\widehat{s}_{ij}$. Figure~\ref{fig:rounds} shows the two choices of rectangle. Record each move by its signed increment in a fixed orientation. Its absolute value is at most $\widehat{s}_R-1$ because each diagonal crosses a line of smallest margin. For a prescribed endpoint, fixing all unmarked increments uniquely determines each marked increment by its free coordinate. There are fewer than $2\widehat{s}_R$ choices at each unmarked step. Each particular admissible good trajectory has probability at most $\prod_{t=1}^T C_0/\widehat{s}_{R_t}$ in round two, using the original transition probabilities. Summing gives the endpoint bound
 \[
- (2C_0)^T\Big/\prod_{\rm free}s_{ij}\ \le\ (2C_0)^T/|\Om|,
+ (2C_0)^T\Big/\prod_{\rm free}\widehat{s}_{ij}\ \le\ (2C_0)^T/|\Om|,
 \]
 since the free entries determine a table. Averaging over the first history and scan proves the claim. In particular, no transition law was renormalized after imposing success.
 \end{proof}
 
-Put $M=(2C_0)^T$, so $\log M=O(b^2\log^3 d)$ and $\log M\le d^8$ using $T\le d^3$ and $H\le d^5$. The density of $\nu$ has $L^2(\pi)$ norm at most $\sqrt M$. With $q=\nu(\Om)$, the spectral bound gives
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[diagram,x=.83cm,y=.63cm]
+\foreach \x in {0,7.6}{
+ \begin{scope}[shift={(\x,0)}]
+ \ifdim\x pt>0pt
+  \fill[ink!12] (4,0) rectangle (5,4);
+  \fill[ink!12] (0,0) rectangle (4,1);
+ \fi
+ \foreach \a in {1,...,4} \draw[thin,black!35] (\a,0)--(\a,4);
+ \foreach \a in {1,...,3} \draw[thin,black!35] (0,\a)--(5,\a);
+ \draw (0,0) rectangle (5,4);
+ \node[left] at (0,2.5) {$i$};
+ \node[above] at (1.5,4) {$j$};
+ \end{scope}
+}
+\draw[active] (1.5,2.5) rectangle (3.5,.5);
+\foreach \x/\y in {1.5/2.5,3.5/.5} \node[circle,draw=ink,fill=white,inner sep=1.4pt] at (\x,\y) {};
+\foreach \x/\y in {3.5/2.5,1.5/.5} \node[vertex,inner sep=2.6pt] at (\x,\y) {};
+\node[above] at (3.5,4) {$l$};
+\node[left] at (0,.5) {$k$};
+\node at (2.5,-.68) {(a) Round 1: initial maxima};
+\begin{scope}[shift={(7.6,0)}]
+\node[above] at (4.5,4) {$n$};
+\node[left] at (0,.5) {$m$};
+\draw[active] (1.5,2.5) rectangle (4.5,.5);
+\foreach \x/\y/\sign in {1.5/2.5/+,4.5/2.5/-,1.5/.5/-,4.5/.5/+}
+ \node[fill=white,inner sep=.8pt] at (\x,\y) {$\sign$};
+\node at (2.5,-.68) {(b) Round 2: a marked update};
+\end{scope}
+\end{tikzpicture}
+\caption{Two uses of coverage. In (a) the filled dots mark initial maxima in the target row and column. Their persistence gives a lower bound on the fiber length at the visit. In (b) the signs give a basis direction. Only one free entry changes. Its net change over the round, less the contribution from unmarked moves, recovers the marked increment.}
+\label{fig:rounds}
+\end{figure}
+
+Put $M=(2C_0)^T$, so $\log M=O(b^2\log^3 d)$ and $\log M\le d^8$ using $T\le d^3$ and $\tau\le d^5$. The density of $\nu$ has $L^2(\pi)$ norm at most $\sqrt M$. With $q=\nu(\Om)$, the spectral bound gives
 \[
  \norm{\nu P^t-q\pi}_{\tv}\le \tfrac12\sqrt M \exp(-t\gamma).
 \]
-The rest contributes at most $1-q$ to total variation. Taking $t=\lceil\gamma^{-1}\log(8\sqrt M)\rceil$ makes the total at most $1/8$. At this time including the two rounds, the maximum pairwise distance is at most $1/4$. Iterating by the contraction coefficient of a Markov kernel proves, by \eqref{vg}, the discrete part of Theorem~\ref{main}.
+The rest contributes at most $1-q$ to total variation. Taking $t=\lceil\gamma^{-1}\log(8\sqrt M)\rceil$ makes the total at most $1/8$. At this time including the two rounds, the maximum pairwise distance is at most $1/4$. A block of $2T+t$ steps thus contracts total variation by at least a factor of four. By \eqref{vg} and $\log M\le d^8$, its length is at most $2d^3+1+d^{50}(\log 8+d^8/2)\le d^{59}$. Taking $\lceil\log(1/\ep)/\log 4\rceil$ blocks proves the explicit integer bound of Theorem~\ref{main}.
 
 
 \subsection{An entropy transfer and the sharp two-row order}\label{sharp}
 The discarded probability in Lemma~\ref{sub} can be set to $\ep/2$ by taking
 \[
- T=\lceil b\log(8b/\ep)\rceil,\qquad H=32T/\ep,\qquad C_0=d(H+1)^{2T}.
+ T=\lceil b\log(8b/\ep)\rceil,\qquad \tau=32T/\ep,\qquad C_0=d(\tau+1)^{2T}.
 \]
-Indeed the same union bound applies. If one step contracts entropy by a factor at most $1-1/K$ with $K\ge1$, then
+Indeed the same union bound applies. If one step contracts entropy by a factor at most $1-1/K_{\rm ent}$ with $K_{\rm ent}\ge1$, then
 \begin{equation}\label{kltransfer}
- \mix(\ep)\le C(b+K)(\log d+\log(1/\ep)).
+ \mix(\ep)\le C(b+K_{\rm ent})(\log d+\log(1/\ep)).
 \end{equation}
-Normalize the retained measure by its mass $q\ge1-\ep/2$. Its entropy relative to $\pi$ is at most $A=T\log(2C_0)+\log 2$, so $\log A=O(\log d+\log(1/\ep))$. After $\lceil K\log(2A/\ep^2)\rceil$ more steps Pinsker's inequality gives distance at most $\ep/2$ for this probability measure. Adding the discarded mass proves \eqref{kltransfer}. This argument also applies to real tables by the limiting domination proved in Section~\ref{apps}.
+Normalize the retained measure by its mass $q\ge1-\ep/2$. Its entropy relative to $\pi$ is at most $A_*=T\log(2C_0)+\log 2$, so $\log A_*=O(\log d+\log(1/\ep))$. After $\lceil K_{\rm ent}\log(2A_*/\ep^2)\rceil$ more steps Pinsker's inequality gives distance at most $\ep/2$ for this probability measure. Adding the discarded mass proves \eqref{kltransfer}. This argument also applies to real tables by the limiting domination proved in Section~\ref{apps}.
 
 \begin{thm}[Two rows]\label{tworow}
 For $n\ge3$ and $0<\ep\le 1/4$, the supremum over margins for $2\times n$ tables satisfies
@@ -327,15 +431,15 @@ We combine Dyer--Greenhill's coupling \cite[Section 4]{DG} with the curvature pr
 Represent a table by its first row $x$, where $0\le x_j\le c_j$ and $\sum x_j=r_1$. Use distance $\norm{x-y}_1/2$, the graph distance for unit transfers, since a surplus unit can always move to a deficit site. For neighbors differing at $i,j$, resampling that pair coalesces them. For any other pair they can be kept at distance one. Indeed if just one discrepant coordinate is included, the two pair sums differ by one. For pair $k,l$ of sum $s$ the new $k$-entry is uniform on
 $[\max(0,s-c_l),\min(c_k,s)]\cap\Z$. Both endpoints move up by zero or one as $s$ increases by one. Common quantiles give new $k$-entries differing by zero or one in the same order, and likewise for $l$.
 
-Here is the entropy implication, specialized to these projections. Write $T_R=(1-\delta)P_R+\delta\pi$ for $0<\delta<1$, where $\pi$ also denotes averaging. Fix $a>1-1/b$ and maximize
+Here is the entropy implication, specialized to these projections. Write $P_R^\delta=(1-\delta)P_R+\delta\pi$ for $0<\delta<1$, where $\pi$ also denotes averaging. Fix $a>1-1/b$ and maximize
 \[
- b^{-1}\sum_R\Ent_\pi(T_R f)-a\Ent_\pi f
+ b^{-1}\sum_R\Ent_\pi(P_R^\delta f)-a\Ent_\pi f
 \]
-over probability densities. The maximum is attained in the interior. At a zero coordinate, mixing with the constant density by weight $s$ gives a positive gain of order $s\log(1/s)$ from the last term, while the other terms change by $O(s)$ because $T_R f\ge\delta$. At a maximizer, self-adjointness and the mass constraint give
+over probability densities. The maximum is attained in the interior. At a zero coordinate, mixing with the constant density by weight $s$ gives a positive gain of order $s\log(1/s)$ from the last term, while the other terms change by $O(s)$ because $P_R^\delta f\ge\delta$. At a maximizer, self-adjointness and the mass constraint give
 \[
- a\log f=\frac1b\sum_R T_R\log(T_R f)+\text{constant}.
+ a\log f=\frac1b\sum_R P_R^\delta\log(P_R^\delta f)+\text{constant}.
 \]
-If $L$ is the Lipschitz constant of $\log f$, the coupling just proved gives $\operatorname{Lip}(\log T_R f)\le L$ by comparing values within a factor $e^L$ on neighbors and using identical refreshes on the $\delta$ branch. On each neighboring pair the outer average therefore has difference at most $(1-1/b)L$, since one pair coalesces. Hence $L=0$ and the maximum is zero. Send $\delta$ to zero and $a$ down to $1-1/b$. This gives the entropy inequality by homogeneity. Applying it to $f=1+t h$ for centered $h$ and comparing second derivatives at zero gives $\Var_\pi h\le\sum_R\|h-P_R h\|_2^2$, hence the gap bound. Convexity yields entropy contraction for $P$ with $K=b$. Equation~\eqref{kltransfer} proves the upper bound. The same mixing and entropy estimates pass to real tables by Section~\ref{apps}.
+If $L$ is the Lipschitz constant of $\log f$, the coupling just proved gives $\operatorname{Lip}(\log(P_R^\delta f))\le L$ by comparing values within a factor $e^L$ on neighbors and using identical refreshes on the $\delta$ branch. On each neighboring pair the outer average therefore has difference at most $(1-1/b)L$, since one pair coalesces. Hence $L=0$ and the maximum is zero. Send $\delta$ to zero and $a$ down to $1-1/b$. This gives the entropy inequality by homogeneity. Applying it to $f=1+t h$ for centered $h$ and comparing second derivatives at zero gives $\Var_\pi h\le\sum_R\|h-P_R h\|_2^2$, hence the gap bound. Convexity yields entropy contraction for $P$ with $K_{\rm ent}=b$. Equation~\eqref{kltransfer} proves the upper bound. The same mixing and entropy estimates pass to real tables by Section~\ref{apps}.
 
 For the lower bound use the family in \cite[Section 5]{DG}. Put $k=n-1$, $r=(k,k)$ and $c=(k,1,\ldots,1)$. The $k$ small entries in the first row have independent uniform stationary law on $\{0,1\}$ or $[0,1]$, respectively. Start them all at one and denote their sum minus $k/2$ by $Z_t$. An update between small columns preserves the sum. Pairing any small column with the large one refreshes that small entry uniformly. Thus with $\lambda=1-1/b$,
 \[
@@ -369,16 +473,16 @@ Use the following elementary facts about uniform bounded compositions. Their cou
 
 Label the configurations and the two affected columns so that their capacities are
 \[
- A=(a,K-1),\qquad B=(a-1,K),\qquad 1\le a\le K.
+ A=(a,a_*-1),\qquad B=(a-1,a_*),\qquad 1\le a\le a_*.
 \]
-Write $j,k$ for the first row's entries there. Let $T_s$ be the number of possible first rows on the remaining columns when $j+k=s$. Thus $T$ is log-concave with interval support, possibly a single point. Denote total counts by $Z_A,Z_B$. For $a\le s\le K-1$ the intervals of $j$ in $A$ and $B$ have sizes $a+1$ and $a$, respectively. At all other feasible sums their sizes agree. Thus $Z_A/Z_B=1+\delta$ with $0\le\delta\le 1/a$. At fixed $s$ the left endpoints of the intervals differ by zero or one, as do their right endpoints, in the same order. Common quantiles couple the two $j$ values with difference zero or one, with $j_A\ge j_B$. Take identical exterior entries. Exactly one row changes by a transfer. The ratio of the two probabilities of each $s$ in either order is at most $1+1/a$. Hence
+Write $j,k$ for the first row's entries there. Let $T_s$ be the number of possible first rows on the remaining columns when $j+k=s$. Thus $T$ is log-concave with interval support, possibly a single point. Denote total counts by $Z_A,Z_B$. For $a\le s\le a_*-1$ the intervals of $j$ in $A$ and $B$ have sizes $a+1$ and $a$, respectively. At all other feasible sums their sizes agree. Thus $Z_A/Z_B=1+\delta$ with $0\le\delta\le 1/a$. At fixed $s$ the left endpoints of the intervals differ by zero or one, as do their right endpoints, in the same order. Common quantiles couple the two $j$ values with difference zero or one, with $j_A\ge j_B$. Take identical exterior entries. Exactly one row changes by a transfer. The ratio of the two probabilities of each $s$ in either order is at most $1+1/a$. Hence
 \begin{equation}\label{coarse}
  |\log M(A)-\log M(B)|\le L+\log(1+1/a).
 \end{equation}
 For $L\ge 2/a$ the right side is at most $3L/2$. For smaller $L$ we construct a different coupling.
 
 \emph{A coupling moving each row by at most one transfer.}
-For $0\le k<K$ put
+For $0\le k<a_*$ put
 \[
  U_k=\sum_{j=0}^a T_{k+j},\qquad
  t_k=T_{k+a}/U_k,\qquad v_k=T_k/U_k ,
@@ -387,29 +491,29 @@ omitting zero-mass indices in ratios. The $B$ counts at $k$ and $k+1$ are $U_k(1
 $k_A\le k_B\le k_A+1$ under common quantiles. In fact the $B$ law dominates the $A$ law and its shift by $-1$ is dominated by the $A$ law. Conditional on the two $k$ values, couple the $j$ laws by a fresh common quantile. If $k_B=k_A$, the $B$ law deletes the top endpoint $a$. If $k_B=k_A+1$, it deletes zero and translates by $-1$. Deleting an absent atom does nothing. A branch that would delete mass one has probability zero. Thus $j_B\in\{j_A-1,j_A\}$. Couple the exterior compositions identically at equal sums and by the unit coupling otherwise. In every case each of $y,z$ changes by at most one transfer. Let $G$ be the event $j_A+k_A=j_B+k_B$, on which just one row changes.
 
 \emph{How often only one row changes.}
-Write $p_k=\Pr(k_B=k+1\mid k_A=k)$. When deleting the top endpoint of probability $t<1$ from a log-concave law on $[0,a]\cap\Z$, the probability that the quantile stays put is at least $(1-t)^a$. To see this, let $D$ be distance from the top. For $t>0$ the tails of $D$ are log-concave by convolution with an interval indicator on the range needed, so $\Pr(D\ge l)\le(1-t)^l$. The mean drop, equal to the probability of a drop, is
-$t\E[D\mid D>0]\le 1-(1-t)^a$. The case $t=0$ is immediate. The reflected bound for deletion of zero gives
+Write $p_k=\Pr(k_B=k+1\mid k_A=k)$. When deleting the top endpoint of probability $t<1$ from a log-concave law on $[0,a]\cap\Z$, the probability that the quantile stays put is at least $(1-t)^a$. To see this, let $D_{\rm top}$ be the distance from the top. For $t>0$ the tails of $D_{\rm top}$ are log-concave by convolution with an interval indicator on the range needed, so $\Pr(D_{\rm top}\ge l)\le(1-t)^l$. The mean drop, equal to the probability of a drop, is
+$t\E[D_{\rm top}\mid D_{\rm top}>0]\le 1-(1-t)^a$. The case $t=0$ is immediate. The reflected bound for deletion of zero gives
 \begin{equation}\label{stay}
  \Pr(G\mid k_A=k)\ge(1-p_k)(1-t_k)^a+p_k(1-v_k)^a.
 \end{equation}
 For $t_k,v_k\le 3/[2(a+1)]$ this is at least $e^{-3}$, using $\log(1-x)\ge-x/(1-x)$.
 
-Suppose $t_k>3/[2(a+1)]$. The $j$ law then dominates the uniform law on $0,\ldots,a$, since its masses at least $1/(a+1)$ form a terminal interval. In particular $v_k\le1/(a+1)$. Subtracting the cumulative masses through $k$ gives
+Suppose $t_k>3/[2(a+1)]$. The conditional law of $j$ is log-concave, hence unimodal. Its superlevel set at $1/(a+1)$ is an interval containing $a$, so the differences from the uniform masses can change sign only from negative to positive. Thus the conditional law stochastically dominates the uniform law on $0,\ldots,a$. In particular $v_k\le1/(a+1)$. Subtracting the cumulative masses through $k$ gives
 \[
  p_k U_k=\sum_{l=0}^k\big[T_{l+a}-\delta(U_l-T_{l+a})\big]
  \ge\tfrac13\sum_{l=0}^k T_{l+a}
  \ge\tfrac13 U_k\min\{1,(k+1)/(a+1)\}.
 \]
-The first inequality uses $t_l\ge t_k$ whenever $U_l>0$ and $\delta\le1/a$. For the last, the sum contains $T_{k+j}$ for every $j$ with $k+j\ge a$, and these terminal values have at least their uniform share of $U_k$. Thus \eqref{stay} is at least $e^{-4}$ if $k+1\ge(a+1)/4$. By interchanging the two rows, equivalently $(j,k)\mapsto(a-j,K-1-k)$ in $A$ and $(j,k)\mapsto(a-1-j,K-k)$ in $B$, we obtain the same conclusion for $v_k>3/[2(a+1)]$ if $K-k\ge(a+1)/4$. The common-quantile joint law is preserved by simultaneous reflection.
+The first inequality uses $t_l\ge t_k$ whenever $U_l>0$ and $\delta\le1/a$. For the last, the sum contains $T_{k+j}$ for every $j$ with $k+j\ge a$, and these terminal values have at least their uniform share of $U_k$. Thus \eqref{stay} is at least $e^{-4}$ if $k+1\ge(a+1)/4$. By interchanging the two rows, equivalently $(j,k)\mapsto(a-j,a_*-1-k)$ in $A$ and $(j,k)\mapsto(a-1-j,a_*-k)$ in $B$, we obtain the same conclusion for $v_k>3/[2(a+1)]$ if $a_*-k\ge(a+1)/4$. The common-quantile joint law is preserved by simultaneous reflection.
 
 \emph{Controlling the product weights.}
-Call the two remaining exceptional ranges bad, namely high $t_k$ with $k+1<(a+1)/4$, or high $v_k$ with $K-k<(a+1)/4$. Put $W_A=g(y_A)h(z_A)$ and define $W_B$ similarly. At fixed $k$, the conditional means of $W_A$ at any two possible $j$ values differ by a factor at most $e^{2aL}\le e^4$. Indeed couple the exterior compositions successively at neighboring totals, moving each row by one transfer per unit change in $j$. In the constructed coupling the $A$ exterior given $j,k$ is uniform even conditional on the paired special entries. Hence
+Call the two remaining exceptional ranges bad, namely high $t_k$ with $k+1<(a+1)/4$, or high $v_k$ with $a_*-k<(a+1)/4$. Put $W_A=g(y_A)h(z_A)$ and define $W_B$ similarly. At fixed $k$, the conditional means of $W_A$ at any two possible $j$ values differ by a factor at most $e^{2aL}\le e^4$. Indeed couple the exterior compositions successively at neighboring totals, moving each row by one transfer per unit change in $j$. In the constructed coupling the $A$ exterior given $j,k$ is uniform even conditional on the paired special entries. Hence
 \[
  \E[W_A\one_G\mid k_A=k]\ge e^{-8}\E[W_A\mid k_A=k]
 \]
 for every good $k$.
 
-For a bad left index set $d_0=\lfloor a/2\rfloor$. The good index $k+d_0$ receives the injection $(j,k)\mapsto(j-d_0,k+d_0)$ from $j\ge d_0$, preserving the exterior. Indeed both distances to the index boundaries there, counted inclusively, are at least $(a+1)/4$ since $K\ge a$. The selected $j$ have conditional probability at least $1/2$ by stochastic dominance, hence carry at least $e^{-4}/2$ of the weight at $k$. The injection loses at most $e^{2d_0L}\le e^2$ in weight. Reflect for the right indices. Each good index receives at most two such injections. Consequently
+Either bad range requires $a\ge4$, since the distance to the nearer boundary, counted inclusively, is at least one. For a bad left index set $d_0=\lfloor a/2\rfloor\ge2$. The good index $k+d_0$ receives the injection $(j,k)\mapsto(j-d_0,k+d_0)$ from $j\ge d_0$, preserving the exterior. Indeed both distances to the index boundaries there, counted inclusively, are at least $(a+1)/4$ since $a_*\ge a$. The selected $j$ have conditional probability at least $1/2$ by stochastic dominance, hence carry at least $e^{-4}/2$ of the weight at $k$. The injection loses at most $e^{2d_0L}\le e^2$ in weight. Reflect for the right indices. Each good index receives at most two such injections. Consequently
 \[
  \E[W_A\one_G]\ge \frac{e^{-8}}{1+4e^6}\E W_A.
 \]
@@ -443,17 +547,17 @@ For a point density $f=|\Om|\one_{\{X\}}$, the two quantities $\Ent_\pi f$ and $
 For every integer table $X$, $\log|\Om|\le\alpha\sum_R\log\ell_R(X)$. The coefficient is optimal for each shape, allowing zero margins.
 \end{prop}
 \begin{proof}
-Fix a row $i$ and any feasible replacement $z$ for that row. Match its unit decreases to its unit increases, relative to $X$. For an increase in column $b$, assign a donor unit from another row $j$ of that column, without reuse. There are enough units since $z_b\le c_b$. Pair this unit with its matched decrease in column $a$ of row $i$. Record the corresponding signed switch on rows $i,j$ and columns $a,b$. For each rectangle all recorded signs agree, since column $a$ of row $i$ cannot both increase and decrease. The total signed count lies in the original interval of $\ell_R(X)$ possible increments, by the two donor bounds. These counts determine $z$ by summing increments on row $i$. Hence the number of possible rows is at most $\prod_{R\ni i}\ell_R(X)$, with incidence here meaning that $R$ uses row $i$. All rows except any one determine the table. Multiply the corresponding bounds, take logarithms and average over the omitted row. Each rectangle contributes $2(m-1)/m$ times.
+By transposition take $m=k$. Fix a row $i$ and any feasible replacement $z$ for that row. Match its unit decreases to its unit increases, relative to $X$. For an increase in column $j_2$, assign a donor unit from row $i'\ne i$ of that column, without reuse. There are enough units since $z_{j_2}\le c_{j_2}$. Pair this unit with its matched decrease in column $j_1$ of row $i$. Record the corresponding signed switch on rows $i,i'$ and columns $j_1,j_2$. For each rectangle all recorded signs agree, since column $j_1$ of row $i$ cannot both increase and decrease. The total signed count lies in the original interval of $\ell_R(X)$ possible increments, by the two donor bounds. These counts determine $z$ by summing increments on row $i$. Hence the number of possible rows is at most $\prod_{R\ni i}\ell_R(X)$, with incidence here meaning that $R$ uses row $i$. All rows except any one determine the table. Multiply the corresponding bounds, take logarithms and average over the omitted row. Each rectangle contributes $2(m-1)/m$ times.
 
-For sharpness take $X=M I_k$ extended by zero lines, $M=kL$. There are $\binom k2$ nontrivial fibers, each of size $M+1$. Also
+For sharpness take $X=M I_k$ extended by zero lines, $M=ku$ for an integer $u\ge1$. There are $\binom k2$ nontrivial fibers, each of size $M+1$. Also
 \[
- (1+\lfloor L/(k-1)\rfloor)^{(k-1)^2}\le|\Om|\le(M+1)^{(k-1)^2}.
+ (1+\lfloor u/(k-1)\rfloor)^{(k-1)^2}\le|\Om|\le(M+1)^{(k-1)^2}.
 \]
-Indeed start with the constant $k\times k$ table of entry $L$. Increase its free entries independently by up to $\lfloor L/(k-1)\rfloor$, restoring the margins in the last row and column. The log ratio tends to $\alpha$ as $L\to\infty$.
+Indeed start with the constant $k\times k$ table of entry $u$. Increase its free entries independently by up to $\lfloor u/(k-1)\rfloor$, restoring the margins in the last row and column. The log ratio tends to $\alpha$ as $u\to\infty$.
 \end{proof}
 
 \subsection{Counting directions at one scale}
-Use the shifted entries $y_e=1+X_e$ and shifted scales $s_e$ from Section~\ref{warm}. At threshold $t>1$ retain edges $e$ with $y_e\ge t$ in the bipartite graph of rows and columns. Discard isolated vertices. Denote its side sizes by $p,q$, its ambient number of free cells by $h_t=(p-1)_+(q-1)_+$ and the rank of its fully present rectangle directions by $r_t$. Let $\mathcal T_t$ consist of the incomplete rectangles containing a present diagonal, meaning two opposite present edges. Let $J_t$ indicate that $\mathcal T_t\ne\varnothing$ and the graph is not a matching of size $k$.
+Use the shifted entries $y_e=1+X_e$ and shifted scales $\widehat{s}_e$ from Section~\ref{warm}. At threshold $t>1$ retain edges $e$ with $y_e\ge t$ in the bipartite graph of rows and columns. Discard isolated vertices. Denote its side sizes by $p,q$, its ambient number of free cells by $h_t=(p-1)_+(q-1)_+$ and the rank of its fully present rectangle directions by $r_t$. Let $\mathcal T_t$ consist of the incomplete rectangles containing a present diagonal, meaning two opposite present edges. Let $J_t$ indicate that $\mathcal T_t\ne\varnothing$ and the graph is not a matching of size $k$.
 
 \begin{lem}\label{threshold}
 For $F\subseteq\mathcal T_t$, let $E$ be the union of the missing cells in rectangles of $F$. Then
@@ -462,24 +566,24 @@ For $F\subseteq\mathcal T_t$, let $E$ be the union of the missing cells in recta
 \]
 \end{lem}
 \begin{proof}
-Assume $p,q\ge2$, the other cases being immediate. For a pair of rows with neighborhoods $A,B$, the full rectangles on those rows have rank $(|A\cap B|-1)_+$. Directions from different pairs sharing one fixed pivot row are independent across pairs, as seen on their nonpivot rows. Averaging the pivot gives
+Assume $p,q\ge2$, the other cases being immediate. For rows $i,j$ with neighborhoods $N(i),N(j)$, the full rectangles on those rows have rank $(|N(i)\cap N(j)|-1)_+$. Directions from different pairs sharing one fixed pivot row are independent across pairs, as seen on their nonpivot rows. Averaging the pivot gives
 \[
- h_t-r_t\le \frac2p\sum_{\{i,j\}}\big(q-1-(|A\cap B|-1)_+\big).
+ h_t-r_t\le \frac2p\sum_{\{i,j\}}\big(q-1-(|N(i)\cap N(j)|-1)_+\big).
 \]
 Write $d_a$ for the degree of column $a$. A column outside both neighborhoods occurs $\binom{p-d_a}2$ times over all pairs, and it occurs in the symmetric difference $d_a(p-d_a)$ times. Redistributing the former count over the latter occurrences makes the right side exactly the sum over row pairs of
 \[
- \sum_{a\in A\triangle B}\beta_a-\frac2p\one_{\{A\cap B=\varnothing\}},
+ \sum_{a\in N(i)\triangle N(j)}\beta_a-\frac2p\one_{\{N(i)\cap N(j)=\varnothing\}},
  \qquad \beta_a=\frac{1+(p-1)/d_a}{p}.
 \]
 Each summand $\beta_a\le1$ belongs to the missing cell in column $a$ of this pair. A missing cell receives at most $d_a\beta_a\le2$ in total.
 
-If $A\cap B$ is nonempty, pair each column of the symmetric difference with one fixed common column, assigning its charge to that incomplete rectangle. If $A,B$ are disjoint, subtract $2/[p(|A|+|B|)]$ from each charge and split each remaining charge equally across the columns on the opposite side. All charges stay nonnegative. Each of the $|A||B|$ rectangles then receives at most
+If $N(i)\cap N(j)$ is nonempty, pair each column of the symmetric difference with one fixed common column, assigning its charge to that incomplete rectangle. If $N(i),N(j)$ are disjoint, subtract $2/[p(|N(i)|+|N(j)|)]$ from each charge and split each remaining charge equally across the columns on the opposite side. All charges stay nonnegative. Each of the $|N(i)||N(j)|$ rectangles then receives at most
 \[
- (|A|+|B|-2/p)/(|A||B|)\le 2-2/p\le\alpha .
+ (|N(i)|+|N(j)|-2/p)/(|N(i)|\,|N(j)|)\le 2-2/p\le\alpha .
 \]
-Thus deleting charges to $F$ costs at most $2|E|$. For nonempty $F$ this leaves room for the stated subtraction.
+Thus deleting charges to $F$ costs at most $2|E|$. If $F\ne\varnothing$, at least one cell is missing, so $|E|\ge1$ and $2|E|+J_t/k\le3|E|$.
 
-With $F$ empty and $\mathcal T_t$ nonempty, equality with $\alpha|\mathcal T_t|$ requires every such rectangle to be saturated. Since $\alpha>1$, this requires $p=k$, two singleton neighborhoods and two columns of degree one for each such rectangle. These isolated edges also form incomplete rectangles with every other edge. Hence the graph must be a matching of size $k$. Otherwise the difference is at least $1/k$ by integrality of $h_t-r_t$ and $k\alpha$.
+With $F$ empty and $\mathcal T_t$ nonempty, equality with $\alpha|\mathcal T_t|$ requires every such rectangle to be saturated. Pairs with a common column receive at most one per rectangle. For disjoint neighborhoods the displayed bound decreases strictly when either size increases from one if $p>2$, and is at most one if $p=2$. Since $\alpha>1$, saturation requires $p=k$, two singleton neighborhoods and two columns of degree one for each such rectangle. These isolated edges also form incomplete rectangles with every other edge. Hence the graph must be a matching of size $k$. Otherwise the difference is at least $1/k$ by integrality of $h_t-r_t$ and $k\alpha$.
 \end{proof}
 
 \subsection{Integrating the counts without a logarithm of the margins}
@@ -490,7 +594,7 @@ For each rectangle put $v_R=\min_{e\in R}y_e$ and let $u_R$ be the larger of the
 \]
 Choosing the smaller penalty keeps the loss small except when the local scale is far from both reference scales. The exterior reference $w_R$ is needed at the matching, where the counting inequality can be tight.
 
-Order directions by decreasing $v_R$ with fixed tie breaking. Greedily keep a basis $I=I(X)$ in free coordinates, of size $h=(m-1)(n-1)$. All directions together span by the rectangles using the final row and column. Let $S_*=\prod_{\rm free}s_e$, placing a largest margin last on either side, so $|\Om|\le S_*$.
+Order directions by decreasing $v_R$ with fixed tie breaking. Greedily keep a basis $I=I(X)$ in free coordinates, of size $h=(m-1)(n-1)$. All directions together span by the rectangles using the final row and column. Let $S_*=\prod_{\rm free}\widehat{s}_e$, placing a largest margin last on either side, so $|\Om|\le S_*$.
 
 \begin{lem}\label{basis}
 For each table,
@@ -504,11 +608,36 @@ Along any one fiber there are at most $d^6$ labels $I(X)$. Moreover, for each $R
 \end{equation}
 \end{lem}
 \begin{proof}
-The greedy basis has $r_t$ elements of scale at least $t$. Every line with shifted margin at least $dt$ contains a shifted entry at least $t$. By the placement of the last margins, there are at most $h_t$ free scales $s_e\ge dt$. Integrating against $dt/t$ on $(1,\infty)$ therefore bounds the left side of \eqref{price} by $h\log d+\int (h_t-r_t)\,dt/t$.
+The greedy basis has $r_t$ elements of scale at least $t$. Every line with shifted margin at least $dt$ contains a shifted entry at least $t$. By the placement of the last margins, there are at most $h_t$ free scales $\widehat{s}_e\ge dt$. Integrating against $dt/t$ on $(1,\infty)$ therefore bounds the left side of \eqref{price} by $h\log d+\int (h_t-r_t)\,dt/t$.
 
 Use Lemma~\ref{threshold} with $F$ the rectangles of $\mathcal T_t$ satisfying $t\le d^{16}v_R$. All their missing cells have $t/d^{16}\le y_e<t$, so $\int |E|\,dt/t\le 16mn\log d$. The integrated remaining count is $\sum_R [\log(u_R/v_R)-16\log d]_+$. We show that the integrated subtraction pays for replacing these terms by $q_R$.
 
-Terms with $u_R=v_R$ vanish in the integrated count. For a rectangle with $u_R>v_R$ that never occurs in $\mathcal T_t$ at a matching of size $k$, the whole interval $(v_R,u_R]$ has $J_t=1$. Its positive excess over $q_R$ is at most $\delta\log(u_R/v_R)$, since $q_R\ge[(1-\delta)L_R-16\log d]_+$ and $L_R\ge\log(u_R/v_R)$. Otherwise choose a matching level $t_0$ with $R\in\mathcal T_{t_0}$. Then $w_R<t_0$. If $w_R\ge v_R$, the levels $(v_R,w_R]$ have an extra edge touching $R$ as well as the present diagonal. If $w_R<v_R$, on $(w_R,v_R]$ the full rectangle is isolated from the other edges, and an edge of the matching outside $R$ remains since $k\ge3$. In both cases $J_t=1$ on the indicated interval. In the second case, an edge inside $R$ and the outside edge indeed give an incomplete rectangle. Thus the excess is at most $\delta|\log(v_R/w_R)|$, again covered by $\delta\int J_t\,dt/t$. Summing works since $\alpha b\delta\le1/k$. This proves \eqref{price}.
+Terms with $u_R=v_R$ vanish in the integrated count. For a rectangle with $u_R>v_R$ that never occurs in $\mathcal T_t$ at a matching of size $k$, the whole interval $(v_R,u_R]$ has $J_t=1$. Its positive excess over $q_R$ is at most $\delta\log(u_R/v_R)$, since $q_R\ge[(1-\delta)L_R-16\log d]_+$ and $L_R\ge\log(u_R/v_R)$. Otherwise choose a matching level $t_0$ with $R\in\mathcal T_{t_0}$. Then $w_R<t_0$. If $w_R\ge v_R$, the levels $(v_R,w_R]$ have an extra edge touching $R$ as well as the present diagonal. If $w_R<v_R$, on $(w_R,v_R]$ the full rectangle is isolated from the other edges, and an edge of the matching outside $R$ remains since $k\ge3$. In both cases $J_t=1$ on the indicated interval (Figure~\ref{fig:levels}). In the second case, an edge inside $R$ and the outside edge indeed give an incomplete rectangle. Thus the excess is at most $\delta|\log(v_R/w_R)|$, again covered by $\delta\int J_t\,dt/t$. Summing works since $\alpha b\delta\le1/k$. This proves \eqref{price}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[diagram]
+\foreach \x in {0,4.55,9.1}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[ink!6] (-.28,.75) rectangle (2.48,2.55);
+ \foreach \y in {0,1.1,2.2} \draw[active] (0,\y)--(2.2,\y);
+ \foreach \y/\name in {2.2/1,1.1/2,0/3}{
+  \node[vertex,label=left:{$\mathrm{R}_{\name}$}] at (0,\y) {};
+  \node[vertex,label=right:{$\mathrm{C}_{\name}$}] at (2.2,\y) {};
+ }
+ \end{scope}
+}
+\draw[active] (0,2.2)--(2.2,1.1);
+\draw[missing] (0,1.1)--(2.2,2.2);
+\draw[missing] (4.55,2.2)--(6.75,1.1) (4.55,1.1)--(6.75,2.2);
+\draw[active] (9.1,2.2)--(11.3,1.1) (9.1,1.1)--(11.3,2.2);
+\node at (1.1,-.68) {(a) $R\in\mathcal T_t$, $J_t=1$};
+\node at (5.65,-.68) {(b) $t=t_0$, $J_t=0$};
+\node at (10.2,-.68) {(c) $w_R<t\le v_R$};
+\end{tikzpicture}
+\caption{Threshold graphs for $k=3$. Solid edges are present. Dashed edges are the missing cells of the shaded rectangle $R$. In (b) a matching gives equality in Lemma~\ref{threshold} for $F=\varnothing$. If $w_R<v_R$, lowering the threshold as in (c) isolates a full $R$. The edge $\mathrm{R}_1\mathrm{C}_1$ and the third matching edge still form an incomplete rectangle, so $J_t=1$.}
+\label{fig:levels}
+\end{figure}
 
 On a fiber the entries are affine in one parameter. Their order, including ties, has at most $2\binom{mn}2+1$ possibilities, giving the label bound. Also $v_R$ assumes each positive integer at most twice along its own fiber, since it is the smaller of a line of slope one and a line of slope minus one. On $q_R>0$,
 \[
@@ -525,62 +654,72 @@ Normalize $\pi f=1$. Put
  J(t,a)=t\log(t/a)-t+a,\quad a_R=P_R f,\quad
  g=f\one_{\{f>2\}},\quad B_*=\pi g.
 \]
-Use $J(0,a)=a$ and $J(t,0)=+\infty$ for $t>0$. We have $D_R(f)=\pi J(f,a_R)$ and $B_*\le C\Var_\pi\sqrt f$ since $\pi(\sqrt f-1)^2\le2\Var_\pi\sqrt f$. On $f<e^8$, $J(f,1)\le C(\sqrt f-1)^2$. On $f\ge e^8$ with some $a_R<4$, $J(f,1)\le(4/3)J(f,a_R)$, and $4/3\le\alpha$. Denote the remaining set, where $f\ge e^8$ and all $a_R\ge4$, by $A$. Write $t=f(X)$ there and $j_R=J(t,a_R)/t$.
+Use $J(0,a)=a$ and $J(t,0)=+\infty$ for $t>0$. We have $D_R(f)=\pi J(f,a_R)$ and $B_*\le C\Var_\pi\sqrt f$ since $\pi(\sqrt f-1)^2\le2\Var_\pi\sqrt f$. On $f<e^8$, $J(f,1)\le C(\sqrt f-1)^2$. On $f\ge e^8$ with some $a_R<4$, $J(f,1)\le(4/3)J(f,a_R)$, and $4/3\le\alpha$. Denote the remaining set, where $f\ge e^8$ and all $a_R\ge4$, by ${\mathcal{A}}$. Write $t=f(X)$ there and $j_R=J(t,a_R)/t$.
 
 \emph{Combining length and direction costs.}
-Since $\log(t/a_R)\le j_R+1$, using $z\le e^z$ on $q_R-\log(t/a_R)+1$ gives
+On $\mathcal A$, $\log(t/a_R)=j_R+1-a_R/t\le j_R+1$.
+If $q_R>0$, put $z=q_R-\log(t/a_R)+1$. Then
 \[
- q_R\le j_R+T_R,\qquad T_R=e\,\one_{\{q_R>0\}}e^{q_R}a_R/t.
+ q_R-j_R=z-a_R/t\le z\le e^z
+       =e\,e^{q_R}\frac{a_R}{t}.
 \]
-By \eqref{integrable} and $a_R\le2+P_Rg$ we have
+For $q_R=0$ we use $j_R\ge0$. Thus in both cases
 \[
- \pi\Big(\one_A f\sum_R T_R\Big)
- \le C d^{-11}\sum_R\pi(a_R\one_{\{a_R\ge4\}})\le C B_* .
+ q_R\le j_R+T_R,\qquad T_R=e\,\one_{\{q_R>0\}}\,e^{q_R}\,\frac{a_R}{t}.
 \]
-As $L_R\ge q_R$, the subtraction for each chosen direction in \eqref{price} now gives
+On $\mathcal A$ the factor $f=t$ cancels the denominator. Since $a_R$ is constant along each $R$-fiber, \eqref{integrable} gives
+\[
+ \pi(\one_{\mathcal A} f T_R)
+ \le e\,\pi\left(a_R\one_{\{a_R\ge4\}}P_R(\one_{\{q_R>0\}}e^{q_R})\right)
+ \le C d^{-11}\pi(a_R\one_{\{a_R\ge4\}}).
+\]
+%
+On $\{a_R\ge4\}$ we have $a_R\le2+P_Rg\le a_R/2+P_Rg$. Summing and using $b\le d^2$ gives $\pi(\one_{\mathcal A} f\sum_R T_R)\le C B_*$. Now subtract $\sum_{R\in I} L_R$ from \eqref{price} and add $\sum_{R\in I}\log(t/a_R)$. The $+1$ in each bound $\log(t/a_R)\le j_R+1$ contributes $|I|=h\le d$ in total. We absorb this into $Cd\log d$. Since $L_R\ge q_R$,
 \begin{align}\label{combine}
  \log S_*-\sum_{R\in I}\log\ell_R+\sum_{R\in I}\log(t/a_R)
  &\le C d\log d+\alpha\sum_R q_R+\sum_{R\in I}(j_R-q_R)\notag\\
  &\le C d\log d+\alpha\sum_R(j_R+T_R).
 \end{align}
 
-\emph{Conditional information.}
-Let $\mu=f\pi$ and $\rho_R=\log(\ell_R a_R/f)$ on $f>0$. This is minus the log of the conditional probability of the table within its fiber. The left side of \eqref{combine} is $\log S_*-\sum_{R\in I}\rho_R$. For each label $I$, restrict $\mu$ to $A_I=A\cap\{I(X)=I\}$ and renormalize, skipping null labels. Write $\rho_R^I$ for the conditional information of this new law. In the coordinates of the basis $I$, conditioning on all coordinates except that of $R\in I$ specifies a parallel line. Two integer tables on that line differ by an integer multiple of the switch since a switch has a unit entry. Thus conditioning specifies exactly a fiber, without any unimodularity hypothesis on $I$. By the entropy chain rule and conditioning,
-\[
- \int_{A_I}\sum_{R\in I}\rho_R^I\,d\mu\le
- \int_{A_I}\log\frac{\mu(A_I)}{\mu(X)}\,d\mu
- \le\int_{A_I}\log\frac1{\mu(X)}\,d\mu.
-\]
-On $A_I$, $\rho_R-\rho_R^I=\log(a_R/P_R(f\one_{A_I}))$. Bound this by $12\log d+d^{-12}a_R/P_R(f\one_{A_I})$. For fixed $R$ the integral of the ratio on each fiber, averaged against $f\one_{A_I}$, costs at most $a_R$. Only fibers with $a_R\ge4$ and at most $d^6$ labels on each fiber need to be counted by Lemma~\ref{basis}. Hence the ratios after multiplying by $d^{-12}$ and summing over all labels and rectangles cost at most $2b d^{-6} B_*$. The logarithmic terms cost at most $12h\log d\,B_*$, since only the chosen directions are used at any table.
+The last step uses $\alpha\ge1$. The coefficient of $q_R$ is $\alpha-1$ on $I$ and $\alpha$ elsewhere, so all substitutions are in the same direction.
 
-Now $\log S_*-\log(1/\mu(X))\ge\log f(X)$ and $J(f,1)\le f\log f$ on $A$. Integrating \eqref{combine} over $A$ against $\mu$ therefore gives
+\emph{Conditional information.}
+Let $\mu=f\pi$ and $\rho_R=\log(\ell_R a_R/f)$ on $f>0$. This is minus the log of the conditional probability of the table within its fiber. The left side of \eqref{combine} is $\log S_*-\sum_{R\in I}\rho_R$. For each label $I$, restrict $\mu$ to ${\mathcal{A}}_I={\mathcal{A}}\cap\{I(X)=I\}$ and renormalize, skipping null labels. Write $\rho_R^I$ for the conditional information of this new law. In the coordinates of the basis $I$, conditioning on all coordinates except that of $R\in I$ specifies a parallel line. Two integer tables on that line differ by an integer multiple of the switch since a switch has a unit entry. Thus conditioning specifies exactly a fiber, without any unimodularity hypothesis on $I$. By the entropy chain rule and conditioning,
 \[
- \pi(\one_A J(f,1))\le \alpha\sum_R\pi(\one_A J(f,a_R))+C d\log d\,B_* .
+ \int_{{\mathcal{A}}_I}\sum_{R\in I}\rho_R^I\,d\mu\le
+ \int_{{\mathcal{A}}_I}\log\frac{\mu({\mathcal{A}}_I)}{\mu(X)}\,d\mu
+ \le\int_{{\mathcal{A}}_I}\log\frac1{\mu(X)}\,d\mu.
+\]
+On ${\mathcal{A}}_I$, $\rho_R-\rho_R^I=\log(a_R/P_R(f\one_{{\mathcal{A}}_I}))$. Bound this by $12\log d+d^{-12}a_R/P_R(f\one_{{\mathcal{A}}_I})$. For fixed $R$ the integral of the ratio on each fiber, averaged against $f\one_{{\mathcal{A}}_I}$, costs at most $a_R$. Only fibers with $a_R\ge4$ and at most $d^6$ labels on each fiber need to be counted by Lemma~\ref{basis}. Hence the ratios after multiplying by $d^{-12}$ and summing over all labels and rectangles cost at most $2b d^{-6} B_*$. The logarithmic terms cost at most $12h\log d\,B_*$, since only the chosen directions are used at any table.
+
+Now $\log S_*-\log(1/\mu(X))\ge\log f(X)$ and $J(f,1)\le f\log f$ on ${\mathcal{A}}$. Integrating \eqref{combine} over ${\mathcal{A}}$ against $\mu$ therefore gives
+\[
+ \pi(\one_{\mathcal{A}} J(f,1))\le \alpha\sum_R\pi(\one_{\mathcal{A}} J(f,a_R))+C d\log d\,B_* .
 \]
 Combining with the two earlier regions proves \eqref{defective}.
 \end{proof}
 As $J(t,a)\ge(\sqrt t-\sqrt a)^2$, conditional least squares gives $\sum_R D_R(f)\ge b\gamma\Var_\pi\sqrt f$. This proves Theorem~\ref{entropy} for integer tables. Combining it with \eqref{kltransfer} gives \eqref{transfer}.
 
 \subsection{The optimal one-step loss at high entropy}\label{sharpkl}
-Fix $m,n$. For probability densities $f$ of finite relative entropy $H=\Ent_\pi f$, consider
+Fix $m,n$ and put $k=\min(m,n)$, including $k=2$. For probability densities $f$ with $0<\Ent_\pi f<\infty$, consider
 \[
- \Lambda(f)=\frac{H-\Ent_\pi(Pf)}{H}.
+ \Lambda(f)=\frac{\Ent_\pi f-\Ent_\pi(Pf)}{\Ent_\pi f}.
 \]
 Then, separately for integer and real tables,
 \begin{equation}\label{limit}
- \lim_{A\to\infty}\inf_{r,c,\ f:\ H\ge A}\Lambda(f)=\frac{1}{\alpha b}.
+ \lim_{u\to\infty}\inf_{r,c,\ f:\ \Ent_\pi f\ge u}\Lambda(f)=\frac{1}{\alpha b}.
 \end{equation}
 Indeed by entropy concavity for probability laws, or by adjoining the uniform rectangle label and using the chain rule,
 \[
- 0\le H-\Ent_\pi(Pf)-b^{-1}\sum_R D_R(f)\le \log b .
+ 0\le \Ent_\pi f-\Ent_\pi(Pf)-b^{-1}\sum_R D_R(f)\le \log b .
 \]
 The extra loss is the mutual information between the rectangle label and the output. Now \eqref{defective} gives the lower bound as $\Var_\pi\sqrt f\le1$. For integer tables Proposition~\ref{atom} gives the reverse bound in the limit.
 
-For real tables, \eqref{defective} passes to the limit by Section~\ref{apps}. For sharpness take the doubly stochastic $k\times k$ polytope $K$ extended by zero lines. Use the uniform probability on $(1-\eta)I_k+\eta K$, with $0<\eta<1/2$. Its entropy relative to uniform volume is $(k-1)^2\log(1/\eta)$. For $Y$ uniform on $K$, write $X=(1-\eta)I_k+\eta Y$ and $s_R(Z)$ for the real segment length in increment units within the active square. The conditional entropy loss is
+For real tables, \eqref{defective} passes to the limit by Section~\ref{apps}. For sharpness take the doubly stochastic $k\times k$ polytope ${\mathcal{K}}$ extended by zero lines. Use the uniform probability on $(1-\eta)I_k+\eta {\mathcal{K}}$, with $0<\eta<1/2$. Its entropy relative to uniform volume is $(k-1)^2\log(1/\eta)$. For $Y$ uniform on ${\mathcal{K}}$, write $X=(1-\eta)I_k+\eta Y$ and $\lambda_R(Z)$ for the real segment length in increment units within the active square. The conditional entropy loss is
 \[
- D_R(f)=\E\log\frac{s_R(X)}{\eta s_R(Y)}.
+ D_R(f)=\E\log\frac{\lambda_R(X)}{\eta \lambda_R(Y)}.
 \]
-Indeed the smaller section is the scaled preimage section. If the row and column index pairs agree, $1-\eta\le s_R(X)\le 2$. Otherwise $s_R(X)\le 2\eta$. Also $\E|\log s_R(Y)|<\infty$, since $s_R(Y)\ge\min_{ij} Y_{ij}$ on the active square, and shrinking $K$ toward the constant table by a factor $1-kt$ gives $\Pr(\min_{ij}Y_{ij}<t)\le1-(1-kt)^{(k-1)^2}$ for $0<t<1/k$. Rectangles meeting zero lines contribute zero. Hence $\sum_R D_R(f)=\binom k2\log(1/\eta)+O_k(1)$, as needed. These examples also show that the leading coefficient in \eqref{defective} cannot be improved even with an arbitrary finite dimension-dependent coefficient on the variance.
+Indeed the smaller section is the scaled preimage section. If the row and column index pairs agree, $1-\eta\le \lambda_R(X)\le 2$. Otherwise $\lambda_R(X)\le 2\eta$. Also $\E|\log \lambda_R(Y)|<\infty$, since $\lambda_R(Y)\ge\min_{ij} Y_{ij}$ on the active square, and shrinking ${\mathcal{K}}$ toward the constant table by a factor $1-kt$ gives $\Pr(\min_{ij}Y_{ij}<t)\le1-(1-kt)^{(k-1)^2}$ for $0<t<1/k$. Rectangles meeting zero lines contribute zero. Hence $\sum_R D_R(f)=\binom k2\log(1/\eta)+O_k(1)$, as needed. These examples also show that the leading coefficient in \eqref{defective} cannot be improved even with an arbitrary finite dimension-dependent coefficient on the variance.
 
 \section{Real margins and algorithmic consequences}\label{apps}
 \subsection{Real transportation polytopes}
@@ -588,23 +727,30 @@ Let $X$ be any real starting table. For integer $k\to\infty$ use the integer tab
 
 Couple any fixed finite number of steps using common rectangles and a common uniform quantile at each step. The segment endpoints are continuous functions of the entries by the diagonal minimum formula. The grid quantile for the signed increment differs from the corresponding interval quantile by at most $1/k$. Thus the finite-time laws converge weakly even for boundary starts. Rectangles hitting original zero lines merely hold in both chains. Total variation is lower semicontinuous under joint weak convergence by testing bounded continuous functions. This gives the same pointwise mixing bound for every real start.
 
-On the limiting polytope Fubini along parallel switch lines identifies the conditional law as uniform length. A forced move of length zero acts as the identity. Hence these averages again act as orthogonal projections. For continuous test functions on the common box the same coupling with stationary starts gives convergence of variances and rectangle energies. By density in $L^2$ the gap estimate follows. The entropy inequalities of Theorems~\ref{tworow}, \ref{threethm} and \ref{entropy} pass to continuous bounded nonnegative functions since each conditional average converges along every converging sequence of tables and $t\log t$ is continuous at zero. Bounded measurable functions follow by bounded $L^1$ approximation and contractivity of conditional expectation. For an integrable $f\ge0$, apply the bound to $f\wedge K$ and let $K$ increase. Each conditional entropy is increasing under this truncation limit. On a fiber the derivative in $K$ is $\Pr(f>K)\log(K/\E[f\wedge K])\ge0$ almost everywhere, with null fibers interpreted separately. The same argument applies to full entropy. Monotone convergence and $L^2$ convergence of the square roots give the assertion. Applying the real gap inequality now gives Theorem~\ref{entropy} with the actual real gap.
+On the limiting polytope Fubini along parallel switch lines identifies the conditional law as uniform length. A forced move of length zero acts as the identity. Hence these averages again act as orthogonal projections. For continuous test functions on the common box the same coupling with stationary starts gives convergence of variances and rectangle energies. By density in $L^2$ the gap estimate follows. The entropy inequalities of Theorems~\ref{tworow}, \ref{threethm} and \ref{entropy} pass to continuous bounded nonnegative functions since each conditional average converges along every converging sequence of tables and $t\log t$ is continuous at zero. Bounded measurable functions follow by bounded $L^1$ approximation and contractivity of conditional expectation. For an integrable $f\ge0$, apply the bound to $f\wedge u$ and let $u$ increase. Each conditional entropy is increasing under this truncation limit. On a fiber the derivative in $u$ is $\Pr(f>u)\log(u/\E[f\wedge u])\ge0$ almost everywhere, with null fibers interpreted separately. The same argument applies to full entropy. Monotone convergence and $L^2$ convergence of the square roots give the assertion. Applying the real gap inequality now gives Theorem~\ref{entropy} with the actual real gap.
 
 \paragraph{A sharper continuous estimate.}
 The subprobability in Lemma~\ref{sub}, also with the parameters of Section~\ref{sharp}, passes to the real limit. On the compact common box take a weakly converging subsequence. The mass bound survives, as do both dominations, by testing nonnegative continuous functions. Applying \eqref{kltransfer} and Theorem~\ref{entropy} gives \eqref{transfer} with the actual real gap.
 
-For clarity we derive the sharper real gap bound from Kook and Vempala \cite[Theorem 1.1]{KV}. Delete forced zero lines for the coordinates, keeping $b$ for the original scan. Use the scaling in Lemma~\ref{thick} without any lower bound on positive margins. Place $\min(r_i,c_j)/(2d)$ units in each cell and complete by the outer product of the residual margins divided by their common total. At this point every scaled cell is at least $1/(2d)$. The scaled body in $h$ free coordinates has diameter at most $\sqrt h$ and contains an open ball of radius $1/(2d\sqrt h)$ by the coefficient bound. After enlarging to contain a unit ball its Poincar\'e constant is $O(d^2h^2)$ by the convex diameter inequality \cite{PW}. Coordinate hit-and-run here uses precisely the $h$ pivot rectangles. For $h\ge2$ the cited theorem gives inverse gap $O(h^3 d^2 h^2)$ on this subset of moves. Comparison with the full scan multiplies the bound by at most $b/h$, giving $O(d^8)$. For $h=1$ a full refresh occurs with probability at least $1/b$. This argument for a gap alone would not supply the point-start estimate at a vertex.
+We use Kook and Vempala \cite[Theorem 1.1]{KV} in the following form. Let $h\ge2$ and let $\mu$ be uniform on a bounded open convex set in $\R^h$ containing the unit ball. If $C_P(\mu)$ is the best constant in
+$\Var_\mu g\le C_P(\mu)\int\|\nabla g\|^2\,d\mu$, the chain which chooses a coordinate uniformly and resamples along its chord has inverse spectral gap at most $C h^3 C_P(\mu)$. This is an $L^2$ statement, so removing the boundary of a full-dimensional body does not affect its application.
+
+Delete forced zero lines for the coordinates, keeping $b$ for the original scan. Use the scaling in Lemma~\ref{thick} without any lower bound on positive margins. Place $\min(r_i,c_j)/(2d)$ units in each cell and complete by the outer product of the residual margins divided by their common total. At this point every scaled cell is at least $1/(2d)$. The scaled body in $h$ free coordinates has diameter at most $\sqrt h$ and contains an open ball of radius $1/(2d\sqrt h)$ by the coefficient bound. After translating this point to the origin and dilating by $4d\sqrt h$ to contain the closed unit ball in the interior, its Poincar\'e constant is $O(d^2h^2)$ by the convex diameter inequality \cite{PW}. Coordinate hit-and-run here uses precisely the $h$ pivot rectangles. For $h\ge2$ the cited theorem gives inverse gap $O(h^3 d^2 h^2)$ on this subset of moves. Comparison with the full scan multiplies the bound by at most $b/h$, giving $O(bd^2h^4)=O(d^8)$ since $b\le d^2$ and $h\le d$. When $h=1$ a full refresh occurs with probability at least $1/b$, and a singleton needs no updates. Substituting in \eqref{transfer} gives
+\[
+ \mix(\ep)\le C d^9\log d\,\big(\log d+\log(1/\ep)\big).
+\]
+The two-round domination lets us use this estimate even from a vertex, whose initial law is singular on a positive-dimensional polytope.
 
 \subsection{Unit increments}
 Let $P_{\pm}$ hold with probability $1/2$, otherwise choose a rectangle and sign uniformly and propose the corresponding unit switch, rejecting infeasible proposals. Then
 \[
  \gap(P_{\pm})^{-1}\le 4(N+1)^2\gap(P)^{-1}.
 \]
-Indeed on a fiber of size $s\le N+1$,
-$\sum_i(f_i-\bar f)^2=s^{-1}\sum_{i<j}(f_i-f_j)^2\le s^2\sum_{i<s}(f_i-f_{i+1})^2$.
+Indeed on a fiber of size $\ell\le N+1$,
+$\sum_i(f_i-\bar f)^2=\ell^{-1}\sum_{i<j}(f_i-f_j)^2\le \ell^2\sum_{i<\ell}(f_i-f_{i+1})^2$.
 Sum over fibers and use the coefficient $1/(4b|\Om|)$ of each undirected unit edge. The worst-case exponent of $N$ is sharp. With four margins $N/2$ on a $2\times2$ table, the top left entry has variance of order $N^2$ and bounded unit energy.
 
-An earlier claim of polynomial mixing for the unit walk appears in Kayibi, Pirzada and Chishti \cite{KPC}. The path count in their Lemma~9 cannot hold as stated. For four margins equal to four, the five tables form a path indexed by the top left entry. All six ordered pairs from $\{0,1\}$ to $\{2,3,4\}$ must use the oriented edge $1\to2$, exceeding the claimed bound of five. Our comparison avoids that congestion estimate.
+An earlier claim of polynomial mixing for the unit walk appears in Kayibi, Pirzada and Chishti \cite{KPC}. The path count in their Lemma~9 cannot hold as stated. For four margins equal to four, the five tables form a path indexed by the top left entry. All six ordered pairs from $\{0,1\}$ to $\{2,3,4\}$ must use the oriented edge $1\to2$, exceeding the claimed bound of five. The comparison above bypasses the disputed count and bounds the inverse gap polynomially in $d$ and $N$.
 
 
 \appendix
@@ -625,23 +771,23 @@ Fix any other coordinates, sum out some balanced cells and write $\Phi$ for the 
 \]
 We claim that $M$ has at most one positive eigenvalue. Without summed cells the factors are positive log-concave functions of disjoint coordinate sums, one for each row of $x$ and column of $y$. Ignore zero coordinates, whose rows vanish. For a factor $\psi$ evaluated at sum $a$, put $r=\psi(a-1)/\psi(a)$ and $c=\psi(a-2)\psi(a)/\psi(a-1)^2\le1$. Divide by the positive weight formula at the display (ignoring the slice) and scale each row and column by the reciprocal of its $r$. The matrix becomes the all-ones matrix minus the sum over groups $G$ of $(1-c_G)\one_G\one_G^\top$, with an additional nonnegative diagonal subtracted for forbidden double removals. This proves the claim.
 
-Here is the induction step and the quadratic estimate needed later. Expose a new pair of capacity $b_0\ge2$ at $(j,D-j)$ with $D=b_0$ or $b_0+1$, keeping an old display $p$ so the excess is two. For this paragraph $\Phi$ includes the new pair as arguments. Write
+Here is the induction step and the quadratic estimate needed later. Expose a new pair of capacity $b_0\ge2$ at $(j,\sigma-j)$ with $\sigma=b_0$ or $b_0+1$. Choose the old display $p$ so that $(p,j,\sigma-j)$ has excess two. For this paragraph $\Phi$ includes the new pair as arguments. Write
 \[
  \begin{split}
- (V_j)_{ik}&=\Phi(p-e_i-e_k,j,D-j),\\
- S_i(l)&=\Phi(p-e_i,l,D-1-l),\qquad
- u_j=\Phi(p,j-1,D-1-j).
+ (V_j)_{ik}&=\Phi(p-e_i-e_k,j,\sigma-j),\\
+ S_i(l)&=\Phi(p-e_i,l,\sigma-1-l),\qquad
+ u_j=\Phi(p,j-1,\sigma-1-j).
  \end{split}
 \]
-Use zero for invalid arguments. In particular $u_0=u_D=0$ and $u_j>0$ for $1\le j<D$ by strict positivity on the slice. The induction hypothesis applies to the matrix
+Use zero for invalid arguments. In particular $u_0=u_\sigma=0$ and $u_j>0$ for $1\le j<\sigma$ by strict positivity on the slice. The induction hypothesis applies to the matrix
 \[
  M_j=\begin{pmatrix}V_j&S(j-1)&S(j)\\
  S(j-1)^\top&u_{j-1}&u_j\\ S(j)^\top&u_j&u_{j+1}\end{pmatrix}
 \]
-at every admissible $j$, namely $0,\ldots,D$ for $D=b_0$ and $1,\ldots,D-1$ otherwise. Given $h$ with $\sum_{l=0}^{D-1}h^\top S(l)=0$, define
+at every admissible $j$, namely $0,\ldots,\sigma$ for $\sigma=b_0$ and $1,\ldots,\sigma-1$ otherwise. Given $h$ with $\sum_{l=0}^{\sigma-1}h^\top S(l)=0$, define
 \[
- g_j=\frac{\sum_{l<j}h^\top S(l)}{u_j}\quad (1\le j<D),
- \qquad g_0=g_D=0,\qquad a_j=u_jg_j^2 ,
+ g_j=\frac{\sum_{l<j}h^\top S(l)}{u_j}\quad (1\le j<\sigma),
+ \qquad g_0=g_\sigma=0,\qquad a_j=u_jg_j^2 ,
 \]
 extending by zero beyond the endpoints. Then $h^\top S(l)=u_{l+1}g_{l+1}-u_lg_l$ and
 \begin{equation}\label{second}
@@ -649,9 +795,9 @@ extending by zero beyond the endpoints. Then $h^\top S(l)=u_{l+1}g_{l+1}-u_lg_l$
 \end{equation}
 Indeed $v=(h,g_j,-g_j)$ pairs with the last two directions under $M_j$ to give $u_{j-1}(g_j-g_{j-1})$ and $u_{j+1}(g_{j+1}-g_j)$. For either of the last two directions of positive square, subtract the projection of $v$ onto that direction using the form $M_j$. The remaining square is nonpositive by the signature. Thus $v^\top M_j v$ is at most the sum of $u_{j\pm1}(g_j-g_{j\pm1})^2$ over the two signs. If both diagonal entries vanish, the sum of the two directions has positive square and pairs to zero with $v$, giving the same bound. Expansion gives \eqref{second}.
 
-For $D=b_0$, summing \eqref{second} gives nonpositivity of $\sum_j V_j$ on a subspace of codimension at most one. This proves the claimed induction for balanced summation. For $D=b_0+1$, multiply by $j(D-j)$ and sum the interior indices. The negative second difference of $j(D-j)$ is two, so
+For $\sigma=b_0$, summing \eqref{second} gives nonpositivity of $\sum_j V_j$ on a subspace of codimension at most one. This proves the claimed induction for balanced summation. For $\sigma=b_0+1$, multiply by $j(\sigma-j)$ and sum the interior indices. The negative second difference of $j(\sigma-j)$ is two, so
 \begin{equation}\label{cost}
- 2\sum_{j=1}^{D-1}u_jg_j^2\le -h^\top\left(\sum_{j=1}^{D-1}j(D-j)V_j\right)h.
+ 2\sum_{j=1}^{\sigma-1}u_jg_j^2\le -h^\top\left(\sum_{j=1}^{\sigma-1}j(\sigma-j)V_j\right)h.
 \end{equation}
 
 \subsection{A comparison between adjacent children}
@@ -666,11 +812,11 @@ Fix $1\le l\le U$ with $z_-=z_{l-1},z_+=z_l$ positive. Consider all displays on 
 
 Work first with the soft weights, extending $H$ arbitrarily but finitely to zero-limit profiles. Suppress $\eta$ on quantities in the recursion. Beginning with the special pair at $s$, display the subsequent pairs one at a time at occupancy $U$. Coordinates at and after $s$ already displayed are called old. For each old coordinate $i$ let $s_i$ be the mass after removing one unit there and summing undisplayed balanced cells. Maintain real coefficients $h_i$ with $\sum_i s_i h_i=0$, with potential $\Psi=\sum_i s_i h_i^2$. Initially take $h=(1/z_-,-1/z_+)$ using the soft masses. The initial linear functional on $H$ is the difference of the soft child means.
 
-To branch at the next cell $v$, use \eqref{cost} with $D=U+1$. In child $(j,U-j)$, $0\le j\le U$, retain all old coefficients and append $g_j,-g_{j+1}$. The old masses there are $S(j)$ and the new ones $u_j,u_{j+1}$. Thus balance holds in every child. The change in summed potential is $2\sum_j u_jg_j^2$. For each undisplayed small cell $t$ define $Q_t=h^\top(\sum_{a=1}^U a(U+1-a)V_a)h$ using $t$ as the new pair and summing all other undisplayed cells in balance. The increase in potential is at most $-Q_v$.
+To branch at the next cell $v$, use \eqref{cost} with $\sigma=U+1$. In child $(j,U-j)$, $0\le j\le U$, retain all old coefficients and append $g_j,-g_{j+1}$. The old masses there are $S(j)$ and the new ones $u_j,u_{j+1}$. Thus balance holds in every child. The change in summed potential is $2\sum_j u_jg_j^2$. For each undisplayed small cell $t$ define $Q_t=h^\top(\sum_{a=1}^U a(U+1-a)V_a)h$ using $t$ as the new pair and summing all other undisplayed cells in balance. The increase in potential is at most $-Q_v$.
 
-For $t\ne v$ still undisplayed, the sum of the child values of $Q_t$ is at least its parent value. To verify this, let $K(r,w)$ be the common weight at old coordinates $r$ and pair $w$ at $v$, with the weighted display at $t$ just described and the other undisplayed cells summed. Old--old terms partition the parent sum. Mixed terms for the same old index cancel between branches $j$ and $j-1$, since both leave $(j-1,U-j)$ and have opposite coefficients. The new--new terms left after grouping by the remaining pair are
+For $t\ne v$ still undisplayed, the sum of the child values of $Q_t$ is at least its parent value. To verify this, let $\mathcal W(r,w)$ be the common weight at old coordinates $r$ and pair $w$ at $v$, with the weighted display at $t$ just described and the other undisplayed cells summed. Old--old terms partition the parent sum. Mixed terms for the same old index cancel between branches $j$ and $j-1$, since both leave $(j-1,U-j)$ and have opposite coefficients. The new--new terms left after grouping by the remaining pair are
 \[
- \sum_{k=0}^{U-2} K(p,(k,U-2-k))(g_{k+2}-g_{k+1})^2\ge0.
+ \sum_{k=0}^{U-2} \mathcal W(p,(k,U-2-k))(g_{k+2}-g_{k+1})^2\ge0.
 \]
 Indeed removing twice from the first coordinate, once from each or twice from the second gives respectively branches $k+2,k+1,k$. Invalid endpoint removals vanish. In particular $\Psi-\sum_{t\text{ undisplayed}}Q_t$ dominates the sum of the corresponding child quantities. Summing over levels therefore bounds the total leaf potential by $\Psi_{\rm root}-\sum_{t>s}Q_t({\rm root})$. The two diagonal removals in this last quadratic form give precisely the softened moments $C_{l-1},C_{l+1}$, and the mixed removal gives $C_l$, with the same softening. Consequently the bound on the total leaf potential is the softened expression for $R_l$ in \eqref{adj}.
 
@@ -678,7 +824,7 @@ At a leaf with display $p$, write $H_i=H(p-e_i)$ for valid removals only. The su
 
 Pass to the limit in this scalar inequality. There are finitely many terms and both child masses stay positive in the limit. No convergence of the recursive coefficients is needed. This proves \eqref{adj}. In addition
 \begin{equation}\label{moment}
- C_l\le K\max(z_{l-1},z_l),\qquad K=|S|(U+1)^2/4.
+ C_l\le K_{\rm mom}\max(z_{l-1},z_l),\qquad K_{\rm mom}=|S|(U+1)^2/4.
 \end{equation}
 For fixed $s,t$, the repair of Section~\ref{compressed} sends the configurations in the limiting moment injectively, with their completions, into one child. The receiver is in the row of $t$ and column of $s$. Since $t$ lies later in row-major order, the receiver is either $s$ or in a later row. The prefix survives and the repaired value at $s$ is respectively $l$ or $l-1$. Finally $a(U+1-a)\le (U+1)^2/4$.
 
@@ -695,9 +841,9 @@ Collecting coefficients of each interior $C_l$ in $\sum_l R_l F_l^2$ and droppin
  2ab'-(a-g_{l-1})^2-(b'+g_l)^2
  \le \frac{2F_l}{\max(x,y)}(g_{l-1}-g_l).
 \]
-Indeed subtracting $2a(g_{l-1}-g_l)$ leaves $-g_{l-1}^2-(a-b'-g_l)^2$, and subtracting $2b'(g_{l-1}-g_l)$ leaves $-g_l^2-(a-b'-g_{l-1})^2$. The upper bound is nonnegative by the flux identity, so \eqref{moment} bounds the total moment contribution by $2K V_g$. Finally $\sum_l F_l^2\le N_0(\sum z_j)V_g$. Thus $1/\lambda\le N_0(N_0+1)+2K+\epsilon N_0\sum z_j$. By the variational principle and \eqref{adj} the variance of the child means with masses $z_j$ is at most this coefficient times $\sum_l E_l$. Let $\epsilon\downarrow0$.
+Indeed subtracting $2a(g_{l-1}-g_l)$ leaves $-g_{l-1}^2-(a-b'-g_l)^2$, and subtracting $2b'(g_{l-1}-g_l)$ leaves $-g_l^2-(a-b'-g_{l-1})^2$. The upper bound is nonnegative by the flux identity, so \eqref{moment} bounds the total moment contribution by $2K_{\rm mom} V_g$. Finally $\sum_l F_l^2\le N_0(\sum z_j)V_g$. Thus $1/\lambda\le N_0(N_0+1)+2K_{\rm mom}+\epsilon N_0\sum z_j$. By the variational principle and \eqref{adj} the variance of the child means with masses $z_j$ is at most this coefficient times $\sum_l E_l$. Let $\epsilon\downarrow0$.
 
-The coordinatewise maximum of two distinct removals recovers their display. Its unique excess pair identifies the pivot, the cut and the earlier prefix. Thus all the leaf edges across all prefixes and cuts have unique ownership. Summing the conditional variance decomposition proves Lemma~\ref{aux}, since $U(U+1)+2K\le2dU^2$. If $S$ is empty the balanced variance vanishes.
+The coordinatewise maximum of two distinct removals recovers their display. Its unique excess pair identifies the pivot, the cut and the earlier prefix. Thus all the leaf edges across all prefixes and cuts have unique ownership. Summing the conditional variance decomposition proves Lemma~\ref{aux}, since $U(U+1)+2K_{\rm mom}\le2dU^2$. If $S$ is empty the balanced variance vanishes.
 
 \section{An exact three-row test and the remaining questions}\label{exacttest}
 A sufficient condition for the sharp three-row spectral bound involves only $3\times3$ tables. The following application uses a finite integer computation.
@@ -706,31 +852,84 @@ A sufficient condition for the sharp three-row spectral bound involves only $3\t
 For integer $3\times n$ tables with at most one column sum exceeding ten, $\gap(P)\ge1/b$. Equality is attainable for each $n\ge2$.
 \end{prop}
 \begin{proof}
-For a column pair $e$ let $B_e$ refresh both columns given their exterior, and put $D_e=I-B_e$, $L=\sum_e D_e$. We use $\succeq$ for quadratic form order. By the two-row gap bound applied after transposition and conditioning, $b(I-P)\succeq L$. We use the three-particle reduction of Caputo \cite[Theorem 3.1]{Cap}, recalling the argument with this normalization. For a triple $T$ put $L_T=\sum_{e\subset T}D_e$. Then
+For a column pair $e$ let $B_e$ refresh both columns given their exterior, and put $\Delta_e=I-B_e$, $\mathcal{L}=\sum_e \Delta_e$. We use $\succeq$ for quadratic form order. By the two-row gap bound applied after transposition and conditioning, $b(I-P)\succeq \mathcal{L}$. We use the three-particle reduction of Caputo \cite[Theorem 3.1]{Cap}, recalling the argument with this normalization. For a triple $T$ put $\mathcal{L}_T=\sum_{e\subset T}\Delta_e$. Then
 \[
- L^2-L\succeq\sum_T(L_T^2-L_T).
+ \mathcal{L}^2-\mathcal{L}\succeq\sum_T(\mathcal{L}_T^2-\mathcal{L}_T).
 \]
-Indeed each intersecting pair of distinct edges occurs in exactly one triple. Disjoint projections commute by conditional independence, so their products are nonnegative. It suffices to check $L_T\succeq I$ on centered functions conditional on the exterior of each triple. Then $L_T^2\succeq L_T$ and the same holds globally for $L$. Its kernel consists of constants since a column-pair refresh includes every feasible rectangle update on those columns and these moves connect by the cycle decomposition in Section~\ref{gapsection}. For equality take two row sums and two column sums equal to one and all others zero. Only the active rectangle mixes the two states.
+Indeed each intersecting pair of distinct edges occurs in exactly one triple. Disjoint projections commute by conditional independence, so their products are nonnegative. It suffices to check $\mathcal{L}_T\succeq I$ on centered functions conditional on the exterior of each triple. Then $\mathcal{L}_T^2\succeq \mathcal{L}_T$ and the same holds globally for $\mathcal{L}$. Its kernel consists of constants since a column-pair refresh includes every feasible rectangle update on those columns and these moves connect by the cycle decomposition in Section~\ref{gapsection}. For equality take two row sums and two column sums equal to one and all others zero. Only the active rectangle mixes the two states.
 
 Within a triple discard singleton cases. A zero column gives a full refresh on the other two, and a zero residual row reduces to the two-row inequality. Let the three positive column sums be $a\le b'\le c'$, so $b'\le10$. Denote the residual row totals by $r$. Write $x,y$ for the first two columns. They have sums $a,b'$ and satisfy $x+y\le r$. The last column is equivalent information to $z=x+y$.
 
-Form the bipartite graph on possible $x$ and $y$ with these feasible pairs as edges. Its Laplacian is $J$. Each color $z$ is a matching of size $n_z$. Write $w_z$ for the indicator vector of its endpoints. It suffices that
+Form the bipartite graph on possible $x$ and $y$ with these feasible pairs as edges. Denote its vertex set by $V_*$ and its Laplacian by $J$. Each color $z$ is a matching of size $n_z$. Write $w_z$ for the indicator vector of its endpoints. It suffices that
 \[
  M=J-\sum_z w_z w_z^\top/n_z
  \quad\text{has only one negative eigenvalue.}
 \]
 Indeed $M\one=-2d_*$ for the degree vector $d_*$. A negative direction in $d_*^\perp$ would therefore span a negative plane together with $\one$. For centered functions $u(x),v(y)$ this says $\|\E[u+v\mid z]\|_2^2\le\|u-v\|_2^2$. Completing a square gives $\|u+v+w(z)\|_2^2\le 2(\|u\|_2^2+\|v\|_2^2+\|w\|_2^2)$ for any centered $w$. The map $(u,v,w)\mapsto u+v+w$ thus has squared norm at most two. Its product with its adjoint is the sum of the three single-column projections on centered functions. This is exactly the desired triple inequality.
 
-Clip each $r_i$ to $a+b'$, which changes neither the graph nor its colors since $x_i+y_i\le a+b'$. Sort the clipped triple. Enumerate $1\le a\le b'\le10$ and $1\le r_1\le r_2\le r_3\le a+b'$ with either $r_3=a+b'$ or $\sum_i r_i\ge a+2b'$. In all 12,047 cases the coefficients of $\det(tI+DM)$ in descending order, skipping zeros, have one sign change, where $D=\operatorname{lcm}_z n_z$. Descartes' rule gives the assertion. We supply two integer checks. The script \texttt{review/local\_gap.py} performs this sign test. Independently, \texttt{review/cross\_gap.py} enumerates the colors first and checks positive semidefiniteness of $N_*M+d_*d_*^\top$ by fraction-free elimination, where $N_*$ is the edge count. This matrix kills $\one$ and agrees with $N_*M$ on $d_*^\perp$. The two computations agree on the nullity counts, including 605 singular cases.
+Clip each $r_i$ to $a+b'$, which changes neither the graph nor its colors since $x_i+y_i\le a+b'$. Sort the clipped triple. Enumerate $1\le a\le b'\le10$ and $1\le r_1\le r_2\le r_3\le a+b'$ with either $r_3=a+b'$ or $\sum_i r_i\ge a+2b'$. Indeed, before clipping, $\sum_i r_i=a+b'+c'\ge a+2b'$. If any entry is clipped, the largest resulting entry is $a+b'$. Conversely, in the latter case one can restore a total of at least $a+2b^{\prime}$ by adding to that entry without changing the graph.
+
+In all 12,047 cases the coefficients of $\det(tI+M_0 M)$ in descending order, skipping zeros, have one sign change, where $M_0=\operatorname{lcm}_z n_z$. Descartes' rule gives at most one positive root, counted with multiplicity. Since $\one^\top M\one=-4N_*<0$, where $N_*$ is the number of edges, there is exactly one negative eigenvalue of $M$.
+
+We supply two integer checks. The script \href{\proofsrc/review/local_gap.py}{\entry{local\_gap.py}} performs this sign test. Independently, \href{\proofsrc/review/cross_gap.py}{\entry{cross\_gap.py}} enumerates the colors first and checks positive semidefiniteness of $N_*M+d_*d_*^\top$ by fraction-free elimination. This matrix annihilates $\one$ and agrees with $N_*M$ on $d_*^\perp$. Deleting one row and the corresponding column suffices because $\one$ is in the kernel. For the singular case the second script checks a positive definite principal block of size equal to the exact rank. This suffices by the Schur complement. The rank-one adjustment removes the negative direction and adds one zero eigenvalue, since $\R^{|V_*|}=\langle\one\rangle\oplus d_*^\perp$ is an orthogonal decomposition for the bilinear form of $M$. The two computations agree on the case counts, singular counts and maximum nullities for each $b'$. In total 605 of the original matrices $M$ are singular.
 \end{proof}
 
-\paragraph{Open questions.}
+\subsection*{Open questions}
 Can the variance remainder in \eqref{defective} be removed at the sharp coefficient $2-2/\min(m,n)$? For three rows Theorem~\ref{threethm} removes it at the cost of a larger constant. In general even a universal constant with no remainder would give $O(b\log d)$ worst-case mixing at fixed accuracy by \eqref{kltransfer}. With zero margins allowed this order would be sharp, by padding the two-row lower example with zero rows and transposing if necessary. The prediction $\gap(P)\ge1/b$ suggested by \cite{Des} remains open for unrestricted three-row margins and in general. Linearizing an entropy estimate with coefficient $\alpha$ and zero remainder would only give $1/(\alpha b)$.
 
-\paragraph{Use of AI.}
-The author used OpenAI models to develop and review the proofs, draft the manuscript, run computational checks, and formalize selected arguments in Lean.
+\section{Verification and reproducibility}\label{artifacts}
+The proofs of Theorems~\ref{main}--\ref{entropy} do not use the finite enumeration. Only Proposition~\ref{finitegap} relies on it. The following table distinguishes the proof in the text from the statements checked in Lean. All Lean names in the table have prefix \entry{RectangleBath.}
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Scope of verification\\
+\midrule
+General gap and mixing, Theorem~\ref{main} &
+Analytic proof. \entry{Compression.large\_block} checks the final absorption given the comparison and dispersion bounds. The geometry, lifts, auxiliary graph argument and two-round construction are proved in the text.\\
+\addlinespace
+Two rows, Theorems~\ref{narrowintro} and~\ref{tworow} &
+\entry{two\_rows} proves the entropy inequality for all nonnegative functions on feasible integer two-row tables. The mixing argument and lower bound are in the text.\\
+\addlinespace
+Three rows, Theorems~\ref{narrowintro} and~\ref{threethm} &
+\entry{Three.entropy} assumes \entry{Three.Local}. The coupling that supplies this input in Lemma~\ref{channel} and the mixing conclusions are manuscript proofs.\\
+\addlinespace
+Theorem~\ref{entropy}, Sections~\ref{entsec} and~\ref{apps} &
+The sharp coefficient, one-step limit, passage to real tables and unit-walk comparison are proved analytically.\\
+\addlinespace
+Proposition~\ref{finitegap} &
+\entry{Spectral.schur\_to\_triple} and \entry{Spectral.caputo\_square} check algebraic implications under their stated hypotheses. The reduction is proved above. Two Python programs separately check the 12,047 reduced cases by exact integer arithmetic.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Interpretation of the Lean results.}
+A two-row table is represented by its first row with the prescribed sum and column bounds. The second row consists of the complements. The rectangle operators average uniformly over the actual finite fibers. The formal proof uses an exponential iteration in place of the maximization argument. In three rows, \entry{Three.Local} asks for a certificate for each unit transfer, allowing reversal of the endpoints. With $c=e^{-8}/(1+4e^6)$, the coarse comparison or the weighted bounds with weight $\E[W_A\one_G]$ in Lemma~\ref{channel} supply the two alternatives of \entry{Cert}. The formal implication gives coefficient $c/6$ on the entropy side. It does not construct this coupling.
+
+\paragraph{Sources and commands.}
+The repository is \url{https://github.com/Crykkkk/math}. The code used here is fixed at commit
+\href{\artifacts}{\entry{20694a2be2fe9ed44328d85e490151cd883850c9}}.
+The permanent links point to \href{\artifacts/lean}{the Lean project} and \href{\artifacts/review}{the two scripts and their outputs} in that snapshot.
+Run the commands below from the root of the materials package. For the pinned checkout, start in \entry{preprints/contingency} and replace \entry{scripts/} by its original name \entry{review/}. Use Elan, Git, Python and \entry{uv}, with Python assertions enabled.
+\begin{verbatim}
+sh lean/check.sh
+uv run --with python-flint==0.9.0 python scripts/local_gap.py
+uv run --with python-flint==0.9.0 python scripts/cross_gap.py
+\end{verbatim}
+The first four columns of each Python output give $b'$, the number of cases, the number of singular matrices and the largest nullity. The first program also prints a digest of the polynomial coefficients and case labels. The output files record 12,047 cases, 605 singular matrices and maximum nullity two. They are included with both programs.
+
+\paragraph{Audit and trust boundary.}
+The project uses Lean~4.26.0 and mathlib commit
+\href{https://github.com/leanprover-community/mathlib4/tree/2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}{\entry{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}}.
+The local proof sources contain no \entry{sorry}. The root file invokes \entry{\#print axioms} for seven entries. \href{\proofsrc/lean/Audit.lean}{\entry{Audit.lean}} checks 245 theorem declarations across 14 modules, including private and generated declarations. Their transitive axiom dependencies are confined to \entry{propext}, \entry{Classical.choice} and \entry{Quot.sound}. These checks rely on the Lean kernel, imported libraries and toolchain. They neither verify the interpretation of the statements nor certify the separate Python and FLINT computations.
+
+\section*{Use of artificial intelligence}
+The author used OpenAI models in Codex to develop and review mathematical arguments, draft and revise the manuscript, run computational checks and formalize parts of the proofs in Lean. Appendix~\ref{artifacts} specifies the statements checked and the remaining assumptions.
+
 
 \begin{thebibliography}{99}
+\raggedright
 \setlength{\itemsep}{3pt}
 \bibitem{Cap} P. Caputo. \href{https://alea.math.cnrs.fr/articles/v4/04-10.pdf}{On the spectral gap of the Kac walk and other binary collision processes}. \emph{ALEA Lat. Am. J. Probab. Math. Stat.} 4 (2008), 205--222.
 \bibitem{CS} P. Caputo and J. Salez. \href{https://arxiv.org/abs/2407.13457}{Entropy factorization via curvature}. arXiv:2407.13457 (2024).
@@ -747,16 +946,16 @@ In \emph{Discrete Probability and Algorithms}, IMA Volumes 72 (1995), 15--41.
 \href{https://www.sciencedirect.com/science/article/pii/S030439759900136X}{Polynomial-time counting and sampling of two-rowed contingency tables}.
 \emph{Theor. Comput. Sci.} 246 (2000), 265--278.
 \bibitem{DKM} M. Dyer, R. Kannan and J. Mount. Sampling contingency tables. \emph{Random Structures Algorithms} 10 (1997), 487--506.
-\bibitem{Eco} EcoDataLab. \href{https://github.com/EcoDataLab/contingency-tables/blob/d851f00508840e5182fe5e9328446e65626f6e6b/formal/Math115/PhysicalExposureVariance.lean}{Localized transversal variance}, commit \texttt{d851f00}, and
-\href{https://github.com/EcoDataLab/contingency-tables/blob/73c900bd702a2299ebc63c8c5db524fcbd61a863/research/physical-spectral/formal/Research/RetainedTransversalVariance.lean}{spectral transversal variance}, research branch, commit \texttt{73c900b}. Lean source, accessed 12 December 2026.
+\bibitem{Eco} EcoDataLab. \url{https://github.com/EcoDataLab/contingency-tables}. \href{https://github.com/EcoDataLab/contingency-tables/blob/d851f00508840e5182fe5e9328446e65626f6e6b/formal/Math115/PhysicalExposureVariance.lean}{Localized transversal variance}, commit \texttt{d851f00}, and
+\href{https://github.com/EcoDataLab/contingency-tables/blob/73c900bd702a2299ebc63c8c5db524fcbd61a863/research/physical-spectral/formal/Research/RetainedTransversalVariance.lean}{spectral transversal variance}, commit \texttt{73c900b}. Lean source, accessed 12 December 2026.
 The prefix argument also uses their \href{https://github.com/EcoDataLab/contingency-tables/blob/73c900bd702a2299ebc63c8c5db524fcbd61a863/research/retained-root/formal/Research/SpectralRetained.lean}{retained-moment path bound} at the latter commit.
 \bibitem{FQW} W. Fu, Q. Qin and G. Wang. \href{https://arxiv.org/abs/2606.22636}{Spectral gap for the binary fixed-margin swap chain}. arXiv:2606.22636 (2026).
 \bibitem{KPC} K. K. Kayibi, S. Pirzada and T. A. Chishti.
 \href{https://doi.org/10.1016/j.akcej.2017.10.001}{Sampling contingency tables}. \emph{AKCE Int. J. Graphs Comb.} 15 (2018), 298--306.
 \bibitem{KV} Y. Kook and S. S. Vempala.
 \href{https://arxiv.org/abs/2608.16878}{Spectral gaps of hit-and-run and coordinate hit-and-run}. arXiv:2608.16878 (2026).
-\bibitem{O} OpenAI. \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/main.pdf}{Exact uniform sampling of contingency tables with arbitrary margins}. Preprint, 24 September 2026.
-See also \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Combinatorics/ContingencyTables/Transport/WordContextVariance.lean}{the parameterized context variance lemma}.
+\bibitem{O} OpenAI. \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/main.pdf}{Exact uniform sampling of contingency tables with arbitrary margins}. Preprint, 24 September 2026. \url{https://github.com/openai/math}, commit \entry{231fff3}.
+See also \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Combinatorics/ContingencyTables/Transport/WordContextVariance.lean}{the parameterized context variance lemma in \entry{WordContextVariance.lean}}.
 \bibitem{PW} L. E. Payne and H. F. Weinberger. An optimal Poincar\'e inequality for convex domains.
 \emph{Arch. Rational Mech. Anal.} 5 (1960), 286--292.
 \bibitem{Smith} A. Smith. \href{https://arxiv.org/abs/1108.5415}{Analysis of convergence rates of some Gibbs samplers on continuous state spaces}. arXiv:1108.5415 (2011).

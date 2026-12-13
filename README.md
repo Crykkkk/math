@@ -5,9 +5,9 @@
 <!-- papers -->
 | Date | Preprint | Materials |
 | --- | --- | --- |
+| 2026-12-14 | [Margin-independent mixing of the rectangle heat bath for contingency tables](https://crykkkk.com/math/contingency/) | [PDF](preprints/contingency/paper.pdf) · [v1.1](https://github.com/Crykkkk/math/releases/tag/contingency-v1.1) · [TeX](preprints/contingency/source) · [Partial Lean proofs](preprints/contingency/lean) · [Checks](preprints/contingency/scripts) |
 | 2026-12-13 | [Undecidability of bag query containment and unconditional linear information inequalities](https://crykkkk.com/math/bag-containment/) | [PDF](preprints/bag-containment/paper.pdf) · [v1.4](https://github.com/Crykkkk/math/releases/tag/bag-containment-v1.4) · [TeX](preprints/bag-containment/source) · [Partial Lean proofs](supplements/entropy) |
 | 2026-12-13 | [Universal linear images of entropy and rank cones](https://crykkkk.com/math/universal-images/) | [PDF](preprints/universal-images/paper.pdf) · [v1.4](https://github.com/Crykkkk/math/releases/tag/universal-images-v1.4) · [TeX](preprints/universal-images/source) · [Partial Lean proofs](supplements/entropy) |
-| 2026-12-12 | [Margin-independent mixing of the rectangle heat bath for contingency tables](https://crykkkk.com/math/contingency/) | [PDF](preprints/contingency/paper.pdf) · [TeX](preprints/contingency/source) · [Partial Lean proofs](preprints/contingency/lean) · [Checks](preprints/contingency/review) |
 | 2026-12-12 | [A sharp shadow-enumerator bound on the distance of qubit codes](https://crykkkk.com/math/qubit/) | [PDF](preprints/qubit/paper.pdf) · [TeX](preprints/qubit/source) · [Partial Lean proofs](lean) |
 | 2026-12-12 | [The sharp asymptotic distance of Type II weight enumerators](https://crykkkk.com/math/type-ii/) | [PDF](preprints/type-ii/paper.pdf) · [TeX](preprints/type-ii/source) · [Partial Lean proofs](lean) |
 | 2026-12-03 | [The Price of Budgets in Matroid Intersection](https://crykkkk.com/math/matroid-intersection/) | [PDF](preprints/matroid-intersection/paper.pdf) · [Hexagon 2612.00276v1](https://hexagonmath.org/2612.00276v1) |

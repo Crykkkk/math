@@ -1,5 +1,5 @@
 """Exact 3-by-3 test for the three-row rectangle spectral bound.
-Run uv run --with python-flint==0.9.0 python review/local_gap.py
+Run uv run --with python-flint==0.9.0 python scripts/local_gap.py
 No floating point eigensolvers. All arithmetic is over integers.
 """
 from itertools import combinations_with_replacement
