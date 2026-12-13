@@ -9,8 +9,8 @@
     "lean": "The shared Lean project covers the reduction to entropy validity and both containment problems, including the fixed schema and fixed entropy forms. The four-graph construction, tropicalization argument and parts of the index coding results are proved in the manuscript.",
     "supplement": "entropy",
     "companion": "universal-images",
-    "provenance": "The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs.",
-    "version": "v1.2"
+    "provenance": "The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs. Feedback from Gemini also informed the revision.",
+    "version": "v1.3"
   },
   {
     "slug": "universal-images",
@@ -22,8 +22,8 @@
     "lean": "The shared Lean project covers the local and vector constructions, closed and exact images, the compact section and the exact two-value theorem. It also proves normalization and penalty estimates under explicit hypotheses. The manuscript supplies the finite coordinate padding, the conversion of tuple constraints and the computability hypotheses for this application. The logical, complexity and sharp relaxation factor applications are proved in the manuscript.",
     "supplement": "entropy",
     "companion": "bag-containment",
-    "provenance": "The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs.",
-    "version": "v1.2"
+    "provenance": "The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs. Feedback from Gemini also informed the revision.",
+    "version": "v1.3"
   },
   {
     "slug": "contingency",

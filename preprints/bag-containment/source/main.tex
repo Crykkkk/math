@@ -6,10 +6,10 @@
 \usepackage[margin=27.5mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,microtype}
 \usepackage{booktabs,tabularx,tikz}
-\newcommand{\releaseurl}{https://github.com/Crykkkk/math/releases/tag/bag-containment-v1.2}
+\newcommand{\releaseurl}{https://github.com/Crykkkk/math/releases/tag/bag-containment-v1.3}
 \newcommand{\leanurl}{https://github.com/Crykkkk/math/tree/25001f349f38cb4b64595cb94d5c9ff9caf2d773/supplements/entropy}
 \newcommand{\prooflink}{\par\noindent\begin{center}\small
-\href{\leanurl}{Lean 4 source at \texttt{github.com/Crykkkk/math}}\quad\href{\releaseurl}{v1.2 archive}\quad
+\href{\leanurl}{Lean 4 source at \texttt{github.com/Crykkkk/math}}\quad\href{\releaseurl}{Lean archive (v1.3)}\quad
 \hyperref[verification]{Verification, Section~\ref*{verification}}
 \end{center}}
 \newcolumntype{V}{>{\raggedright\arraybackslash}X}
@@ -17,7 +17,7 @@
 \newcommand{\rowspace}{\addlinespace[.45em]}
 \definecolor{link}{RGB}{23,57,110}
 \usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Undecidability of bag query containment and unconditional linear information inequalities},pdfauthor={Ruiyang Chen},pdfsubject={Version 1.2},pdfdisplaydoctitle=true}
+\hypersetup{pdftitle={Undecidability of bag query containment and unconditional linear information inequalities},pdfauthor={Ruiyang Chen},pdfsubject={Version 1.3},pdfdisplaydoctitle=true}
 \urlstyle{same}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,7 +41,7 @@
 \displaywidowpenalty=4000
 \title{\bfseries\LARGE Undecidability of bag query containment and\\[3pt]unconditional linear information inequalities}
 \author{Ruiyang Chen}
-\date{13 December 2026 \quad (v1.2)}
+\date{13 December 2026 \quad (v1.3)}
 
 \begin{document}
 \maketitle
@@ -67,10 +67,14 @@ For a Boolean conjunctive query (CQ) $Q$, let $\mathcal A(Q)$ be its list of ato
 where each tuple multiplicity $\mathsf{Rel}^{\mathcal D}(\mathbf a)$ is a nonnegative integer. Under \emph{bag-set} semantics those multiplicities belong to $\bits$. In both cases distinct satisfying assignments contribute separately to the count. For example, the query $\mathsf{Rel}(x,y),\mathsf{Rel}(x,z)$ on a set input returns the sum of the squared outdegrees of $\mathsf{Rel}$, with assignments satisfying $y=z$ included. Containment means $A({\mathcal D})\le B({\mathcal D})$ for every ${\mathcal D}$. We use computable many-one reductions throughout. A problem is co-r.e.-complete if its complement can be enumerated and every co-recursively enumerable set reduces to it.
 
 \begin{theorem}\label{thm:db}
-Containment of two ordinary Boolean CQs is co-r.e.-complete in both semantics. The queries may be required to be connected and $\alpha$-acyclic, over a fixed finite schema. They need no constants, comparisons, negation, unions or external coefficients. Self-joins are allowed. A single computable map from programs to query pairs witnesses both hardness statements.
+Containment of two ordinary Boolean CQs is co-r.e.-complete in both semantics. The queries may be required to be connected and $\alpha$-acyclic, over a fixed finite schema. They need no constants, comparisons, negation, unions or external coefficients. No two atoms in a query need be syntactically identical. Self-joins are allowed. A single computable map from programs to query pairs witnesses both hardness statements.
 \end{theorem}
 
+To enforce the no-duplicates convention we append a fresh private variable to each occurrence, increasing the arity of each relation consistently on both sides. The proof in Section~\ref{queries} uses validity on weighted inputs in one direction and a set counterexample in the other.
+
 Here $\alpha$-acyclicity means that the atom occurrences admit a join tree in which the occurrences of each variable induce a connected subtree. The construction allows a common variable in all atoms. The number of occurrences grows with the input. The fixed arities can be large, relation symbols can recur, and adjacent bags can share several variables. The simple join-tree restriction of~\cite[Theorem 3.3]{AK} therefore need not hold.
+
+Theorem~\ref{thm:db} answers the containment question of Chaudhuri and Vardi~\cite{CV}. The main technical result is Theorem~\ref{thm:entropy}. To use it for containment, we need both a bound on every law in the nonhalting case and a particularly structured counterexample in the halting case. Section~\ref{queries} turns the former into an inequality between counts and the latter into a set database violating it.
 
 For a tuple $X=(X_1,\ldots,X_d)$ of finite-valued random variables, $H(X_S)$ denotes the entropy of the subtuple indexed by $S\subseteq[d]$. The variables may have different alphabets. Validity quantifies over all finite joint laws with no bound on the alphabet sizes. The sign of the inequality is independent of the logarithm base.
 
@@ -96,10 +100,10 @@ For two connected simple graphs $G^{\prime},G$, universal validity of $t(G^{\pri
  t(G_0,\Gamma)^{u^2+1+3u}\le
  t(G_1,\Gamma)^{u^2}t(G_2,\Gamma)t(G_3,\Gamma)^{3u}
 \end{equation}
-for every $\Gamma$, with $u=4^n$, is co-r.e.-complete. The tropicalization of their density profile is not semialgebraic.
+for every $\Gamma$, with input $n\ge1$ and $u=4^n$, is co-r.e.-complete.
 \end{theorem}
 
-The comparison in Theorem~\ref{thm:graphs} uses two graphs rather than an arbitrary linear combination of densities. A separate application (Theorem~\ref{idxthm}) asks whether the broadcast rate of a supplied scalar index code can be strictly improved. This is r.e.-complete even when that rate is optimal among vector linear codes over each finite field.
+The same four graphs have a nonsemialgebraic tropicalized density profile (Theorem~\ref{thm:tropical}). A separate application (Theorem~\ref{idxthm}) asks whether the broadcast rate of a supplied scalar index code can be strictly improved. This is r.e.-complete even when that rate is optimal among vector linear codes over each finite field.
 
 \subsection{How the reduction works}
 A direct simulation faces a quantifier problem. It is natural to specify a computation by functional dependencies and independence assumptions and to derive a conclusion when all the assumptions hold. An unconditional inequality must also control laws violating the assumptions by arbitrarily small amounts. Compactness alone gives no linear rate for such control.
@@ -499,12 +503,20 @@ A quasi-uniform law is uniform on its support and so is every projection. Take $
 Linear functions of a uniform vector over a finite field have the required quasi-uniformity because every nonempty fiber is a coset. In the three-column construction $E=-3\log 2$ on the binary witness, so the right count is exactly one eighth of the left count. This same set instance witnesses failure under both semantics. Conversely, enumerating finite domains and finite tables semidecides failure in either semantics. In particular no computable function of the query pair bounds the size of a smallest set counterexample whenever one exists. Section~\ref{fixed} fixes the schema.
 
 \key{Connectivity and repetitions}
-To require connected queries, add a common variable to every atom as a new first coordinate. The new counts sum the old counts over database slices with that coordinate fixed. To witness failure use a single nonempty slice. A join tree is still a join tree after this change. If identical repeated atoms are undesirable, give each occurrence one additional private argument. Summing over that argument recovers a tuple weight. Unit-weight examples can use a single private value. Extend the arity of each affected symbol consistently on both sides. The common first variable belongs to every bag of the join tree, and a private variable belongs to only one. Both modifications therefore preserve positive arity and acyclicity.
+To require connected queries, add a common variable to every atom as a new first coordinate. The new counts sum the old counts over database slices with that coordinate fixed. To witness failure use a single nonempty slice. A join tree is still a join tree after this change. For the variant without duplicate atoms, extend every relation by one last argument and supply a distinct fresh variable at every occurrence. On either extended input semantics, summing independently over these private variables replaces each extended relation $\mathsf{Rel}^+$ by the bag relation
+\[
+                 \mathsf{Rel}(\mathbf a)=\sum_b \mathsf{Rel}^+(\mathbf a,b).
+\]
+Thus a valid comparison on all bags survives even if the extended inputs are restricted to sets. Conversely, a set counterexample lifts to a set counterexample by using a single fixed last value for all present tuples. This is why the same transformation works for this reduction in both semantics. The forward argument needs the bag guarantee because the projected weights can exceed one even for a set input. Each private variable occurs in only one bag of the join tree. The shared first variable and the fixed-schema property are preserved.
 
 \section{Putting the input in three coefficients}\label{fixed}
 We now fix the list of entropy variables. A single template must test every input length. We explain first how the coefficients select one length, then implement the estimates with an error proportional to the defect.
 
-Fix a unary universal machine $U$. On input $n\ge1$ it reads $n$ copies of one mark on the right of a blank scanned square, decodes $n-1$ as a program and simulates it on input zero. Reserve a fresh entry state $J$ and never return to it. Write $a$ for the mark. Ordinary machine states encode the scanned symbol. The stack rules and absolute positions follow the three-column proof. All ordinary instruction states are disjoint from the two new controls $L,\mathsf{ret}$ below.
+Fix a unary universal machine $U$. On input $n\ge1$ it reads $n$ copies of one mark on the right of a blank scanned square, decodes $n-1=\langle e,p\rangle$ and simulates program $e$ on input zero, ignoring $p$. Use a standard numbering of partial recursive programs and the pairing
+\[
+ \langle e,p\rangle=(e+p)(e+p+1)/2+p,\qquad e,p\ge0 .
+\]
+The inverse is computable by bounded search. For every fixed $p$, the map $e\mapsto 1+\langle e,p\rangle$ is an injection preserving halting. Its minimum tends to infinity effectively with $p$. Reserve a fresh entry state $J$ and never return to it. Write $a$ for the mark. Ordinary machine states encode the scanned symbol. The stack rules and absolute positions follow the three-column proof. All ordinary instruction states are disjoint from the two new controls $L,\mathsf{ret}$ below.
 
 \key{Why the coefficients are quadratic}
 Write $L_t$ for the potential while loading $t$ marks and $J_t$ for the potential at entry to the interpreter on those marks. Consider first the estimates at zero defect. Loading and reading back will give
@@ -639,7 +651,7 @@ This proves the strict violation with a fixed list of observables. The zero-defe
 Thus Theorem~\ref{thm:entropy} holds with fixed variables. The three forms are sums of conditional entropies, mutual informations and total correlations with nonnegative integer multipliers. The mapping to the coefficients is primitive recursive. Applying Section~\ref{queries} with this fixed list of entropy coordinates completes Theorem~\ref{thm:db}. We may reserve $\mathsf{Rel}$ and every $U_S$ for a nonempty subset of the fixed ground set once and for all. A coefficient of large magnitude becomes a long list of occurrences. No bound polynomial in the bit length of the coefficients is needed. This fixed-schema proof uses the strict violation just computed. The factor of eight pertains to the earlier three-column reduction.
 
 \key{Fixed positive and negative supports}
-After collecting equal nonempty subsets, each coefficient has the form $a_S u^2+b_S u+c_S$ with fixed integers $a_S,b_S,c_S$. For $u>1+\max_S(|b_S|+|c_S|)$ every nonzero polynomial has the sign of its leading term and every identically zero coefficient stays zero. Pad each program by a sufficiently long initialization that leaves its input unchanged. This gives an effective injection preserving halting and avoiding all codes below the fixed threshold. Thus even the sets of positive and negative coordinates can both be held fixed. This bounds the number of negative coordinates by an absolute constant, without giving a small value for that constant.
+After collecting equal nonempty subsets, each coefficient has the form $a_S u^2+b_S u+c_S$ with fixed integers $a_S,b_S,c_S$. For $u>1+\max_S(|b_S|+|c_S|)$ every nonzero polynomial has the sign of its leading term and every identically zero coefficient stays zero. Compute one padding parameter $p$ with $4^{1+\langle 0,p\rangle}$ above this bound. Use $n=1+\langle e,p\rangle$ for every program $e$. All polynomials and hence the bound were fixed before choosing $p$. Thus even the sets of positive and negative coordinates can both be held fixed. This bounds the number of negative coordinates by an absolute constant, without giving a small value for that constant.
 
 \section{A fixed family of query components}\label{blocks}
 We need a stronger property than equality of relation multiplicities. Each of four queries will have the same number of variables in every coordinate. This allows passage from counts to densities. We start with Chan's balancing theorem~\cite{Chan}.
@@ -743,13 +755,13 @@ Attach each vertex of each $J$ to the three anchors of its type. Write $C$ for t
 \node at (0,-1.8) {$J$ with $w$ at the center};
 \end{scope}
 \foreach \i/\y in {1/1,2/0,3/-1}{
- \draw[link,thick] (root)--(9.45,\y);
- \node[vertex] at (9.45,\y) {};
- \draw[densely dashed] (9.55,\y)--(10.18,\y);
+ \draw[link,thick] (root)--(9.10,\y);
+ \node[vertex] at (9.10,\y) {};
+ \draw[densely dashed] (9.20,\y)--(9.76,\y);
 }
-\node at (9.45,-1.8) {one type in $P(Q_j)$};
+\node at (9.10,-1.8) {$P(Q_j)$};
 \end{tikzpicture}
-\caption{One of the seven types. The highlighted anchor triple is joined to every vertex of its copy of $J$ and to every path vertex of this type. These common joins are omitted. Hollow points are clones. The three edges on the right illustrate adjacency to the root, and dashes lead to other types. Crossing lines do not create vertices.}
+\caption{One of the seven types. The highlighted anchor triple is joined to every vertex of its copy of $J$ and to every path vertex of this type. These common joins are omitted. Hollow points are clones. Right, three vertices of a single type in $P(Q_j)$, joined to the root. Dashes lead to other types. Crossing lines do not create vertices.}
 \label{fig:anchors}
 \end{figure}
 
@@ -772,7 +784,10 @@ The counterexample host preserves every strict violation because the total expon
 
 For the single-pair version glue $w$ copies of $G_0$ over their one common copy of $C$ and do the same with $w_j$ copies of each $G_j$ on the right. After fixing $\alpha$ the counts are exactly the two sides of (G3), and summing gives the result without H\"older. The counterexample still has the same common multiplier. Both graphs are connected of diameter two, with equal order and size. Removing $C$ leaves components of bounded size, so tree-depth is at most $|C|+\max_j|V(G_j)|$ by putting $C$ on one chain above the components. This proves the single-pair assertion of Theorem~\ref{thm:graphs}.
 
-\key{The tropicalization}
+\begin{theorem}[Four-graph tropicalization]\label{thm:tropical}
+For the four connected simple graphs $G_0,\ldots,G_3$ constructed in Section~\ref{graph}, the closed cone of rescaled negative log densities on positive host profiles is not semialgebraic, even with real parameters. In particular these four graphs are pairwise nonisomorphic.
+\end{theorem}
+\begin{proof}
 
 For a finite host $\Gamma$ put $v(\Gamma)=(t(G_i,\Gamma))_{i=0}^3$. We use the convention of negative logarithms. The tropicalization of the profile is
 \[
@@ -787,7 +802,8 @@ Use the polar $\mathcal T^\circ=\{\lambda:\lambda\cdot x\le0\ \text{for all }x\i
 the condition $\lambda(u)\in\mathcal T^\circ$ is precisely~\eqref{eq:four} on strictly positive host vectors. In the halting case our counterexample has positive counts in all four coordinates, since the underlying support is nonempty and every detached or identified block has an assignment. Thus on the inputs $u=4^n$ the polar test is equivalent to nonhalting.
 
 If $\mathcal T$ were semialgebraic, real quantifier elimination would make $\{u:\lambda(u)\in\mathcal T^\circ\}$ semialgebraic. A semialgebraic subset of the line is a finite union of intervals and points, so its membership would be eventually constant along $4^n$.
-The nonhalting set of a universal interpreter is neither finite nor cofinite. This contradiction applies even if the semialgebraic description has arbitrary real coefficients. It also shows that the four graphs are pairwise nonisomorphic. If there were only three distinct coordinates, the zero-sum exponent curve would lie in a space of dimension at most two, where every closed convex cone is semialgebraic.
+The nonhalting set of a universal interpreter is neither finite nor cofinite. This contradiction applies even if the semialgebraic description has arbitrary real coefficients. It also shows that the four graphs are pairwise nonisomorphic. Indeed, if at most three coordinates were distinct, retain one representative per isomorphism class and add exponents within each class. This leaves every pairing with a log profile unchanged. The merged exponents have sum zero. Intersect the polar of the reduced profile with this zero-sum subspace. The intersection is a closed convex cone of dimension at most two, hence semialgebraic (in a plane the possibilities are sectors, rays, lines, half-planes, the origin and the plane). Its inverse image under the merged polynomial curve would again be eventually constant along $4^n$, a contradiction.
+\end{proof}
 
 \section{Transfer to rank and consequences for proof systems}\label{rank}
 
@@ -803,7 +819,12 @@ For the upper bound let $K$ be the prime subfield. The ranks prescribe vanishing
 
 \end{proof}
 
-The reduction works for every class between the binary linear witnesses and the almost-entropic cone. A sound and complete effective proof system for any such class would enumerate the nonhalting set by enumerating proofs.
+\begin{corollary}[No effective complete calculus]\label{cor:calculus}
+Fix the number of variables in the fixed-template reduction of Theorem~\ref{thm:entropy}. Let $\mathcal V$ be any class of profiles in this dimension containing all finite binary linear entropy vectors and contained in the almost-entropic cone. There is no sound and complete proof system with computably enumerable theorems for validity on $\mathcal V$ of homogeneous integer linear information inequalities. In particular this holds for all finite joint laws and for the almost-entropic cone itself.
+\end{corollary}
+\begin{proof}
+Validity on finite laws extends to their closed conic hull by linearity and continuity. In the other direction every halting instance has a binary linear counterexample. Thus the computable list of forms in Theorem~\ref{thm:entropy} is valid on $\mathcal V$ exactly at the nonhalting indices. Enumerating theorems and dovetailing comparisons with this list would enumerate those indices. Since halting is also enumerable, this would decide halting. In particular any calculus with finite, effectively checkable proofs is subject to this obstruction.
+\end{proof}
 
 \key{Three statistics}
 For the fixed forms in Theorem~\ref{thm:entropy}, consider
@@ -815,7 +836,7 @@ over finite laws. Independent nonconstant frames with constant readouts give $Z>
 \section{Formal verification}\label{verification}
 An observation is a partition of a finite probability space. Its blocks play the role of values, and joint observation refines partitions. A change of log base scales every entropy in a homogeneous test by the same positive factor. In \entry{CQ.Code}, an atom records a relation number and an ordered list of variables. An assignment ranges over exactly the variables that occur. The evaluator multiplies natural-number weights over the list of atom occurrences and sums over assignments. Thus \entry{SetLe} restricts the \emph{input} weights to zero or one while retaining output multiplicities. The predicate \entry{Restricted} checks legal arities, a common variable and join trees for both queries.
 
-For a partial recursive program $c$, \entry{Nonhalting} means that \entry{c.eval 0} is undefined. The maps in \entry{CoREComplete} are primitive recursive. The predicate \entry{Gap8} requires a set input on which the first count is eight times the positive second count.
+For a partial recursive program $c$, \entry{Nonhalting} means that \entry{c.eval 0} is undefined. The maps in \entry{CoREComplete} are primitive recursive. The predicate \entry{Gap8} requires a set input on which the first count is eight times the positive second count. The private-variable variant in Section~\ref{queries} is a manuscript argument. Lean's \entry{Fixed.Signs.pad} uses composition with a program returning zero on input zero. The proofs \entry{pad\_nonhalting} and \entry{pad\_ge} give the two properties used here, independently of the pairing convention in Section~\ref{fixed}.
 
 \begin{center}\small
 \setlength{\tabcolsep}{4pt}
@@ -833,11 +854,11 @@ Fixed forms and schema, and fixed coefficient signs after collection and padding
 \rowspace
 Theorem~\ref{thm:graphs} &
 \entry{Graph.Query.program\_complete}, \entry{Graph.Query.menu\_bridge} &
-Program comparison via a different type construction and a conditional transfer. Section~\ref{graph} proves the specific four-graph construction, geometric bounds and tropicalization claim.\\
+Comparison indexed by program and conditional transfer of four counts. The specific graphs of Section~\ref{graph} and Theorem~\ref{thm:tropical} are manuscript proofs.\\
 \rowspace
 Corollary~\ref{cor:rank} &
 \entry{simultaneous} &
-Reduction over each field. Section~\ref{rank} supplies the fixed-dimension transfer and enumeration argument.\\
+Reduction over each field. The fixed-dimension transfer, enumeration and Corollary~\ref{cor:calculus} are proved in Section~\ref{rank}.\\
 \rowspace
 Theorem~\ref{idxthm} &
 \entry{Index.saves\_iff\_entropy}, \entry{Index.saves\_iff\_bits} &
@@ -846,8 +867,11 @@ Strict savings. The general type approximation, supplied scalar code and promise
 \end{tabularx}
 \end{center}
 
+\key{Which graph reduction is checked}
+In \entry{Amplify.Graph.Query}, \entry{program\_complete} quantifies over program codes. Its predicate compares \emph{homomorphism counts} into every finite nonempty simple host for a pair built from the program. The Lean construction uses a clique on eight vertices and seven 5-cycles. Each type sees the six clique vertices outside one edge of a rigid tree (\entry{GraphTree}, \entry{GraphFrame}). The separate \entry{menu\_bridge} transfers validity and bad-instance hypotheses for a supplied family of query components to the corresponding four-count comparison. Neither declaration identifies those graphs with the $K_6$ and Mycielskian construction here. Section~\ref{graph} gives the latter construction, the equal orders needed to pass to densities, the geometric restrictions and the polar argument.
+
 \key{Reproducing the checks}
-The \href{\releaseurl}{immutable release} contains \texttt{entropy-lean-v1.2.zip}.
+The \href{\releaseurl}{immutable release} contains \texttt{entropy-lean-v1.3.zip}.
 The \href{\leanurl}{source tree} is pinned to commit
 \href{\leanurl}{\texttt{25001f349f38cb4b64595cb94d5c9ff9caf2d773}}.
 It uses Lean~4.26.0 and mathlib revision
@@ -866,10 +890,17 @@ We ask whether a specified achievable broadcast rate admits a strict improvement
 
 A directed loopless graph specifies one independent $t$-bit message and one receiver at each vertex. The receiver wants its own message and knows those at the outgoing neighbors. Let $\beta$ be the infimum over $t$ of the base-two log of the smallest zero-error broadcast alphabet size, divided by $t$. Write $\beta_{\rm lin,q}$ for the corresponding vector linear rate in field symbols over $\FF_q$.
 \begin{theorem}\label{idxthm}
-Given a single-unicast graph and an integer $K$, deciding $\beta<K$ is r.e.-complete, even on instances supplied with an achievable length-$K$ scalar linear code. The hardness persists under the additional promise that $\beta_{\rm lin,q}=K$ for every finite field $\FF_q$. The semidecision procedure tests for a strict improvement on promised inputs.
+Given a single-unicast graph and a positive integer $K$, deciding $\beta<K$ is r.e.-complete, even when a length-$K$ binary scalar linear code is supplied. The hardness persists under the additional promise that $\beta_{\rm lin,q}=K$ for every finite field $\FF_q$. The semidecision procedure tests for a strict improvement on promised inputs.
 \end{theorem}
 
-The reduction uses broadcast fibers, related to the graph-entropy viewpoint of Riis~\cite{Riis}, and a chain of pads from the multiple-unicast construction of Dougherty and Zeger~\cite{DZ}. We drew on the pad chain in a public attempt at a related problem~\cite[step 2.2]{AI}. That attempt considers equality under a lower bound on the rate. Here the supplied code gives an upper bound. We ask for strict improvement. The correction concerning co-located demands~\cite{AI2} deals with a separate network reduction, which we do not use. We prove the bounds used here directly. Below each pad chain pays for its own loss. This is needed to decide whether a supplied code can be strictly improved.
+\key{Which threshold is being tested}
+Let $M_t(G)$ be the least cardinality of a zero-error broadcast alphabet for $t$-bit messages. The following distinctions concern the predicates in the cited public research notes. We use none of their claimed undecidability results.
+\begin{itemize}
+\item The finite-attainment construction~\cite[Section 2]{finiteAI} asks whether $M_t(G)\le 2^{Kt}$ for some $t\ge1$ on instances with $\beta\ge K$. An infimum equal to $K$ alone would not supply such a finite witness.
+\item The asymptotic equality construction~\cite[Claims 2 and 3]{AI} asks whether $\beta=K$ given $\beta\ge K$. Under that promise strict improvement is excluded. The later correction~\cite{AI2} concerns the co-located network in the approximation argument of~\cite[Claim 4]{AI}. We do not use that network.
+\item Here a supplied scalar code certifies $\beta\le K$ and attains the threshold at blocklength one. We ask whether $M_t(G)<2^{Kt}$ for some $t$. This is equivalent to $\beta<K$ even if the infimum is never attained. Under the additional linear promise, every such improvement must be nonlinear. We need no lower bound on the size of a strict saving and draw no conclusion about approximation of $\beta$.
+\end{itemize}
+We use broadcast fibers as in the graph-entropy viewpoint of Riis~\cite{Riis}. The private pads adapt the multiple-unicast chain of Dougherty and Zeger~\cite{DZ} as used in~\cite[step 2.2]{AI}. The estimate below charges the losses of each chain to that chain's own deficit.
 
 \subsection{Preparing the demands}
 Take a balanced signed integer form $\Psi$ for which the question is whether $\Psi\le0$ for all laws. Negate the machine inequality and use pair duplication and Lemma~\ref{lem:balance} so binary linear strict violations are preserved. Write the positive list as $P_1,\ldots,P_k$, ensuring $k\ge1$ by a canceling pair if necessary. There are $m$ terms in total, counting the negative list $N_1,\ldots,N_{m-k}$. For $X=(X_i)_{i=1}^d$ write
@@ -937,7 +968,7 @@ For binary linear violations one can instead take $k$ independent copies and $t$
 To pass from $I$ to codes, its $b$-fold power is confusion-free at blocklength $bt$. Random independent XOR translates of that power cover the whole space with positive probability when their number is
 $\lceil(1+btN\ln2)2^{btN}/|I|^b\rceil$, by the expected number of uncovered points. Broadcast the index of a translate containing the assignment. Letting $b$ grow gives $\beta<K_0$. For linear spaces use cosets directly.
 
-Replace each vertex by $k$ nonadjacent copies and each arc by all corresponding arcs. Grouping each class gives the old problem at blocklength $kt$. Taking powers shows that restricting to multiples of $k$ leaves the infimum unchanged. Hence all rates multiply by $k$. Now $K=kK_0$ is an integer, with a supplied scalar code. The strict comparison is r.e. by enumeration of finite code tables. A witness at length $t$ uses fewer than $2^{Kt}$ output symbols, and any strict improvement of the infimum has such a finite witness. The machine construction gives r.e.-hardness.
+Replace each vertex by $k$ nonadjacent copies and each arc by all corresponding arcs. Grouping each class gives the old problem at blocklength $kt$. Taking powers shows that restricting to multiples of $k$ leaves the infimum unchanged. Hence all rates multiply by $k$. Now $K=kK_0$ is an integer. To supply the code, use the baseline construction over $\mathbb F_2$ at blocklength $k$. Its free coordinates, channel copies and pad sums specify a binary generator matrix. Row reduction gives a parity check with $k(N-g_0)$ rows. After grouping, this is a scalar encoder for the enlarged graph. Over any other finite field repeat the construction in that field, choosing the parity check there. The strict comparison is r.e. by enumeration of finite code tables. A witness at length $t$ uses fewer than $2^{Kt}$ output symbols, and any strict improvement of the infimum has such a finite witness. The machine construction gives r.e.-hardness.
 
 \key{A promise of linear optimality}
 For a second, fixed graph apply the construction to the balanced form
@@ -949,7 +980,7 @@ It is nonpositive on all ranks by Ingleton's inequality. Indeed if $T=A\cap B$, 
 Pad both graphs with isolated vertices to a common integer baseline. Each isolated vertex adds one to all rates, since different isolated-message tuples must have disjoint broadcast ranges. Take the complete bidirectional join of the two graphs. Its rate is the maximum of their rates, both unrestricted and over each field. Fix the other side's messages for the lower bound. For the upper bound match blocklengths by powers, pad the shorter broadcast, and add the two broadcasts, since each side knows the other's messages. Thus the joined graph has linear optimum equal to the supplied baseline over every finite field, while a strict unrestricted improvement exists exactly on halting inputs. This proves Theorem~\ref{idxthm}.
 
 \section*{Use of artificial intelligence}
-The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs. Section~\ref{verification} specifies the statements checked in Lean and the limits of those checks.
+The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs. Feedback from Gemini also informed the revision. Section~\ref{verification} specifies the statements checked in Lean and the limits of those checks.
 
 \begin{thebibliography}{99}
 \small\raggedright\setlength{\itemsep}{2pt plus 1pt}
@@ -1036,12 +1067,17 @@ GitHub, \href{https://github.com/gokhanmergen/agentic-information-theory/commit/
 \bibitem{companion} R. Chen.
 Universal linear images of entropy and rank cones.
 \href{https://crykkkk.com/math/universal-images/}{Companion preprint}, 2026.
-\href{https://github.com/Crykkkk/math/releases/tag/universal-images-v1.2}{Archived version 1.2}.
+\href{https://github.com/Crykkkk/math/releases/tag/universal-images-v1.3}{Archived version 1.3}.
 
 \bibitem{strict} Agentic Information Theory.
 \href{https://github.com/gokhanmergen/agentic-information-theory/blob/af563c542cf14d2149e4ae84d0484a3598a40f36/attempts/linear-information-inequality-decidability/2026-12-06-gemini-4-neon-strict-iip-undecidability-and-collapse.md}{Strict validity of linear information inequalities}.
 Unrefereed AI-generated note, 6 December 2026.
 GitHub, \href{https://github.com/gokhanmergen/agentic-information-theory/commit/af563c542cf14d2149e4ae84d0484a3598a40f36}{\texttt{gokhanmergen/agentic-information-theory@af563c5}}.
+
+\bibitem{finiteAI} Agentic Information Theory.
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/c235f5dced0efe861f904801fad4f6162067c983/attempts/index-coding-single-letter/2026-12-03-codex-attack-index.md}{Finite attainment in index coding}.
+Unrefereed AI-generated note, 3 December 2026.
+GitHub, \texttt{gokhanmergen/agentic-information-theory@c235f5d}.
 
 \end{thebibliography}
 
