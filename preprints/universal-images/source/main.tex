@@ -7,7 +7,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,microtype}
 \definecolor{link}{RGB}{23,57,110}
 \usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Universal linear images of entropy and rank cones},pdfauthor={Ruiyang Chen},pdfdisplaydoctitle=true}
+\hypersetup{pdftitle={Universal linear images of entropy and rank cones},pdfauthor={Ruiyang Chen},pdfsubject={Version 1.1},pdfdisplaydoctitle=true}
 \urlstyle{same}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -35,18 +35,18 @@
 \displaywidowpenalty=4000
 \title{\bfseries\LARGE Universal linear images of entropy\\[3pt]and rank cones}
 \author{Ruiyang Chen}
-\date{12 December 2026}
+\date{13 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We characterize the closed cones obtainable by taking the closure of a rational linear image of an almost-entropic cone. They are exactly the closed conic hulls of computably enumerable sets of rational vectors. In each output dimension a fixed number of random variables suffices. For any prescribed enumeration, one integer matrix works simultaneously for entropy and for linear ranks over every field. Before closure its image can be made exactly the set of finite conic combinations of the enumerated vectors. The proof uses a finite family of local information inequalities to evaluate a tree of computations with a uniform error bound. As consequences, a fixed entropy cone defines the integers in the ordered real field, and closedness of its three-dimensional integer linear images is $\Pi^1_1$-complete. A compact section of a fixed cone realizes every effectively closed convex subset of the unit cube in a prescribed dimension by one supporting equation and a projection. We also characterize the sharp relaxation factors of finite systems of functional dependencies and marginal independences under a promise of exact implication.
+The closures of rational linear images of almost-entropic cones are exactly the closed conic hulls of computably enumerable sets of rational vectors. In each output dimension a fixed number of random variables suffices. For any prescribed enumeration, one integer matrix works simultaneously for entropy and for linear ranks over every field. Before closure its image can be made exactly the set of finite conic combinations of the enumerated vectors. The proof uses a finite family of local information inequalities to evaluate a tree of computations with a uniform error bound. As consequences, a fixed entropy cone defines the integers in the ordered real field, and closedness of its three-dimensional integer linear images is $\Pi^1_1$-complete. A compact section of a fixed cone realizes every effectively closed convex subset of the unit cube in a prescribed dimension by one supporting equation and a projection. On a face specified by functional dependencies and marginal independences, a single marginal can have a noncomputable maximum at unit joint entropy. We also characterize the sharp relaxation factors of these constraints under a promise of exact implication.
 \end{abstract}
 
 \section{Introduction}
 
-What geometric restrictions does entropy impose on a finite list of linear statistics? A single vector of joint entropies satisfies many constraints, and linear ranks satisfy additional ones. Yet if we may choose the statistics and keep auxiliary variables, the two theories can realize the same prescribed cone. The restriction on the closure of the output has an exact description in terms of computable enumeration.
+What geometric restrictions does entropy impose on a finite list of linear statistics? A single vector of joint entropies satisfies many constraints, and linear ranks satisfy additional ones. Yet if we may choose the statistics and keep auxiliary variables, the two theories can realize the same prescribed cone. Computable enumeration describes exactly which closed cones occur after taking the closure of the output.
 
 For example, a single integer matrix can have as its image the cone of finite combinations of
 \[
@@ -75,7 +75,7 @@ In Theorem~\ref{thm:exact} we strengthen the realization in (3) to
 \[
                L(\EE_N)=L(\RR_N(k))=\cone D .
 \]
-This assertion concerns a specified enumerated set $D$, including the empty set. We do not require an image with an arbitrary matrix to admit such a presentation before closure. Each enumerated direction has an actual finite witness. The conic combinations are taken in the source cones.
+Here the set $D$ is supplied in advance and can be empty. The construction gives a finite witness for each listed direction. We take conic combinations in the source cones.
 
 \key{Effectivity} The forward construction is effective given an enumerator, a rational basis of the span and a certified rational relative interior ball. For full-dimensional cones the latter two pieces can be found by searching for $d$ independent enumerated vectors. There is no uniform procedure taking just an arbitrary enumerator to a realizing matrix. Indeed the source cone spans its ambient space, as shown in Section~\ref{sec:selection}. The matrix would be zero exactly when no nonzero vector is ever listed. An enumeration that releases one nonzero vector upon halting would then decide the halting problem.
 
@@ -84,7 +84,7 @@ Li~\cite{Li,affine} proved undecidability results for conditional information in
 
 Sun's doubling of subspaces in the study of linear rank cones~\cite[Section 5]{Sun} motivated the amplification method of the companion paper~\cite{companion}. There a single run controls validity of one inequality. Here we must evaluate many words at once, recover the individual output vectors, and ensure that every input to the linear map has a permitted image. We give the full construction below.
 
-A second construction, in Section~\ref{sec:compact}, represents an effectively closed subset of a cube up to convex hull by a compact section. Section~\ref{sec:relax} concerns quantitative relaxations of implication, as studied by Kenig and Suciu~\cite{KS}. We allow marginal independences that need not involve all the variables. Under a promise of exact implication on the closed cone we obtain all positive left-c.e.\ reals and infinity as sharp factors, and prove that existence of a finite factor is $\Sigma^0_2$-complete.
+Section~\ref{sec:compact} represents the convex hull of an effectively closed subset of a cube by a compact section. When we allow the constraints to depend on the set, the section can be normalized by total entropy alone and the output coordinates can be individual entropies. Section~\ref{sec:relax} concerns quantitative relaxations of implication, as studied by Kenig and Suciu~\cite{KS}. We allow marginal independences that need not involve all the variables. Under a promise of exact implication on the closed cone we obtain all positive left-c.e.\ reals and infinity as sharp factors, and prove that existence of a finite factor is $\Sigma^0_2$-complete.
 
 \subsection{Strategy}
 A finite table of local tests assigns nonnegative quantities to configurations of a two-stack machine. Lemma~\ref{lem:local} gives both the inequalities they obey for arbitrary input laws and an inverse construction from a finite collection of compatible integer counts. A single form $\Delta$ sums the costs of all failed tests.
@@ -241,12 +241,12 @@ For nonempty pop the identity is $F_{s,j}D_s=T_j$ on the guard. Each follows by 
 
 \section{A tree of vectors}\label{sec:tree}
 
-Here is the main construction. Fix a dimension $p\ge1$ and a c.e.\ language $D$ of nonempty words on the alphabet $\al=\{0,1\}^p$. Define
+We first encode a single enumeration. Fix a dimension $p\ge1$ and a c.e.\ language $D$ of nonempty words on the alphabet $\al=\{0,1\}^p$. Define
 \[
  \xi(w)=\sum_{i=1}^{|w|} 2^{-i}w_i\in[0,1)^p,\qquad
  C_D=\cl\cone\{(1,\xi(w)):w\in D\}.
 \]
-The letters $w_i$ are vectors. No prefix restriction is made. Let $s=|\al|$ and $q=2s$.
+The letters $w_i$ are vectors. No prefix restriction is made. Let $s=|\al|$ and $q=2s$. We use one control to record mass and $p$ more to record the binary sums. A contribution from a word of length $m$ is discounted by $q^{-m}$ on its way to the root. The $s^m$ possible words at that depth therefore contribute a total error of order $(m+1)2^{-m}\Delta$.
 
 \begin{lemma}[Vector evaluation]\label{lem:vector}
 There is a finite list of variables, integer linear entropy forms $M,X_1,\ldots,X_p,\Delta$ and an effective positive integer $K$ such that, on the whole almost-entropic cone and on every linear rank cone,
@@ -305,7 +305,37 @@ Put zero at all other words. These numbers are integral because $2^{|u|}\xi(u)$ 
 For a stationary addition, the two sides have equal cardinality at each word. Use a bijection between their slot-labelled roots. Different words at one guard have disjoint output roots. Even if two controls coincide, their slot labels distinguish the occurrences. For a push and its reverse pop use a bijection matching the parent to the specified child. The pushed letter is fixed and the pop rule tests it, giving injection across all words for each rule. For the execution assign each pair of copies of a root to its two children. The entry is fresh, so no other execution root is mistaken for an input. Entry roots participate in both the arithmetic rules and the machine rule through distinct maps. All other roots of one-sided controls have empty left stack. This verifies the simultaneous routing requirement of Lemma~\ref{lem:local}. At zero defect, the empty-word values count three times the corresponding multiplicities. Hence $V_\varnothing=3\cdot 2^{|v|}(1,\xi(v))$.
 \end{proof}
 
-\section{A single source cone for every output dimension}\label{sec:selection}
+\subsection{A minimum with two possible values}\label{sec:values}
+
+The distance estimate lets us separate a chosen point on a parabola from all the other listed points. We illustrate this with a variant of the three statistics in~\cite{companion}. The same parabola will select a program in the next section.
+
+Let $D_0$ be a c.e.\ set of positive integers containing all odd integers. There are three fixed integer forms $A,B,Z$, each nonnegative on every polymatroid, such that for $n\ge1$ and $u=4^n$,
+\begin{equation}\label{eq:values}
+ \min_{Z>0}\frac{u^2 A+B}{uZ}=
+ \begin{cases}
+  3/2 & n\in D_0,\\
+  51/16 & n\notin D_0 .
+ \end{cases}
+\end{equation}
+The minimum is the same on finite laws, on the almost-entropic cone and on every field-specific rank cone. In each case a finite linear model attains it.
+
+\begin{proof}
+For each $m\in D_0$ enumerate the word of length $4m$ whose two coordinates have a single one each, at positions $2m$ and $4m$ respectively. Lemma~\ref{lem:vector} gives forms $M,X,Y,\Delta$ and a constant $K$ for the generators $(1,t_m,t_m^2)$, where $t_m=4^{-m}$. Put
+\[
+ A=3(Y+3K\Delta),\qquad B=3M,\qquad Z=4X .
+\]
+The three root potentials are sums of conditional entropies, and every term of $\Delta$ is nonnegative on polymatroids.
+
+Fix $n$ and let $c$ be the minimum of $r+r^{-1}$ over $r=ut_m$ with $m\in D_0$. If $n\in D_0$, the minimum is $2$ at $m=n$. Otherwise $r\le1/4$ or $r\ge4$, and $m=n+1$ gives the minimum $17/4$. The functional
+\[
+                 M-cuX+u^2Y
+\]
+takes the value $1-cr+r^2\ge0$ on every generator. The $\ell_1$-norm of its coefficient vector is $1+cu+u^2\le3u^2$ since $u\ge4$. By~\eqref{eq:dist} it is bounded below by $-3Ku^2\Delta$ on the source. Thus $u^2A+B\ge(3c/4)uZ$. A minimizing generator has a lift with $\Delta=0$ and $Z>0$, giving equality on a binary linear law and over every field.
+\end{proof}
+
+Number programs from one and put $2e\in D_0$ precisely when program $e$ halts on empty input. It is then undecidable which minimum occurs. In particular the threshold $3$ in $u^2 A+B-3uZ\ge0$ separates the two cases.
+
+\section{A fixed source cone in each output dimension}\label{sec:selection}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}, sufficiency]
 Fix $d$. Enumerate all programs $i=0,1,\dots$ listing rational vectors in dimension $d$, ignoring malformed outputs. Put
@@ -452,7 +482,6 @@ A fixed invertible rational change of coordinates taking $a$ to the third coordi
 Finally the image is always closed in a line. In a plane its span is computable by the basis argument. Whether its closure is the entire plane is arithmetical by testing density at rational points. In this case the image contains the entire plane by convexity. For a proper full-dimensional closed cone, choose the sum of two independent image vectors as an interior direction. Measure angles relative to this direction with the cut at its opposite, which lies outside the closed cone. The two extreme angles are the infimum and supremum of the angles of the nonzero points in the rational dense list for the image. Their real codes can be computed with a halting oracle by testing strict rational bounds on that list. It suffices to test the two corresponding unit vectors for actual membership by the bounded formula above, since the image contains the interior. This also covers a closed half-plane.
 \end{proof}
 
-\newpage
 \section{Compact sections and infinite paths}\label{sec:compact}
 
 There is a second mode of computation. Reversing the direction of amplification lets an infinite run have finite total cost. All closures in this section are taken in the source cone.
@@ -520,6 +549,60 @@ Use $p=d+2$ and take
 This set is co-c.e.\ closed. To certify a closed rational box disjoint from it, first exclude the zero fiber, which excludes the tail effectively for boxes in the cube. Check the finitely many remaining fibers by the open-cover test. Such certified boxes cover the complement by their relative interiors. Write $Z=(U,V,X)$. The functional $V-2t_i U+t_i^2 M$ evaluates on normalized generators as a square and vanishes only at index $i$. Taking convex hulls gives the assertion, with the same rule on the unnormalized face for all $M>0$.
 \end{proof}
 
+\begin{samepage}
+\subsection{Normalizing by total entropy}\label{sec:named}
+
+Theorem~\ref{thm:compact} imposes a mass equation and a separate bound on the frames. For a prescribed compact set we can combine them and read off the output from single variables.
+
+\begin{corollary}\label{cor:named}
+Let $P\subseteq[0,1]^d$ be nonempty, convex and co-c.e.\ closed. One can effectively choose an integer $C\ge2$, a finite list $E$ of variables containing $Y_1,\ldots,Y_d$, and a finite set $\Sigma$ of functional dependencies and marginal independences such that
+\[
+ \{(h(Y_1),\ldots,h(Y_d)):h\in K,\ h(E)=1,\ h\models\Sigma\}
+       = C^{-1}P .
+\]
+Here $K$ can be the almost-entropic cone or the closed rank cone over any field. Each dependency has one output and at most two inputs. Each independence is between two individual variables.
+\end{corollary}
+\end{samepage}
+
+\begin{proof}
+Use the direct construction for $P$ in Theorem~\ref{thm:compact}, before introducing the two marks. Impose the vanishing of every cost in $\Delta$. Put $Z_0=M$. Write $B=(X_1,X_2,X_3)$ for the three frames at site zero. For $0\le j\le d$ let $D_{jc}$ be the empty-word evidence for $Z_j$ in column $c$, and $D_j=(D_{jc})_c$. Then
+\[
+               Z_j=\sum_c H(X_c\mid D_{jc})=H(B\mid D_j).
+\]
+Indeed the frames have zero total correlation and $H(D_{jc}\mid X_c)=0$. The enlarged column tuples and hence the evidence tuples also have zero total correlation. Subtract their two entropy sums.
+
+Introduce a variable $Y_j$ for each $j$, including zero, and impose
+\[
+ H(Y_j\mid B)=0,\qquad I(Y_j;D_j)=0,\qquad H(B\mid Y_j,D_j)=0 .
+\]
+Since $D_j$ is a function of $B$, we have $H(B)=H(Y_j,D_j)=H(Y_j)+H(D_j)$ and hence $H(Y_j)=Z_j$. In each finite model take $Y_j$ to be the tuple of coordinates of $B$ omitted by the projection $D_j$. This satisfies the three new requirements even in the truncated models.
+
+Choose $C$ strictly larger than the effective upper bound for $F/M$ in those models. Take $W_1=Y_0$ and introduce $W_2,\ldots,W_C$. Require zero total correlation of these $C$ variables. For each $i>1$ introduce $T_i$ and require each pair in $(W_1,W_i,T_i)$ to be independent and to determine the third variable. All three pair entropies equal the joint entropy, so the three singletons have equal entropy. Require every old variable to be a function of $W=(W_1,\ldots,W_C)$. Consequently
+\[
+                       H(E)=H(W)=C M .
+\]
+On setting $H(E)=1$, the upper inclusion in the direct construction gives $(C H(Y_j))_{j=1}^d\in P$.
+
+Conversely fix $x\in P$. In a truncated lift with denominators cleared, let $m$ be the number of coordinates of $Y_0$. The six independent frames use fewer than $Cm$ coordinates in total. Keep the $m$ coordinates of $W_1$, pad the ambient space with independent coordinates to size $Cm$, and partition the complement of $W_1$ into $C-1$ blocks of size $m$. Use these for $W_i$ and take $T_i=W_1+W_i$ in matching bases. The construction works over every field. All added constraints hold exactly. Divide by $Cm$ and pass to a convergent subsequence in the unit cube of profiles. The original defect tends to zero and the named coordinates tend to $x/C$. The limit belongs to the required closed cone and satisfies all the constraints.
+
+Finally represent each tuple by a chain of pairs. Each pair variable is determined by its two inputs and determines each input separately. Split tuple outputs into individual outputs. Zero total correlation amounts to independence of each successive variable from the preceding tuple. All new tuple variables are determined by their constituents and preserve joint entropy. Taking the actual tuples in the finite lifts proves the reverse inclusion with these arity restrictions.
+\end{proof}
+
+\key{A noncomputable maximum}
+Choose an undecidable c.e.\ set $A\subseteq\mathbb N$ and put
+\[
+       \rho=1-\sum_{e\in A}4^{-e-1}.
+\]
+This is a noncomputable right-c.e.\ real. Indeed it has a computable decreasing rational approximation, and the tail after position $e$ is at most one third of the weight of that position. Thus a real oracle for $\rho$ decides membership in $A$ successively. Apply Corollary~\ref{cor:named} to $[0,\rho]$. On the normalized face a single marginal $h(Y)$ has maximum $a=\rho/C$.
+
+Let $p$ be the sum of the conditional entropies and mutual informations in this fixed list of constraints. Consider the penalty values
+\[
+          b_n=\max_{h\in K,\ h(E)\le1}\{h(Y)-n p(h)\}.
+\]
+They decrease to $a$ with no computable modulus of convergence. Indeed $b_n\ge a$, and a maximizer satisfies $p(h)\le1/n$ for $n>0$. Any cluster point thus satisfies all constraints, and homogeneity gives $h(Y)\le a$ there. The numbers $b_n$ are uniformly left-c.e.\ by the dense rational enumeration of Section~\ref{sec:selection}, using $h(E)<1$ after scaling down slightly. If a computable $N(k)$ satisfied $b_{N(k)}\le a+2^{-k}$, the lower bounds on $b_{N(k)}-2^{-k}$ would enumerate the strict lower cut of $a$. This would make $a$ computable. In particular no finite penalty attains $a$.
+
+\subsection{Inclusion and equality of images}
+We return to the single marked section of Theorem~\ref{thm:compact}, where the same variables serve every index.
 \begin{corollary}\label{cor:include}
 Inclusion and equality of the actual integer linear images of a fixed entropy cone in $\mathbb R^5$ are $\Pi^1_1$-complete. The same holds for each field-specific rank cone.
 \end{corollary}
@@ -550,7 +633,7 @@ Write $D=\bigcup_j D_j$ and take a positive rational $\lambda_j$ small enough th
 \end{proof}
 
 \key{Rational right sides}
-There is a \emph{single fixed} integer matrix on a fixed cone for which feasibility on a computable family of integral right sides is $\Sigma^0_2$-complete. Take any complete predicate $n\in A\iff\exists j\,\forall m\,R(n,j,m)$ on positive integers with computable $R$. Use $D=\cone\{(n^2,n,1):n\in A\}$. It has the required presentation. Enumerate finite lists of pairs $(n,j)$ and integer bounds on their nonnegative coefficients. Start with the resulting compact rational polytope of combinations and list its entire complement. If any chosen pair fails a test, enumerate the entire box as complement instead. Include zero separately. The union is $D$. By strict convexity $(0,0,n^2,n,1)$ is feasible exactly when $n\in A$. This is a classification on the specified family of inputs. It does not claim a matching upper bound on general rational feasibility.
+There is a \emph{single fixed} integer matrix on a fixed cone for which feasibility on a computable family of integral right sides is $\Sigma^0_2$-complete. Take any complete predicate $n\in A\iff\exists j\,\forall m\,R(n,j,m)$ on positive integers with computable $R$. Use $D=\cone\{(n^2,n,1):n\in A\}$. It has the required presentation. Enumerate finite lists of pairs $(n,j)$ and integer bounds on their nonnegative coefficients. Start with the resulting compact rational polytope of combinations and list its entire complement. If any chosen pair fails a test, enumerate the entire box as complement instead. Include zero separately. The union is $D$. By strict convexity $(0,0,n^2,n,1)$ is feasible exactly when $n\in A$. The input to this decision problem is the integer $n$.
 
 \key{Even without multiplication}
 The \emph{first-order theory} of the ordered additive group of the reals expanded by a suitable fixed cone predicate is interreducible with true full second-order arithmetic. We interpret the field relative to a chosen positive unit $u$. In the language without a named unit, common positive scaling is an automorphism, so the ordinary positive integers cannot be defined without parameters.
@@ -565,6 +648,7 @@ For a finite set $\Sigma$ of constraints write $p_\Sigma$ for the sum of their n
 \]
 where the infimum of the empty set is infinity. The conclusion in the original implication says that $Y$ is constant.
 
+\begin{samepage}
 \begin{theorem}\label{thm:spectrum}
 Use only dependencies with one output and at most two inputs, and marginal independences between two individual variables. Use each premise once. Even under the promise that $p_\Sigma=0$ implies $H(Y)=0$ on the whole almost-entropic cone,
 \begin{enumerate}
@@ -574,6 +658,7 @@ Use only dependencies with one output and at most two inputs, and marginal indep
 \end{enumerate}
 The same construction attains the same values on linear ranks over all fields. Here a real is left-c.e.\ if it is the limit of a computable increasing sequence of rationals, allowing ties.
 \end{theorem}
+\end{samepage}
 
 \begin{proof}
 Let $D$ be any c.e.\ language of nonempty binary words. Allow a word and its extensions to belong to $D$ simultaneously. Denote
@@ -656,16 +741,16 @@ For this construction one can see why the supremum need not be a maximum. Suppos
 \]
 Both choices give linear upper bounds, so the improvement persists under conic combinations and closure. On the exact face of Corollary~\ref{cor:face}, if $C>0$ one may choose $v$ long enough to make the improvement strictly positive. Letting $m$ tend to infinity then gives $Z<aC$. When $C=0$ we have $Z=0$. Thus no point with $H(V)>0$ has ratio $a$. For finite nonempty $D$ the model using all selected words attains it.
 
-\section{Scope and formal verification}
-
-Theorem~\ref{thm:exact} concerns linear images of unbounded cones. Theorem~\ref{thm:spectrum} compares quantities that can both be arbitrarily small relative to total entropy. These results leave open the additive approximation of the support function of the entropy region with every singleton entropy bounded by one.
+\section{Formal verification}
 
 The Lean~4 development treats finite laws as observations on a finite probability space and ranks as dimensions of sums of subspaces. Its entry points are in the namespace \name{Amplify.U}. Entropies in the formalization use natural logarithms, so a binary coordinate contributes $\log 2$. This scale factor cancels in the conic statements.
 \begin{itemize}
 \item \name{lemma2} proves the local inequalities and the finite linear realization from injections of labelled roots. The statement includes the frame and readout counts.
 \item \name{lemma3} starts from a recursively enumerable language and proves the quantitative estimate, together with finite binary and arbitrary-field witnesses.
+\item \name{TwoValues.two\_values} proves the lower bound and finite attainment in~\eqref{eq:values}. The index in the formalization starts at zero, with coefficient $4^{n+1}$.
 \item \name{theorem4} gives the exact image of a single integer matrix on both classes of cones, with the source dimension fixed before the target enumeration. The theorem \name{theorem1} proves the equivalences for closed images, including the two necessity arguments.
 \item \name{theorem7} gives the compact section and the simultaneous realization of convex hulls, including empty sections. The predicate for effective compactness uses enumeration of disjoint closed dyadic cubes. The equivalence with the indexed family is \name{Stream.effective\_iff}.
+\item In Section~\ref{sec:named}, the \name{Named} namespace covers the entropy identities, the upper inclusion, the compact limit given padded witnesses, and the penalty arguments given the hypotheses on the lower cuts. The finite padding, the conversion to bounded arity and the verification of those computability hypotheses are proved in the text.
 \end{itemize}
 The formal statements of the main image theorems quantify existentially over the dimension and the matrices. The algorithmic bounds for producing them with the indicated auxiliary data are justified in the text. The descriptive complexity results, logical interpretations and sharp relaxation factors also rely on the mathematical arguments above.
 

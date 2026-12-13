@@ -108,10 +108,17 @@ for p in papers:
     assert pdf.read_bytes().startswith(b'%PDF-')
     shutil.copyfile(pdf,directory/'paper.pdf')
     stamp = f'<time datetime="{d}">{d:%d %b %Y}</time>'
+    version = p.get('version')
+    if version:
+        assert re.fullmatch(r'v[0-9]+\.[0-9]+', version)
+        snapshot = f'{REPO}/tree/{s}-{version}/preprints/{s}'
+        stamp += f' · <a href="{snapshot}">{version}</a>'
     rows.setdefault(d.year, []).append(f'''<li><h3><a href="{s}/">{heading(t)}</a></h3>
 <p class="meta">{esc(p['area'])} · {stamp}</p>
 {linkset(p,s+'/')}</li>''')
     materials = [f"[PDF]({pdf})"]
+    if version:
+        materials.append(f"[{version}]({snapshot})")
     if (pdf.parent / 'source').is_dir():
         materials.append(f"[TeX]({pdf.parent}/source)")
     if p.get("lean"):
@@ -138,6 +145,8 @@ for p in papers:
     readme_rows.append(f"| {d} | [{t}]({URL}{s}/) | {' · '.join(materials)} |")
     source = 'https://hexagonmath.org/'+hx if hx else URL+s+'/'
     note = 'Hexagon preprint '+hx if hx else 'Preprint'
+    if version:
+        note += ', ' + version
     bib = f"""@misc{{Chen{d.year}{s.replace('-','')},
   author = {{Chen, Ruiyang}},
   title = {{{{{t}}}}},

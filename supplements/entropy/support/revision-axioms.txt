@@ -1,0 +1,65 @@
+structure Amplify.U.TwoValues.Exact {K : Type} [Fintype K] (P : ℕ → Prop) (a b z : Form K) : Prop
+number of parameters: 6
+fields:
+  Amplify.U.TwoValues.Exact.signs : TwoValues.Positive a ∧ TwoValues.Positive b ∧ TwoValues.Positive z
+  Amplify.U.TwoValues.Exact.lower : ∀ (n : ℕ),
+      ∀ h ∈ admissible K, 0 < eval z h → TwoValues.value P n ≤ TwoValues.ratio a b z n h
+  Amplify.U.TwoValues.Exact.binary : ∀ (n : ℕ), TwoValues.Attains (binaryRaw K) a b z n (TwoValues.value P n)
+  Amplify.U.TwoValues.Exact.ranks : ∀ (n : ℕ) (k : Type) [inst : Field k],
+      TwoValues.Attains (rankRaw K k) a b z n (TwoValues.value P n)
+constructor:
+  Amplify.U.TwoValues.Exact.mk {K : Type} [Fintype K] {P : ℕ → Prop} {a b z : Form K}
+    (signs : TwoValues.Positive a ∧ TwoValues.Positive b ∧ TwoValues.Positive z)
+    (lower : ∀ (n : ℕ), ∀ h ∈ admissible K, 0 < eval z h → TwoValues.value P n ≤ TwoValues.ratio a b z n h)
+    (binary : ∀ (n : ℕ), TwoValues.Attains (binaryRaw K) a b z n (TwoValues.value P n))
+    (ranks : ∀ (n : ℕ) (k : Type) [inst : Field k], TwoValues.Attains (rankRaw K k) a b z n (TwoValues.value P n)) :
+    TwoValues.Exact P a b z
+def Amplify.U.TwoValues.Positive : {K : Type} → [Fintype K] → Form K → Prop :=
+fun {K} [Fintype K] f => ∀ (h : Profile K), (∀ (t : Test K), 0 ≤ eval t.form h) → 0 ≤ eval f h
+def Amplify.U.TwoValues.ratio : {K : Type} → [Fintype K] → Form K → Form K → Form K → ℕ → Profile K → ℝ :=
+fun {K} [Fintype K] a b z n h => (TwoValues.u n ^ 2 * eval a h + eval b h) / (TwoValues.u n * eval z h)
+def Amplify.U.TwoValues.u : ℕ → ℝ :=
+fun n => 4 ^ (n + 1)
+def Amplify.U.TwoValues.Attains : {K : Type} →
+  [Fintype K] → Set (Profile K) → Form K → Form K → Form K → ℕ → ℝ → Prop :=
+fun {K} [Fintype K] S a b z n v => ∃ h ∈ S, 0 < eval z h ∧ TwoValues.ratio a b z n h = v
+Amplify.U.TwoValues.two_values (P : ℕ → Prop) (re : REPred P) (next : ∀ (n : ℕ), ¬P n → P (n + 1)) :
+  ∃ K x a b z, TwoValues.Exact P a b z
+Amplify.U.TwoValues.values (P : ℕ → Prop) (n : ℕ) : TwoValues.value P n = if P n then 3 / 2 else 51 / 16
+'Amplify.U.TwoValues.language' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.TwoValues.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.TwoValues.onHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.TwoValues.exact_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.TwoValues.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.TwoValues.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.TwoValues.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.TwoValues.achieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.TwoValues.from_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.TwoValues.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Amplify.U.Named.upper {Q A J : Type} [Fintype Q] [Fintype A] [Fintype J] (d : Stream.Dev Q A J)
+  {g : Profile (Key (Stream.table d))} (m : g ∈ admissible (Key (Stream.table d)))
+  (z : eval (defect (Stream.table d)) g = 0) {C : ℝ} (pos : 0 ≤ C)
+  (mass : C * eval (readRow (Stream.table d) (Stream.read d none)) g = 1) {y : J → ℝ}
+  (obs : ∀ (j : J), y j = eval (readRow (Stream.table d) (Stream.read d (some j))) g) :
+  C • y ∈ (convexHull ℝ) (Stream.Body (Device.accepts d))
+Amplify.U.Named.padded_limit {K J : Type} [Fintype K] {S : Set (Profile K)} (compact : IsCompact S) (p : Form K)
+  (Y : J → K) (x : J → ℝ) (g : ℕ → Profile K) (mem : ∀ (n : ℕ), g n ∈ S)
+  (cost : Filter.Tendsto (fun n => eval p (g n)) Filter.atTop (nhds 0))
+  (coord : ∀ (j : J), Filter.Tendsto (fun n => g n {Y j}) Filter.atTop (nhds (x j))) :
+  ∃ h ∈ S, eval p h = 0 ∧ ∀ (j : J), h {Y j} = x j
+Amplify.U.Named.penalty_limit {X : Type} [TopologicalSpace X] {S : Set X} (hs : IsCompact S) {Y p : X → ℝ}
+  (hy : Continuous Y) (hp : Continuous p) (nonneg : ∀ x ∈ S, 0 ≤ p x) (bound : ∀ x ∈ S, Y x ≤ 1) {a : ℝ} (ha : 0 ≤ a)
+  (optimal : ∀ x ∈ S, p x = 0 → Y x ≤ a) {b : ℕ → ℝ} (lb : ∀ (n : ℕ), a ≤ b n)
+  (maximizer : ∀ (n : ℕ), ∃ x ∈ S, b n = Y x - ↑n * p x) : Filter.Tendsto b Filter.atTop (nhds a)
+Amplify.U.Named.no_modulus {α : Type} [Primcodable α] (q : α → ℝ) {a : ℝ} {b : ℕ → ℝ}
+  (notLeft : ¬REPred fun i => q i < a) (uniform : REPred fun z => q z.1.1 + (1 / 2) ^ z.1.2 < b z.2)
+  (lo : ∀ (n : ℕ), a ≤ b n) (N : ℕ → ℕ) (comp : Computable N) : ¬∀ (k : ℕ), b (N k) ≤ a + (1 / 2) ^ k
+'Amplify.U.Named.read_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Named.supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Named.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Named.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Named.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Named.padded_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Named.penalty_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Named.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.U.Named.no_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]

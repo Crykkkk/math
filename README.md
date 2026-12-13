@@ -5,8 +5,8 @@
 <!-- papers -->
 | Date | Preprint | Materials |
 | --- | --- | --- |
-| 2026-12-12 | [Undecidability of bag containment and linear information inequalities](https://crykkkk.com/math/bag-containment/) | [PDF](preprints/bag-containment/paper.pdf) · [TeX](preprints/bag-containment/source) · [Partial Lean proofs](supplements/entropy) |
-| 2026-12-12 | [Universal linear images of entropy and rank cones](https://crykkkk.com/math/universal-images/) | [PDF](preprints/universal-images/paper.pdf) · [TeX](preprints/universal-images/source) · [Partial Lean proofs](supplements/entropy) |
+| 2026-12-13 | [Undecidability of bag containment and linear information inequalities](https://crykkkk.com/math/bag-containment/) | [PDF](preprints/bag-containment/paper.pdf) · [v1.1](https://github.com/Crykkkk/math/tree/bag-containment-v1.1/preprints/bag-containment) · [TeX](preprints/bag-containment/source) · [Partial Lean proofs](supplements/entropy) |
+| 2026-12-13 | [Universal linear images of entropy and rank cones](https://crykkkk.com/math/universal-images/) | [PDF](preprints/universal-images/paper.pdf) · [v1.1](https://github.com/Crykkkk/math/tree/universal-images-v1.1/preprints/universal-images) · [TeX](preprints/universal-images/source) · [Partial Lean proofs](supplements/entropy) |
 | 2026-12-12 | [Margin-independent mixing of the rectangle heat bath for contingency tables](https://crykkkk.com/math/contingency/) | [PDF](preprints/contingency/paper.pdf) · [TeX](preprints/contingency/source) · [Partial Lean proofs](preprints/contingency/lean) · [Checks](preprints/contingency/review) |
 | 2026-12-12 | [A sharp shadow-enumerator bound on the distance of qubit codes](https://crykkkk.com/math/qubit/) | [PDF](preprints/qubit/paper.pdf) · [TeX](preprints/qubit/source) · [Partial Lean proofs](lean) |
 | 2026-12-12 | [The sharp asymptotic distance of Type II weight enumerators](https://crykkkk.com/math/type-ii/) | [PDF](preprints/type-ii/paper.pdf) · [TeX](preprints/type-ii/source) · [Partial Lean proofs](lean) |
@@ -16,7 +16,7 @@
 
 ## Formalization and reproducibility
 
-**Bag containment and universal images.** The two papers share a [Lean 4 supplement](supplements/entropy/). It covers the fixed-schema containment reduction, fixed entropy forms, closed and exact images, and the compact section theorem. The [guide](supplements/entropy/README.md) maps the results to eight audit drivers and describes which arguments remain in the manuscripts. For either paper, run `pdflatex main.tex` three times in its `source` directory.
+**Bag containment and universal images.** The two papers share a [Lean 4 supplement](supplements/entropy/). It covers the fixed-schema containment reduction, fixed entropy forms, closed and exact images, the compact section theorem and the exact two-value theorem. The [guide](supplements/entropy/README.md) maps the results to nine audit drivers and describes which arguments remain in the manuscripts. For either paper, run `pdflatex main.tex` three times in its `source` directory.
 
 **Contingency tables.** The [Lean project](preprints/contingency/lean/) proves the two-row entropy inequality for integer tables. The three-row proof in Lean assumes a local comparison. The paper supplies the coupling and the general mixing proof. [Reproduction instructions](preprints/contingency/) cover the Lean audit, regression tests and two exact calculations for Appendix B.
 

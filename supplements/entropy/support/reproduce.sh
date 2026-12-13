@@ -6,9 +6,9 @@ cd "$here/../lean"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 ./run env lean --version
 if [ -f "$here/audit.txt" ]; then
-    ./run build Amplify Amplify.Universality Amplify.UCSignSyntax
+    ./run build Amplify Amplify.Universality Amplify.UCSignSyntax Amplify.UTwoValues Amplify.UNamed
 else
-    ./run build Amplify.Universality
+    ./run build Amplify.Universality Amplify.UTwoValues Amplify.UNamed
 fi
 out=$(mktemp -d "${TMPDIR:-/tmp}/amplify-check.XXXXXXXX")
 trap 'rm -rf "$out"' EXIT HUP INT TERM
@@ -32,4 +32,5 @@ audit LocalAudit lemma2-axioms.txt
 audit VectorAudit lemma3-axioms.txt
 audit ImageAudit exact-axioms.txt
 audit SectionAudit section-axioms.txt
+audit RevisionAudit revision-axioms.txt
 printf '%s\n' 'All Lean checks passed.'

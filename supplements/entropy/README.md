@@ -1,6 +1,8 @@
 # Lean proofs for two manuscripts by Ruiyang Chen
 
-This supplement accompanies *Undecidability of bag containment and linear information inequalities* and *Universal linear images of entropy and rank cones*. It contains the Lean sources, the dependency lock file, eight audit drivers, a checker and reference transcripts.
+This supplement accompanies *Undecidability of bag containment and linear information inequalities* and *Universal linear images of entropy and rank cones*. It contains the Lean sources, the dependency lock file, nine audit drivers, a checker and reference transcripts.
+
+Revision 1.1, 13 December 2026.
 
 ## Reproduction
 
@@ -29,6 +31,7 @@ All entries below have the prefix `Amplify.`. Each driver is a file under `lean/
 | VectorAudit.lean | `U.lemma3` | Evaluation for an enumerable language, uniform distance estimate and witnesses |
 | ImageAudit.lean | `U.theorem1`, `U.theorem4` | Closed and exact images, including the entropy and rank necessity arguments |
 | SectionAudit.lean | `U.theorem7`, `U.Stream.effective_iff` | Compact section, supporting equations and enumeration of disjoint closed dyadic cubes |
+| RevisionAudit.lean | `U.TwoValues.two_values`, `U.Named.upper`, `U.Named.penalty_limit`, `U.Named.no_modulus` | Exact two-value example, joint normalization lemmas and penalty arguments |
 
 ### The database paper
 
@@ -43,6 +46,12 @@ The local template has a finite list of integer linear tests. The instruction ta
 The exact-image statement fixes the number of variables before the enumerable set and realizes all listed directions by finite models. The common matrix has one column per nonempty subset. The closed-image theorem includes a converse over each fixed field. For the compact theorem, the formal effective description enumerates closed dyadic cubes disjoint from the target. The paper explains the equivalent language of open complements. The construction uses normalized limits of finite models.
 
 The formal image statements quantify existentially over the dimension and the final matrix. The paper explains which additional data allow an effective choice. The descriptive complexity, logical, and sharp-factor applications are mathematical arguments in the manuscript. An axiom audit checks proof dependencies. Assessing correspondence to a mathematical question also requires inspection of the definitions and theorem statements.
+
+### Revision 1.1
+
+The two-value theorem uses zero-based indices. At index n the coefficient is 4^(n+1). The input predicate is any c.e. set that contains at least one of each two consecutive indices. In the manuscript all positive odd indices are included, which corresponds to all even indices here. The finite words may have trailing zeroes. The declaration `TwoValues.values` gives the two rational values. The field `Exact.lower` covers the two classes of closed cones, and `Exact.binary` and `Exact.ranks` supply finite minimizers. The field `Exact.signs` tests nonnegativity on profiles satisfying every elementary test. These include the polymatroids. The code uses the device construction from Lemma 3 directly to retain the signs of the individual forms.
+
+The `Named` module proves the identities for the readouts, complementary observations and equal independent blocks on Shannon valuations. It applies the upper inclusion for the streaming device after scaling, passes to a limit given compactness and padded finite witnesses, and proves the penalty limit and the obstruction to a computable schedule given the lower-cut hypotheses. The finite coordinate padding, conversion of tuple constraints, and verification of the computability hypotheses for this application are given in the paper.
 
 ## AI assistance
 
