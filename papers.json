@@ -10,7 +10,7 @@
     "supplement": "entropy",
     "companion": "universal-images",
     "provenance": "The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs. Feedback from Gemini also informed the revision.",
-    "version": "v1.3"
+    "version": "v1.4"
   },
   {
     "slug": "universal-images",
@@ -23,7 +23,7 @@
     "supplement": "entropy",
     "companion": "bag-containment",
     "provenance": "The author used OpenAI models in Codex to develop and review mathematical arguments, search the literature, draft and revise the manuscript, and write and test Lean proofs. Feedback from Gemini also informed the revision.",
-    "version": "v1.3"
+    "version": "v1.4"
   },
   {
     "slug": "contingency",

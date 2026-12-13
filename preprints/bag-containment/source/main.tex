@@ -130,7 +130,7 @@ Both papers transport uncertainty along a tape. Here a single run suffices to te
 The graph comparisons are related to the homomorphism domination exponent of Kopparty and Rossman~\cite{KR}, to the questions in~\cite[Questions 1.1 and 1.2]{BRST}, and to the pure binomial problem in~\cite[Section 1]{BRRW}. Hatami and Norine~\cite{HN} proved undecidability for linear combinations of graph densities. Theorem~\ref{thm:graphs} restricts the comparison to a pair of connected graphs, or to two monomials in four fixed densities.
 
 \key{Reading guide}
-Sections~\ref{base}--\ref{model} give a direct reduction with three columns. Section~\ref{queries} transfers it to two CQs. Section~\ref{fixed} encodes the input by coefficients alone. Sections~\ref{blocks}--\ref{graph} turn this last refinement into the four-graph statement. Section~\ref{verification} specifies the verification boundary. Appendix~\ref{idx} gives a separate strict-improvement result for single-unicast index coding.
+Sections~\ref{base}--\ref{model} give a direct reduction with three columns. Section~\ref{queries} transfers it to two CQs. Section~\ref{fixed} encodes the input by coefficients alone. Sections~\ref{blocks}--\ref{graph} turn this last refinement into the four-graph statement. Section~\ref{verification} lists the Lean~4 proofs and explains \hyperlink{reproduce}{how to check them}. Appendix~\ref{idx} gives a separate strict-improvement result for single-unicast index coding.
 
 \section{A finite list of entropy terms}\label{base}
 \key{A linear model to keep in mind}
@@ -863,12 +863,14 @@ Strict savings. The general type approximation, supplied scalar code and promise
 \key{Which graph reduction is checked}
 In \entry{Amplify.Graph.Query}, \entry{program\_complete} quantifies over program codes. Its predicate compares \emph{homomorphism counts} into every finite nonempty simple host for a pair built from the program. The Lean construction uses a clique on eight vertices and seven 5-cycles. Each type sees the six clique vertices outside one edge of a rigid tree (\entry{GraphTree}, \entry{GraphFrame}). The separate \entry{menu\_bridge} transfers validity and bad-instance hypotheses for a supplied family of query components to the corresponding four-count comparison. Neither declaration identifies those graphs with the $K_6$ and Mycielskian construction here. Section~\ref{graph} gives the latter construction, the equal orders needed to pass to densities, the geometric restrictions and the polar argument.
 
-\key{Reproducing the checks}
-The \href{https://crykkkk.com/math/entropy-lean.zip}{Lean supplement} contains the proofs and audit scripts. The \href{\leanurl}{source tree} is pinned to commit
+\key{\hypertarget{reproduce}{Reproducing the checks}}
+The Lean~4 proofs, audit scripts and instructions are in
+\href{\leanurl}{\texttt{supplements/entropy}} at \url{https://github.com/Crykkkk/math}.
+The \href{https://crykkkk.com/math/entropy-lean.zip}{downloadable supplement} corresponds to commit
 \href{\leanurl}{\texttt{25001f349f38cb4b64595cb94d5c9ff9caf2d773}}.
 It uses Lean~4.26.0 and mathlib revision
 \href{https://github.com/leanprover-community/mathlib4/tree/2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}{\texttt{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}}.
-From the extracted directory, with Elan, Git and Python~3 installed, run
+With Elan, Git and Python~3 installed, run the following commands from the extracted directory or from \texttt{supplements/entropy} at that commit.
 \begin{verbatim}
 (cd lean && lake exe cache get)
 sh support/reproduce.sh

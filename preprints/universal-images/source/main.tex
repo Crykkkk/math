@@ -149,6 +149,8 @@ In Lemma~\ref{lem:vector} we place an entry control at every word of a tree. An 
 
 One tree serves all enumerators in a fixed dimension. Two extra coordinates record a dyadic label for the program and its square. The tangent to the parabola at the selected label separates it from all the other labels by a positive gap depending only on that label. We use this separation and an interior direction of the target cone to absorb all errors by a linear map. The proof for the image before closure must also exclude spurious limits of accepted words. A bound on the mass of each level will do this.
 
+Section~\ref{verification} lists the Lean~4 proofs and explains \hyperlink{reproduce}{how to check them}.
+
 \section{Local computation on a tape}\label{sec:tape}
 
 We generalize the two-site construction of~\cite{companion} in two ways. A stationary instruction combines \emph{different} controls on the same stack, so it can add their contributions. A one-sided push or pop passes a value between a word and one of its children. These are the operations needed for the tree in Section~\ref{sec:tree}. We prove the resulting Lemma~\ref{lem:local} here so that the argument is self-contained.
@@ -913,12 +915,14 @@ In \entry{Amplify.U}, \entry{PartialRoutes.Missing} indexes omissions by source 
 
 For the compact construction see \entry{Stream.bounded\_images}. Lemma~\ref{lem:partial} and the explicit normalized estimate in Section~\ref{sec:compact} use the manuscript's list of tests. Lean sums over a finite set of tests and uses its own budget. We do not identify the numerical constants of the two implementations.
 
-\key{Reproducing the checks}
-The \href{https://crykkkk.com/math/entropy-lean.zip}{Lean supplement} contains the proofs and audit scripts. The \href{\leanurl}{source tree} is pinned to commit
+\key{\hypertarget{reproduce}{Reproducing the checks}}
+The Lean~4 proofs, audit scripts and instructions are in
+\href{\leanurl}{\texttt{supplements/entropy}} at \url{https://github.com/Crykkkk/math}.
+The \href{https://crykkkk.com/math/entropy-lean.zip}{downloadable supplement} corresponds to commit
 \href{\leanurl}{\texttt{25001f349f38cb4b64595cb94d5c9ff9caf2d773}}.
 It uses Lean~4.26.0 and mathlib revision
 \href{https://github.com/leanprover-community/mathlib4/tree/2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}{\texttt{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}}.
-From the extracted directory, with Elan, Git and Python~3 installed, run
+With Elan, Git and Python~3 installed, run the following commands from the extracted directory or from \texttt{supplements/entropy} at that commit.
 \begin{verbatim}
 (cd lean && lake exe cache get)
 sh support/reproduce.sh
