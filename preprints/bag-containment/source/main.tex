@@ -6,18 +6,13 @@
 \usepackage[margin=27.5mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,microtype}
 \usepackage{booktabs,tabularx,tikz}
-\newcommand{\releaseurl}{https://github.com/Crykkkk/math/releases/tag/bag-containment-v1.3}
 \newcommand{\leanurl}{https://github.com/Crykkkk/math/tree/25001f349f38cb4b64595cb94d5c9ff9caf2d773/supplements/entropy}
-\newcommand{\prooflink}{\par\noindent\begin{center}\small
-\href{\leanurl}{Lean 4 source at \texttt{github.com/Crykkkk/math}}\quad\href{\releaseurl}{Lean archive (v1.3)}\quad
-\hyperref[verification]{Verification, Section~\ref*{verification}}
-\end{center}}
 \newcolumntype{V}{>{\raggedright\arraybackslash}X}
 \newcommand{\entry}[1]{\texttt{#1}}
 \newcommand{\rowspace}{\addlinespace[.45em]}
 \definecolor{link}{RGB}{23,57,110}
 \usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Undecidability of bag query containment and unconditional linear information inequalities},pdfauthor={Ruiyang Chen},pdfsubject={Version 1.3},pdfdisplaydoctitle=true}
+\hypersetup{pdftitle={Undecidability of bag query containment and unconditional linear information inequalities},pdfauthor={Ruiyang Chen},pdfsubject={Preprint},pdfdisplaydoctitle=true}
 \urlstyle{same}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,7 +36,7 @@
 \displaywidowpenalty=4000
 \title{\bfseries\LARGE Undecidability of bag query containment and\\[3pt]unconditional linear information inequalities}
 \author{Ruiyang Chen}
-\date{13 December 2026 \quad (v1.3)}
+\date{13 December 2026}
 
 \begin{document}
 \maketitle
@@ -53,8 +48,6 @@ The central step proves co-r.e.-completeness of validity for a single unconditio
 
 We obtain undecidability for linear rank inequalities over every field, for comparing the homomorphism densities of two connected simple graphs and for improving a supplied index code. We also give four fixed graphs whose density profile has nonsemialgebraic tropicalization. The central entropy and query reductions have public Lean~4 proofs.
 \end{abstract}
-
-\prooflink
 
 \section{Introduction}\label{intro}
 Under set semantics, a Boolean conjunctive query asks whether a satisfying assignment exists. Containment then reduces to a finite homomorphism test. Counting the assignments changes the problem. Even on a set database, two queries that always agree on existence can return very different multiplicities. Can one decide whether the first count is always at most the second? Chaudhuri and Vardi~\cite{CV} posed the containment problem in 1993. We give a negative answer with just one ordinary query on each side.
@@ -871,8 +864,7 @@ Strict savings. The general type approximation, supplied scalar code and promise
 In \entry{Amplify.Graph.Query}, \entry{program\_complete} quantifies over program codes. Its predicate compares \emph{homomorphism counts} into every finite nonempty simple host for a pair built from the program. The Lean construction uses a clique on eight vertices and seven 5-cycles. Each type sees the six clique vertices outside one edge of a rigid tree (\entry{GraphTree}, \entry{GraphFrame}). The separate \entry{menu\_bridge} transfers validity and bad-instance hypotheses for a supplied family of query components to the corresponding four-count comparison. Neither declaration identifies those graphs with the $K_6$ and Mycielskian construction here. Section~\ref{graph} gives the latter construction, the equal orders needed to pass to densities, the geometric restrictions and the polar argument.
 
 \key{Reproducing the checks}
-The \href{\releaseurl}{immutable release} contains \texttt{entropy-lean-v1.3.zip}.
-The \href{\leanurl}{source tree} is pinned to commit
+The \href{https://crykkkk.com/math/entropy-lean.zip}{Lean supplement} contains the proofs and audit scripts. The \href{\leanurl}{source tree} is pinned to commit
 \href{\leanurl}{\texttt{25001f349f38cb4b64595cb94d5c9ff9caf2d773}}.
 It uses Lean~4.26.0 and mathlib revision
 \href{https://github.com/leanprover-community/mathlib4/tree/2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}{\texttt{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}}.
@@ -1067,7 +1059,6 @@ GitHub, \href{https://github.com/gokhanmergen/agentic-information-theory/commit/
 \bibitem{companion} R. Chen.
 Universal linear images of entropy and rank cones.
 \href{https://crykkkk.com/math/universal-images/}{Companion preprint}, 2026.
-\href{https://github.com/Crykkkk/math/releases/tag/universal-images-v1.3}{Archived version 1.3}.
 
 \bibitem{strict} Agentic Information Theory.
 \href{https://github.com/gokhanmergen/agentic-information-theory/blob/af563c542cf14d2149e4ae84d0484a3598a40f36/attempts/linear-information-inequality-decidability/2026-12-06-gemini-4-neon-strict-iip-undecidability-and-collapse.md}{Strict validity of linear information inequalities}.

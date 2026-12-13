@@ -6,18 +6,13 @@
 \usepackage[margin=27.5mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,microtype}
 \usepackage{booktabs,tabularx,tikz}
-\newcommand{\releaseurl}{https://github.com/Crykkkk/math/releases/tag/universal-images-v1.3}
 \newcommand{\leanurl}{https://github.com/Crykkkk/math/tree/25001f349f38cb4b64595cb94d5c9ff9caf2d773/supplements/entropy}
-\newcommand{\prooflink}{\par\noindent\begin{center}\small
-\href{\leanurl}{Lean 4 source at \texttt{github.com/Crykkkk/math}}\quad\href{\releaseurl}{Lean archive (v1.3)}\quad
-\hyperref[verification]{Verification, Section~\ref*{verification}}
-\end{center}}
 \newcolumntype{V}{>{\raggedright\arraybackslash}X}
 \newcommand{\entry}[1]{\texttt{#1}}
 \newcommand{\rowspace}{\addlinespace[.45em]}
 \definecolor{link}{RGB}{23,57,110}
 \usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Universal linear images of entropy and rank cones},pdfauthor={Ruiyang Chen},pdfsubject={Version 1.3},pdfdisplaydoctitle=true}
+\hypersetup{pdftitle={Universal linear images of entropy and rank cones},pdfauthor={Ruiyang Chen},pdfsubject={Preprint},pdfdisplaydoctitle=true}
 \urlstyle{same}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -47,7 +42,7 @@
 \displaywidowpenalty=4000
 \title{\bfseries\LARGE Universal linear images of entropy\\[3pt]and rank cones}
 \author{Ruiyang Chen}
-\date{13 December 2026 \quad (v1.3)}
+\date{13 December 2026}
 
 \begin{document}
 \maketitle
@@ -57,8 +52,6 @@ For every output dimension $d$, a fixed number of random variables suffices to r
 
 We encode a tree of computations by local information inequalities and bound the error accumulated over all branches. For a fixed source cone, closedness of three-dimensional images is $\Pi^1_1$-complete. The first-order theory of the ordered additive group of the reals with one fixed cone predicate is interreducible with true second-order arithmetic under full semantics. A second construction represents effectively closed convex sets by projections of faces of a fixed compact section. Under functional dependencies and marginal independences, a single marginal entropy can have a noncomputable maximum at unit joint entropy. Public Lean~4 proofs cover the image and compact section theorems.
 \end{abstract}
-
-\prooflink
 
 \section{Introduction}
 
@@ -921,8 +914,7 @@ In \entry{Amplify.U}, \entry{PartialRoutes.Missing} indexes omissions by source 
 For the compact construction see \entry{Stream.bounded\_images}. Lemma~\ref{lem:partial} and the explicit normalized estimate in Section~\ref{sec:compact} use the manuscript's list of tests. Lean sums over a finite set of tests and uses its own budget. We do not identify the numerical constants of the two implementations.
 
 \key{Reproducing the checks}
-The \href{\releaseurl}{immutable release} contains \texttt{entropy-lean-v1.3.zip}.
-The \href{\leanurl}{source tree} is pinned to commit
+The \href{https://crykkkk.com/math/entropy-lean.zip}{Lean supplement} contains the proofs and audit scripts. The \href{\leanurl}{source tree} is pinned to commit
 \href{\leanurl}{\texttt{25001f349f38cb4b64595cb94d5c9ff9caf2d773}}.
 It uses Lean~4.26.0 and mathlib revision
 \href{https://github.com/leanprover-community/mathlib4/tree/2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}{\texttt{2df2f0150c275ad53cb3c90f7c98ec15a56a1a67}}.
@@ -966,7 +958,6 @@ Linear rank cones are not polyhedral.
 \bibitem{companion} R. Chen.
 Undecidability of bag query containment and unconditional linear information inequalities.
 \href{https://crykkkk.com/math/bag-containment/}{Companion preprint}, 2026.
-\href{https://github.com/Crykkkk/math/releases/tag/bag-containment-v1.3}{Archived version 1.3}.
 
 \bibitem{KS} B. Kenig and D. Suciu.
 Integrity constraints revisited: from exact to approximate implication.
